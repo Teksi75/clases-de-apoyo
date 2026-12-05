@@ -15,6 +15,8 @@ Estado: cuaderno implementado y verificado en navegador; comprobación humana de
 - T1 [hecho] · S1–S3, S5 · Cuaderno autónomo y progresión didáctica · inline · `6fffbb9`.
 - T2 [hecho] · S4 · Validación automatizada, navegador y síntesis nativa · inline · commit `fix: keep notebook voice controls within mobile viewports`.
 - T3 [bloqueado] · S4 · Escucha efectiva y lector de pantalla · falta una comprobación humana con salida de audio y una tecnología de asistencia activa.
+- T4 [hecho] · Ajuste final de portada y lector discreto · rama `feat/resoluciones-logicas-acabado`.
+- T5 [en curso] · Integrar los dos PR sin publicar una versión intermedia.
 
 ## Log
 
@@ -44,3 +46,5 @@ push ni publiques sin que te lo pida.»
 - L3: Chromium en escritorio y a 320 px emulados: enlace de salto y foco de teclado, acceso al capítulo desde el índice, 160 % y regreso a 100 % conservados tras recargar. Con nombres largos de voces, el documento medía 355 px a 320 px; al acotar la columna de la etiqueta Voz en el piloto, el documento queda en 320 px. Los recursos del cuaderno y sus importaciones respondieron bajo `/clases-de-apoyo/`. El árbol de accesibilidad expone título, controles con nombre y MathML. Contraste de texto, etiquetas y enlaces sobre el fondo base: 14,07:1; 8,23:1; 6,59:1.
 - L4: 30 pruebas dirigidas pasan con Node 24. La suite completa no pudo terminar en Windows: el helper existente invoca `/usr/bin/chromium` y ese ejecutable devuelve `ENOENT`; sin cambiar ni omitir esas pruebas para declarar un pase global.
 - L5: Con Microsoft Laura (`es-ES`, local) y velocidad 0,75×, Chromium informó síntesis activa en el capítulo elegido. Se observaron reproducción, pausa, reanudación, detención y la devolución de foco a Reproducir. La prueba sin voz local pasó con un motor simulado; no se escuchó físicamente el audio ni se probó con un lector de pantalla real.
+- L6: «ok acepto tu propuesta publiquemos Resoluciones primero con el cambio en el título, procede».
+- L7: Se verificaron los dos tonos, la puntuación decorativa fuera del nombre accesible del encabezado, la portada a 320 px y la voz local activa con seguimiento. Pasaron 32 pruebas dirigidas. Se eligió revisar en dos partes y publicar juntas desde la rama de integración; el reproductor universal queda fuera de esta entrega.

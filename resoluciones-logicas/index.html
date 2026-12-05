@@ -7,10 +7,14 @@
   <link rel="stylesheet" href="../assets/shared/design-tokens.css">
   <link rel="stylesheet" href="../assets/shared/notebook.css">
   <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <link rel="stylesheet" href="../assets/shared/reader-dock.css">
   <style>
-    .notebook-voice-label { grid-template-columns: minmax(0, 1fr); }
+    .logic-title-second { display: block; color: var(--muted); }
+    .logic-title-mark { color: var(--accent-strong); }
+    .logic-title-slash { margin-inline-start: .12em; }
   </style>
   <script type="module" src="../assets/shared/notebook.mjs"></script>
+  <script type="module" src="../assets/shared/reader-dock.mjs"></script>
 </head>
 <body>
 <a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
@@ -19,7 +23,8 @@
   <div class="notebook-cover">
     <div>
       <p class="notebook-label">Informática · Unidad 2</p>
-      <h1>Resoluciones lógicas</h1>
+      <h1>Resoluciones<span class="logic-title-mark logic-title-slash" aria-hidden="true">/</span>
+        <span class="logic-title-second">lógicas<span class="logic-title-mark" aria-hidden="true">.</span></span></h1>
       <p class="notebook-subtitle">Del enunciado a un algoritmo que podés explicar y comprobar</p>
       <p>Aprendé a ordenar pasos, elegir entre caminos y repetir acciones. Solo necesitás papel para seguir los ejemplos.</p>
       <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
@@ -32,6 +37,7 @@
         <path d="M36 129h64v30H36z m184 0h64v30h-64z"/>
         <path d="M68 159v22h92m92-22v22h-92v14m-4-5 4 5 4-5"/>
         <rect x="136" y="195" width="48" height="22" rx="11"/>
+        <path class="logic-motif-zero" d="M273 17a7 7 0 0 1 14 0v8a7 7 0 0 1-14 0z M275 28l10-14"/>
       </g>
       <g fill="currentColor" font-size="13" text-anchor="middle">
         <text x="160" y="87">¿?</text><text x="88" y="74">Sí</text><text x="230" y="74">No</text>
@@ -62,24 +68,32 @@
           <button type="button" data-size-reset>Restablecer tamaño</button>
         </div>
       </fieldset>
-      <fieldset data-reader-controls hidden>
-        <legend class="notebook-label">Lectura en voz alta</legend>
-        <div class="notebook-actions">
-          <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
-          <label class="notebook-voice-label">Voz <select data-reader-voice></select></label>
-          <label>Velocidad <select data-reader-rate>
-            <option value="0.75">0,75×</option><option value="1" selected>1×</option>
-            <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
-          </select></label>
-        </div>
-        <div class="notebook-actions">
-          <button type="button" data-reader-play>Reproducir</button>
-          <button type="button" data-reader-pause>Pausar</button>
-          <button type="button" data-reader-resume>Reanudar</button>
-          <button type="button" data-reader-stop>Detener</button>
-        </div>
-        <p class="notebook-status" data-reader-status role="status"></p>
-      </fieldset>
+      <button type="button" data-reader-launch aria-controls="lector" aria-expanded="false" hidden>Escuchar</button>
+      <div id="lector" class="notebook-reader-dock" data-reader-dock hidden>
+        <fieldset data-reader-controls hidden>
+          <legend class="notebook-label">Lectura en voz alta</legend>
+          <div class="notebook-actions">
+            <button type="button" data-reader-play>Reproducir</button>
+            <button type="button" data-reader-pause>Pausar</button>
+            <button type="button" data-reader-resume>Reanudar</button>
+            <button type="button" data-reader-stop>Detener</button>
+            <button type="button" data-reader-close>Cerrar lector</button>
+            <p class="notebook-status" data-reader-status role="status"></p>
+          </div>
+          <details>
+            <summary>Opciones de lectura</summary>
+            <div class="notebook-actions">
+              <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
+              <label>Voz <select data-reader-voice></select></label>
+              <label>Velocidad <select data-reader-rate>
+                <option value="0.75">0,75×</option><option value="1" selected>1×</option>
+                <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+              </select></label>
+              <label class="notebook-reader-follow"><input type="checkbox" data-reader-follow checked> Seguir el texto</label>
+            </div>
+          </details>
+        </fieldset>
+      </div>
     </div>
     <div class="notebook-reading" data-reading-content>
       <section aria-labelledby="como-usar">
