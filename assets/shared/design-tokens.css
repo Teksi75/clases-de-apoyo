@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --paper: #202020;
+  --ink: #F2EEE5;
+  --muted: #BCB8AF;
+  --accent: #FF805C;
+  --accent-strong: #FF4B16;
+  --rule: #494743;
+  --font: system-ui, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  --measure: 70ch;
+  --frame: 90rem;
+  --gutter: clamp(1rem, 5vw, 4.5rem);
+}

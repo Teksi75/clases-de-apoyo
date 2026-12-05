@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Título del cuaderno · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../../assets/shared/accessibility.css">
+  <script type="module" src="../../assets/shared/notebook.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Disciplina</p><h1>Título del cuaderno</h1>
+      <p class="notebook-subtitle">Subtítulo editorial</p><p>Objetivo de aprendizaje en una frase.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <!-- Reemplazar esta guía geométrica por un motivo temático original. -->
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <path d="M20 20h280v160H20z M20 100h280 M160 20v160" fill="none" stroke="var(--muted)" stroke-dasharray="3 6"/>
+      <path d="m40 150 80-95 75 90 75-80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición · número</span><span>Autoría · fecha</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <nav class="notebook-index" aria-label="Índice">
+    <p class="notebook-label">Índice</p>
+    <ol><li><a href="#capitulo-1">Primer capítulo</a></li><li><a href="#capitulo-2">Segundo capítulo</a></li></ol>
+  </nav>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+      <fieldset data-reader-controls hidden>
+        <legend class="notebook-label">Lectura en voz alta</legend>
+        <div class="notebook-actions">
+          <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
+          <label>Voz <select data-reader-voice></select></label>
+          <label>Velocidad <select data-reader-rate>
+            <option value="0.75">0,75×</option><option value="1" selected>1×</option>
+            <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+          </select></label>
+        </div>
+        <div class="notebook-actions">
+          <button type="button" data-reader-play>Reproducir</button>
+          <button type="button" data-reader-pause>Pausar</button>
+          <button type="button" data-reader-resume>Reanudar</button>
+          <button type="button" data-reader-stop>Detener</button>
+        </div>
+        <p class="notebook-status" data-reader-status role="status"></p>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+      <article id="capitulo-1" data-reader-start="Primer capítulo">
+        <h2>Primer capítulo</h2><p>Introducción del capítulo.</p>
+        <section class="notebook-note"><h3>Definición</h3><p>Descripción del concepto.</p></section>
+        <section class="notebook-note" id="ejemplo" data-reader-start="Ejemplo de integración">
+          <h3>Ejemplo</h3>
+          <p>Marcador de integración: <math data-speech="Equís elevado al cuadrado"><msup><mi>x</mi><mn>2</mn></msup></math>.</p>
+        </section>
+        <section class="notebook-note"><h3>Aviso</h3><p>Punto para tener en cuenta.</p></section>
+      </article>
+      <article id="capitulo-2" data-reader-start="Segundo capítulo">
+        <h2>Segundo capítulo</h2>
+        <section class="notebook-note"><h3>Ejercicio</h3><p>Consigna para practicar.</p></section>
+      </article>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Información editorial</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>

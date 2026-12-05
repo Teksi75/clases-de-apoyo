@@ -1,0 +1,16 @@
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.notebook-skip { position: fixed; inset: .75rem auto auto .75rem; translate: 0 -200%; z-index: 1; padding: .65rem 1rem; background: var(--ink); color: var(--paper); }
+.notebook-skip:focus { translate: none; color: var(--paper); }
+.notebook-tools { border-block-end: 1px solid var(--rule); margin-block-end: 2rem; padding-block: 0 1rem; }
+.notebook-tools fieldset { border: 0; padding: 0; margin: 0 0 .75rem; min-inline-size: 0; }
+.notebook-tools legend { padding: 0; margin-block-end: .45rem; }
+.notebook-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.notebook-tools label { display: grid; gap: .25rem; min-inline-size: 0; max-inline-size: 100%; }
+.notebook-tools :is(button, select) { color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: 0; padding: .35em .65em; font: inherit; min-block-size: 2.75rem; max-inline-size: 100%; }
+.notebook-tools button:not(:disabled) { cursor: pointer; }
+.notebook-tools button:not(:disabled):hover { border-color: var(--accent); }
+.notebook-tools :disabled { opacity: .55; }
+.notebook-status { margin: .5rem 0 0; color: var(--muted); }
+[data-speaking] { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (forced-colors: active) { [data-speaking] { outline-color: Highlight; } }
+@media print { .notebook-tools, .notebook-skip { display: none; } }
