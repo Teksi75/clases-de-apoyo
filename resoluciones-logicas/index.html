@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="../assets/shared/design-tokens.css">
   <link rel="stylesheet" href="../assets/shared/notebook.css">
   <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <style>
+    .notebook-voice-label { grid-template-columns: minmax(0, 1fr); }
+  </style>
   <script type="module" src="../assets/shared/notebook.mjs"></script>
 </head>
 <body>
@@ -63,7 +66,7 @@
         <legend class="notebook-label">Lectura en voz alta</legend>
         <div class="notebook-actions">
           <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
-          <label>Voz <select data-reader-voice></select></label>
+          <label class="notebook-voice-label">Voz <select data-reader-voice></select></label>
           <label>Velocidad <select data-reader-rate>
             <option value="0.75">0,75×</option><option value="1" selected>1×</option>
             <option value="1.25">1,25×</option><option value="1.5">1,5×</option>

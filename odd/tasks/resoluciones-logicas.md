@@ -1,6 +1,6 @@
 # Resoluciones lógicas
 
-Estado: en curso. Fuente autorizada: únicamente `base-didactica-resoluciones-logicas.md` de Descargas; conservar sin cambios.
+Estado: cuaderno implementado y verificado en navegador; comprobación humana de asistencia pendiente. Fuente autorizada: únicamente `base-didactica-resoluciones-logicas.md` de Descargas; conservar sin cambios.
 
 ## Specs
 
@@ -12,8 +12,9 @@ Estado: en curso. Fuente autorizada: únicamente `base-didactica-resoluciones-lo
 
 ## Tasks
 
-- T1 [en curso] · S1–S3, S5 · Cuaderno autónomo y progresión didáctica · inline · commit pendiente.
-- T2 [pendiente] · S4 · Validación automatizada y comprobaciones de navegador y asistencia · inline · commit pendiente.
+- T1 [hecho] · S1–S3, S5 · Cuaderno autónomo y progresión didáctica · inline · `6fffbb9`.
+- T2 [hecho] · S4 · Validación automatizada, navegador y síntesis nativa · inline · commit `fix: keep notebook voice controls within mobile viewports`.
+- T3 [bloqueado] · S4 · Escucha efectiva y lector de pantalla · falta una comprobación humana con salida de audio y una tecnología de asistencia activa.
 
 ## Log
 
@@ -40,3 +41,6 @@ al 160 %, persistencia, voz local real y, si está disponible, un lector de pant
 rutas relativas para GitHub Pages. Informá qué comprobaste efectivamente y qué quedó pendiente. No hagas
 push ni publiques sin que te lo pida.»
 - L2: «Avanza y dime si crees que hace falta reformas hazlas, el material debe estar diseñado para que cualquier persona pueda entenderlo, aprenderlo y aplicarlo con facilidad, sin importar qué tan complejo sea el tema original»
+- L3: Chromium en escritorio y a 320 px emulados: enlace de salto y foco de teclado, acceso al capítulo desde el índice, 160 % y regreso a 100 % conservados tras recargar. Con nombres largos de voces, el documento medía 355 px a 320 px; al acotar la columna de la etiqueta Voz en el piloto, el documento queda en 320 px. Los recursos del cuaderno y sus importaciones respondieron bajo `/clases-de-apoyo/`. El árbol de accesibilidad expone título, controles con nombre y MathML. Contraste de texto, etiquetas y enlaces sobre el fondo base: 14,07:1; 8,23:1; 6,59:1.
+- L4: 30 pruebas dirigidas pasan con Node 24. La suite completa no pudo terminar en Windows: el helper existente invoca `/usr/bin/chromium` y ese ejecutable devuelve `ENOENT`; sin cambiar ni omitir esas pruebas para declarar un pase global.
+- L5: Con Microsoft Laura (`es-ES`, local) y velocidad 0,75×, Chromium informó síntesis activa en el capítulo elegido. Se observaron reproducción, pausa, reanudación, detención y la devolución de foco a Reproducir. La prueba sin voz local pasó con un motor simulado; no se escuchó físicamente el audio ni se probó con un lector de pantalla real.
