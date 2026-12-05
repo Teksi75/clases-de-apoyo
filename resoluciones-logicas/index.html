@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resoluciones lógicas · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <style>
+    .notebook-voice-label { grid-template-columns: minmax(0, 1fr); }
+  </style>
+  <script type="module" src="../assets/shared/notebook.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Informática · Unidad 2</p>
+      <h1>Resoluciones lógicas</h1>
+      <p class="notebook-subtitle">Del enunciado a un algoritmo que podés explicar y comprobar</p>
+      <p>Aprendé a ordenar pasos, elegir entre caminos y repetir acciones. Solo necesitás papel para seguir los ejemplos.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M160 34v18m-4-5 4 5 4-5M160 52l45 30-45 30-45-30z"/>
+        <rect x="136" y="12" width="48" height="22" rx="11"/>
+        <path d="M115 82H68v47m-4-5 4 5 4-5m133-42h47v47m-4-5 4 5 4-5"/>
+        <path d="M36 129h64v30H36z m184 0h64v30h-64z"/>
+        <path d="M68 159v22h92m92-22v22h-92v14m-4-5 4 5 4-5"/>
+        <rect x="136" y="195" width="48" height="22" rx="11"/>
+      </g>
+      <g fill="currentColor" font-size="13" text-anchor="middle">
+        <text x="160" y="87">¿?</text><text x="88" y="74">Sí</text><text x="230" y="74">No</text>
+      </g>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición de estudio · Unidad 2</span><span>Base didáctica · hojas 10 a 20</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <nav class="notebook-index" aria-label="Índice">
+    <p class="notebook-label">Índice</p>
+    <ol>
+      <li><a href="#pseudocodigo">Del problema al pseudocódigo</a></li>
+      <li><a href="#condiciones">Tomar decisiones</a></li>
+      <li><a href="#casos">Elegir un caso con SEGÚN</a></li>
+      <li><a href="#bucles">Repetir con bucles</a></li>
+      <li><a href="#diagramas">Dibujar un diagrama de flujo</a></li>
+    </ol>
+  </nav>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+      <fieldset data-reader-controls hidden>
+        <legend class="notebook-label">Lectura en voz alta</legend>
+        <div class="notebook-actions">
+          <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
+          <label class="notebook-voice-label">Voz <select data-reader-voice></select></label>
+          <label>Velocidad <select data-reader-rate>
+            <option value="0.75">0,75×</option><option value="1" selected>1×</option>
+            <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+          </select></label>
+        </div>
+        <div class="notebook-actions">
+          <button type="button" data-reader-play>Reproducir</button>
+          <button type="button" data-reader-pause>Pausar</button>
+          <button type="button" data-reader-resume>Reanudar</button>
+          <button type="button" data-reader-stop>Detener</button>
+        </div>
+        <p class="notebook-status" data-reader-status role="status"></p>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+      <section aria-labelledby="como-usar">
+        <h2 id="como-usar">Cómo estudiar con este cuaderno</h2>
+        <p>Antes de escribir pasos, respondé tres preguntas: <strong>¿qué datos recibo, qué hago con ellos y qué resultado muestro?</strong> Después seguí los pasos con datos concretos, como si vos fueras la computadora. A eso le vamos a llamar <strong>prueba de escritorio</strong>.</p>
+        <p>Intentá cada práctica antes de leer su comprobación. Las propuestas didácticas no son transcripciones del cuaderno: muestran una manera de resolver la consigna y avisan dónde hay que elegir una regla.</p>
+      </section>
+
+      <article id="pseudocodigo" data-reader-start="1. Del problema al pseudocódigo">
+        <h2>1. Del problema al pseudocódigo</h2>
+        <p>Un <strong>algoritmo</strong> es una secuencia ordenada de pasos para resolver un problema. El <strong>pseudocódigo</strong> escribe esos pasos con palabras y símbolos, sin depender de un lenguaje de programación.</p>
+        <section class="notebook-note">
+          <h3>Ejemplo resuelto: sumar dos enteros</h3>
+          <dl>
+            <dt>Entrada</dt><dd>Dos números enteros.</dd>
+            <dt>Procesamiento</dt><dd>Sumarlos y guardar el resultado.</dd>
+            <dt>Salida</dt><dd>Mostrar la suma.</dd>
+          </dl>
+          <div class="notebook-scroll" tabindex="0" role="region" aria-label="Pseudocódigo de la suma">
+            <pre data-speech="Inicio. Declarar a, be y suma como enteros. Leer a y be. Guardar en suma el resultado de sumar a y be. Mostrar suma. Fin."><code>INICIO
+  DEFINIR a, b, suma COMO ENTERO
+  LEER(a, b)
+  suma = a + b
+  ESCRIBIR(suma)
+FIN</code></pre>
+          </div>
+          <p>Si leés −2 y 5, primero guardás esos valores en <code>a</code> y <code>b</code>. Luego guardás 3 en <code>suma</code>. Lo único que se muestra es 3.</p>
+        </section>
+        <h3>Qué guardamos en una variable</h3>
+        <p>Una <strong>variable</strong> guarda un valor bajo un nombre. Su <strong>tipo</strong> indica qué clase de valor puede guardar:</p>
+        <dl>
+          <dt>Entero</dt><dd>Número sin parte decimal, como −2.</dd>
+          <dt>Real</dt><dd>Número que puede tener parte decimal, como 2,5.</dd>
+          <dt>Cadena</dt><dd>Texto, como «Ana» o «Falso».</dd>
+          <dt>Carácter</dt><dd>Un solo carácter, como «A».</dd>
+          <dt>Lógico</dt><dd>Verdadero o falso. El valor lógico <code>Falso</code> no es lo mismo que el texto <code>"Falso"</code>.</dd>
+        </dl>
+        <p><strong>Declarar</strong> es elegir el nombre y tipo; <strong>leer</strong> es recibir el dato; <strong>asignar</strong> es guardar un valor; <strong>escribir</strong> es mostrarlo. Elegí nombres descriptivos que empiecen con una letra y que no sean palabras reservadas como <code>LEER</code>.</p>
+        <h3>Práctica: elegir los tipos</h3>
+        <p>Pedí nombre, apellido y DNI y mostralos tal como se ingresaron. ¿Qué tipo usarías para el DNI si puede empezar con cero?</p>
+        <p><strong>Comprobación:</strong> una cadena conserva el cero inicial. No necesitás tratar el DNI como número porque identifica a una persona y no se usa para calcular.</p>
+      </article>
+
+      <article id="condiciones" data-reader-start="2. Tomar decisiones">
+        <h2>2. Tomar decisiones</h2>
+        <p>Una <strong>condición</strong> es una pregunta cuya respuesta es verdadero o falso. Si preguntás «¿el monto es positivo?», una respuesta verdadera permite sumar la compra; una falsa deja el total igual.</p>
+        <ul>
+          <li><strong>Operaciones aritméticas:</strong> suma, resta, multiplicación, división y resto (<code>%</code>). Por ejemplo, el resto de dividir 7 por 2 es 1.</li>
+          <li><strong>Comparaciones:</strong> igual, distinto, mayor, menor, mayor o igual y menor o igual. En este cuaderno <code>=</code> guarda un valor y <code>==</code> compara. Para mayor o igual se usa <code>&gt;=</code>; la tabla manuscrita no es consistente en esa fila.</li>
+          <li><strong>Conectores lógicos:</strong> con <code>Y</code> tienen que cumplirse ambas condiciones; con <code>O</code> alcanza con que se cumpla al menos una.</li>
+        </ul>
+        <p>Usá <code>SI</code> para una acción opcional; <code>SI… SINO</code> para elegir entre dos caminos; y <code>SI… SINO SI… SINO</code> para probar varias condiciones en orden y tomar el primer camino que corresponda.</p>
+        <section class="notebook-note">
+          <h3>Ejemplo resuelto: categorías de una maratón</h3>
+          <p><strong>Del cuaderno:</strong> hasta los 11 años no se puede participar, de 12 a 17 inclusive corresponde juvenil y desde los 18 corresponde adultos. La entrada es la edad; la salida, un solo mensaje.</p>
+          <p><strong>Propuesta didáctica:</strong> preguntá primero si la edad es menor que 12. Si no lo es, ya sabés que tiene al menos 12 y solo falta probar si es menor que 18.</p>
+          <ol>
+            <li>Si la edad es menor que 12, mostrar «No puede participar».</li>
+            <li>Si no, si la edad es menor que 18, mostrar «Juvenil».</li>
+            <li>Si no, mostrar «Adultos».</li>
+          </ol>
+          <p><strong>Prueba de límites:</strong> 11 no participa; 12 y 17 son juveniles; 18 es adulto. Probá ambos lados de cada corte: con una sola edad intermedia podrías no detectar un error justo en el límite.</p>
+        </section>
+        <h3>Práctica: par o impar</h3>
+        <p>Leé un entero y mostrá «Par» si su resto al dividirlo por 2 es cero. Si no, mostrá «Impar». Antes de comprobar, anticipá qué pasa con 0 y con −3.</p>
+        <p><strong>Comprobación:</strong> 0 es par porque su resto es cero. −3 es impar porque no es divisible por 2. Para practicar más, separá positivos, negativos y cero, o calculá una nota ponderada respetando el peso de cada nota.</p>
+        <h3>Dos decisiones que el apunte no resuelve</h3>
+        <ul>
+          <li><strong>Estaciones:</strong> la consigna incluye el invierno, pero la solución visible no muestra esa rama. Propuesta para el hemisferio sur, con meses completos: diciembre a febrero, verano; marzo a mayo, otoño; junio a agosto, invierno; septiembre a noviembre, primavera. Probá enero, abril, julio, octubre y el valor inválido 13.</li>
+          <li><strong>Mayor de tres:</strong> el manuscrito visible no fija qué hacer ante un empate. Como propuesta, mostrá el valor mayor una sola vez e indicá si se repite. Probá con 7, 7 y 2, y también con tres valores iguales.</li>
+        </ul>
+      </article>
+
+      <article id="casos" data-reader-start="3. Elegir un caso con SEGÚN">
+        <h2>3. Elegir un caso con SEGÚN</h2>
+        <p><code>SEGÚN</code> compara una sola entrada con valores concretos. Si no coincide con ninguno, se ejecuta <code>OTRO</code>. Para un intervalo como «de 12 a 17 años» convienen las condiciones del capítulo anterior.</p>
+        <section class="notebook-note">
+          <h3>Ejemplo resuelto: elegir un día</h3>
+          <p>La entrada es un número del 1 al 7 y la salida es un día o un aviso. Para este ejemplo adoptamos la convención de empezar por lunes.</p>
+          <ol>
+            <li>1: lunes.</li><li>2: martes.</li><li>3: miércoles.</li><li>4: jueves.</li>
+            <li>5: viernes.</li><li>6: sábado.</li><li>7: domingo.</li>
+          </ol>
+          <p><code>OTRO</code>: mostrar «Día inválido». Probá 1, 7 y 8: deberían salir lunes, domingo y el aviso.</p>
+        </section>
+        <h3>Práctica: una decisión dentro de otra</h3>
+        <p>Diseñá una calculadora que lea dos números y una opción: sumar, restar, multiplicar o dividir. Si la opción es dividir, comprobá el segundo número antes de hacer el cálculo. Usá <code>OTRO</code> para una opción que no existe.</p>
+        <p><strong>Comprobación:</strong> con 8 y 2, dividir da 4; con 8 y 0, dividir debe mostrar un aviso, no un resultado. Con esos mismos datos, sumar sí está permitido: da 8. Una opción desconocida debe mostrar un aviso distinto al de división por cero.</p>
+        <p>El mismo patrón sirve para una categoría de película dada una letra o un traductor de cinco palabras. Definí tu lista de casos y probá una entrada que no figure.</p>
+      </article>
+
+      <article id="bucles" data-reader-start="4. Repetir con bucles">
+        <h2>4. Repetir con bucles</h2>
+        <p>Un <strong>bucle</strong> repite pasos. Antes de escribirlo, anotá qué se repite, qué cambia en cada vuelta y cuándo termina. Si nada de lo que decide el final cambia, el bucle puede no terminar.</p>
+        <dl>
+          <dt><code>MIENTRAS</code></dt><dd>Comprueba la condición antes de actuar. Si ya es falsa, el cuerpo se ejecuta cero veces.</dd>
+          <dt><code>HACER… MIENTRAS</code></dt><dd>Actúa primero y comprueba después. El cuerpo se ejecuta al menos una vez.</dd>
+          <dt>Contador</dt><dd>Responde «¿cuántos?». Cada vez que ocurre algo que queremos contar, suma uno.</dd>
+          <dt>Acumulador</dt><dd>Responde «¿cuánto en total?». Suma el valor de cada entrada que corresponde incluir.</dd>
+        </dl>
+        <section class="notebook-note">
+          <h3>Ejemplo resuelto: contar compras y sumar montos</h3>
+          <p><strong>Del cuaderno:</strong> leer montos hasta uno no positivo. Informar cuántas compras válidas hubo, cuántas superaron 10.000 y cuánto se gastó en total.</p>
+          <p><strong>Propuesta didáctica:</strong> empezá con dos contadores y un acumulador en cero. Leé un monto; mientras sea positivo, contá una compra, sumá su monto y, solo si supera 10.000, contá una compra por encima del umbral. Leé el siguiente monto al final de la vuelta. Al terminar, mostrá los tres resultados. El incremento del segundo contador no se distingue en la solución visible: acá se agrega explícitamente.</p>
+          <ol>
+            <li>500: 1 compra, 0 sobre el umbral, total 500.</li>
+            <li>10.000: 2 compras, 0 sobre el umbral, total 10.500. Igualar no es superar.</li>
+            <li>10.001: 3 compras, 1 sobre el umbral, total 20.501.</li>
+            <li>0: se detiene. Los tres resultados quedan como estaban.</li>
+          </ol>
+        </section>
+        <h3>Practicá de a un paso</h3>
+        <ol>
+          <li><strong>Validar antes de seguir:</strong> volver a pedir un número hasta que sea positivo. Con 0, −2 y 3, debería aceptar recién 3.</li>
+          <li><strong>Repetir hasta acertar:</strong> primero validá que el número secreto esté entre 1 y 10; después repetí los intentos. Si el secreto es 6 y los intentos son 2 y 6, terminá en el segundo intento.</li>
+          <li><strong>Acumular hasta un límite:</strong> sumá entradas hasta llegar a 10.000 o más. Con 4.000 y 6.000 ya tiene que terminar, sin pedir otro valor.</li>
+          <li><strong>Contar por signo:</strong> separá positivos, negativos y ceros hasta que aparezca el dato de parada. Propuesta: elegí «fin» como señal para que el cero siga siendo un dato contable. Probá −2, 0, 3 y «fin»: debería haber uno de cada tipo.</li>
+          <li><strong>Contar por edad:</strong> clasificá edades entre menores y mayores según el corte de la consigna y sumá solo las de los mayores. Mostrá ambos recuentos y el total de edades de los mayores: esa última salida no aparece en la solución visible. Si usás 18 como corte, con 17, 18 y 20 deberían resultar 1 menor, 2 mayores y una suma de 38.</li>
+        </ol>
+        <p><strong>Valor de parada:</strong> el apunte no deja claro si hay que contar el 5 en su ejercicio. Propuesta: si el 5 solo señala el fin, comprobalo antes de contar. Con 2, 3 y 5, el recuento será 2; si elegís incluirlo, será 3. Anotá el criterio antes de programar.</p>
+      </article>
+
+      <article id="diagramas" data-reader-start="5. Dibujar un diagrama de flujo">
+        <h2>5. Dibujar un diagrama de flujo</h2>
+        <p>Un <strong>diagrama de flujo</strong> es el mismo algoritmo representado con figuras y flechas. Cambia el dibujo, no la regla. En los apuntes se usan estas formas:</p>
+        <dl>
+          <dt>Óvalo</dt><dd>Inicio o fin del recorrido.</dd>
+          <dt>Rectángulo</dt><dd>Proceso: calcular, asignar o realizar una acción.</dd>
+          <dt>Rombo</dt><dd>Decisión: una pregunta y dos caminos, «Sí» y «No».</dd>
+          <dt>Paralelogramo</dt><dd>Entrada de datos.</dd>
+          <dt>Figura con borde inferior ondulado</dt><dd>Salida: información que se muestra.</dd>
+          <dt>Flecha</dt><dd>Dirección en la que hay que seguir.</dd>
+        </dl>
+        <section class="notebook-note">
+          <h3>Ejemplo resuelto: seguir las dos ramas</h3>
+          <p>El ejercicio de licencia usa un corte de 18 años. Es una regla de la consigna, no una recomendación legal.</p>
+          <ol>
+            <li>Dibujá un óvalo de inicio y conectalo a un paralelogramo que diga «Leer edad».</li>
+            <li>Conectalo a un rombo con la pregunta: ¿<math data-speech="la edad es mayor o igual que dieciocho"><mi>edad</mi><mo>≥</mo><mn>18</mn></math>?</li>
+            <li>En la rama «Sí», mostrá «Cumple el corte de edad»; en la rama «No», «No cumple el corte de edad».</li>
+            <li>Conectá ambas salidas al óvalo de fin.</li>
+          </ol>
+          <figure>
+            <svg viewBox="0 0 340 276" width="340" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <rect x="136" y="4" width="68" height="24" rx="12"/>
+                <path d="M170 28v16m-4-5 4 5 4-5m-55 5h124l-14 34H101z M170 78v17m-4-5 4 5 4-5m-4 5 62 30-62 30-62-30z"/>
+                <path d="M108 125H80v55m-4-5 4 5 4-5m148-50h28v55m-4-5 4 5 4-5"/>
+                <path d="M5 180h150v38q-37.5-10-75 0T5 218z m180 0h150v38q-37.5-10-75 0t-75 0z"/>
+                <path d="M80 218v18h90m90-18v18h-90v13m-4-5 4 5 4-5"/>
+                <rect x="136" y="249" width="68" height="24" rx="12"/>
+              </g>
+              <g fill="currentColor" font-size="14" text-anchor="middle">
+                <text x="170" y="21">Inicio</text><text x="170" y="66">Leer edad</text>
+                <text x="170" y="130">¿Edad ≥ 18?</text><text x="62" y="148">Sí</text><text x="276" y="148">No</text>
+                <text x="80" y="196">Cumple el<tspan x="80" dy="15">corte de edad</tspan></text>
+                <text x="260" y="196">No cumple el<tspan x="260" dy="15">corte de edad</tspan></text>
+                <text x="170" y="266">Fin</text>
+              </g>
+            </svg>
+            <figcaption>El diagrama dibuja los mismos cuatro pasos descritos arriba.</figcaption>
+          </figure>
+          <p><strong>Comprobación:</strong> 17 recorre la rama «No» y 18 recorre la rama «Sí». Ambos caminos muestran un mensaje y llegan al fin.</p>
+        </section>
+        <h3>Práctica final: del dibujo a los pasos</h3>
+        <p>Dibujá el algoritmo de par o impar del capítulo 2. Después tapá el texto y escribí lo que dice el dibujo. Probalo con 0, 7 y 8.</p>
+        <p><strong>Comprobación:</strong> el rombo pregunta si el resto al dividir por 2 es cero. Los resultados son «Par», «Impar» y «Par». Si una entrada muestra dos mensajes o no llega al fin, revisá las flechas antes de cambiar la condición.</p>
+        <p><strong>Para resolver otro problema:</strong> anotá la entrada y la salida, escribí o dibujá los pasos y probalos con un caso típico, un límite y, si corresponde, un dato inválido.</p>
+      </article>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Adaptación de la base didáctica de la Unidad 2</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>
