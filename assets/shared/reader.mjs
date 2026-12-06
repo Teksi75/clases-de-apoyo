@@ -1,16 +1,20 @@
 import { SpeechReader } from '../../lectura/engine.js';
 import { collectSpeech } from './speech-content.mjs';
 
-/** Reuse the existing queue without submitting text to a network voice. */
-export function createReader({ synthesis = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, onChange } = {}) {
-  const local = typeof synthesis?.speak === 'function' ? {
-    getVoices: () => Array.from(synthesis.getVoices?.() ?? []).filter(voice => voice.localService === true),
+/**
+ * Reuse the existing queue. By default only voices that synthesize on the device are offered;
+ * `allowOnlineVoices` also offers the voices the browser reports as network-backed, whose text
+ * leaves the device through the browser vendor's service.
+ */
+export function createReader({ synthesis = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, onChange, allowOnlineVoices = false } = {}) {
+  const available = typeof synthesis?.speak === 'function' ? {
+    getVoices: () => Array.from(synthesis.getVoices?.() ?? []).filter(voice => allowOnlineVoices || voice.localService === true),
     addEventListener: (...args) => synthesis.addEventListener?.(...args),
     removeEventListener: (...args) => synthesis.removeEventListener?.(...args),
     speak: utterance => synthesis.speak(utterance),
     cancel: () => synthesis.cancel?.(), pause: () => synthesis.pause?.(), resume: () => synthesis.resume?.(),
   } : null;
-  return new SpeechReader({ synthesis: local, Utterance, onChange });
+  return new SpeechReader({ synthesis: available, Utterance, onChange });
 }
 
 const STATUS = {
@@ -20,7 +24,7 @@ const STATUS = {
 let mounted = false;
 
 /** Enhance one editorial notebook and leave its static content untouched. */
-export function mountReader({ controls, content, resolveSpeech }) {
+export function mountReader({ controls, content, resolveSpeech, allowOnlineVoices = false }) {
   if (mounted || !controls || !content) return;
   const fields = ['play', 'pause', 'resume', 'stop', 'voice', 'rate', 'start', 'status']
     .map(name => controls.querySelector(`[data-reader-${name}]`));
@@ -44,7 +48,7 @@ export function mountReader({ controls, content, resolveSpeech }) {
     const signature = JSON.stringify(choices);
     if (signature !== voiceOptions) {
       voiceOptions = signature;
-      voice.replaceChildren(...(choices.length ? choices : [['', 'Sin voces locales en español']])
+      voice.replaceChildren(...(choices.length ? choices : [['', allowOnlineVoices ? 'Sin voces en español' : 'Sin voces locales en español']])
         .map(([value, label]) => new view.Option(label, value)));
     }
     if (snapshot.voice) voice.value = snapshot.voice.voiceURI;
@@ -64,11 +68,11 @@ export function mountReader({ controls, content, resolveSpeech }) {
       highlighted?.setAttribute('data-speaking', '');
     }
     setStatus(!supported ? 'Este navegador no ofrece síntesis de voz.'
-      : !voices.length ? 'No hay voces locales en español disponibles en este dispositivo.' : STATUS[state]);
+      : !voices.length ? (allowOnlineVoices ? 'No hay voces en español disponibles en este dispositivo.' : 'No hay voces locales en español disponibles en este dispositivo.') : STATUS[state]);
     if (!active && focusInTransport && !play.disabled) play.focus();
   }
 
-  const reader = createReader({ synthesis: view.speechSynthesis, Utterance: view.SpeechSynthesisUtterance, onChange: render });
+  const reader = createReader({ synthesis: view.speechSynthesis, Utterance: view.SpeechSynthesisUtterance, onChange: render, allowOnlineVoices });
   mounted = true;
   play.addEventListener('click', () => {
     if (play.disabled) return;
