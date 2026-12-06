@@ -29,7 +29,9 @@ Cada material decide si acepta las voces que el navegador informa como disponibl
 | Material | Política | Cómo se declara |
 | --- | --- | --- |
 | Fluidos | Todas las voces en español que informe el navegador | Adaptador en `lectura/ui.js` |
-| Resoluciones lógicas | Todas las voces en español que informe el navegador | `data-reader-voices="any"` en el fieldset de voz |
+| Resoluciones lógicas | Todas las voces en español que informe el navegador; en Android, prueba la voz automática si la lista viene vacía | `data-reader-voices="any"` en la raíz de lectura |
 | Plantilla y cuadernos nuevos | Solo voces locales | Sin el atributo |
 
-El selector no distingue unas de otras. Una política común, o etiquetas «local» y «en línea», requiere una decisión aparte.
+El selector no distingue unas de otras. «Voz automática (español)» no es un modelo detectado: al pulsar reproducir, el lector le pide al navegador que elija una voz para ese idioma. Si la API del navegador informa un fallo con esa opción, el lector muestra el error. Los cuadernos con política de solo voces locales no usan esta alternativa.
+
+En Android, pausar cancela la locución y reanudar reinicia el corte en curso (hasta 200 caracteres), sin volver al inicio del apartado. En escritorio se conserva la pausa nativa.

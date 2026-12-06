@@ -52,8 +52,11 @@ export class SpeechReader {
     this.synthesis = options.synthesis === undefined ? globalThis.speechSynthesis : options.synthesis;
     this.Utterance = options.Utterance === undefined ? globalThis.SpeechSynthesisUtterance : options.Utterance;
     this.onChange = typeof options.onChange === 'function' ? options.onChange : () => {};
+    this.restartChunkOnResume = /\bAndroid\b/i.test(globalThis.navigator?.userAgent ?? '');
     this.blocks = [];
     this.voices = [];
+    this.allowSystemVoice = options.allowSystemVoice === true && this.restartChunkOnResume;
+    this.systemVoice = false;
     this.voice = null;
     this.preferredVoice = null;
     this.rate = 1;
@@ -84,7 +87,7 @@ export class SpeechReader {
     return {
       state: this.state, index: this.index, chunkIndex: this.chunkIndex,
       chunkCount: this.chunks.length, block: this.blocks[this.index] ?? null,
-      voices: [...this.voices], voice: this.voice, rate: this.rate, error: this.error,
+      voices: [...this.voices], voice: this.voice, systemVoice: this.systemVoice, rate: this.rate, error: this.error,
       hasArgentineVoice: this.voices.some(voice => voiceRank(voice) === 0),
       supported: Boolean(this.synthesis && typeof this.synthesis.speak === 'function' && typeof this.Utterance === 'function'),
     };
@@ -93,8 +96,12 @@ export class SpeechReader {
   notify() { if (!this.destroyed) this.onChange(this.snapshot); }
 
   refreshVoices() {
-    try { this.voices = spanishVoices(this.synthesis?.getVoices?.() || []); }
-    catch { this.voices = []; }
+    this.systemVoice = false;
+    try {
+      const reported = Array.from(this.synthesis?.getVoices?.() || []);
+      this.voices = spanishVoices(reported);
+      this.systemVoice = this.allowSystemVoice && reported.length === 0;
+    } catch { this.voices = []; }
     this.voice = this.voices.find(voice => sameVoice(voice, this.preferredVoice)) ?? this.voices[0] ?? null;
   }
 
@@ -208,12 +215,15 @@ export class SpeechReader {
     if (!this.snapshot.supported) { this.fail('La síntesis de voz no está disponible.'); return; }
     // Refresh before every utterance so a removed voice cannot fall back to a foreign one.
     this.refreshVoices();
-    if (!this.voice) { this.fail('No hay voces en español disponibles.'); return; }
+    if (!this.voice && !this.systemVoice) { this.fail('No hay voces en español disponibles.'); return; }
     const token = ++this.token;
+    const explicitVoice = this.voice;
+    const synthesisError = reason => explicitVoice ? `Error de síntesis: ${reason}`
+      : 'El navegador no pudo reproducir la voz automática en español.';
     try {
       const utterance = new this.Utterance(this.chunks[this.chunkIndex]);
-      utterance.voice = this.voice;
-      utterance.lang = this.voice.lang;
+      if (explicitVoice) utterance.voice = explicitVoice;
+      utterance.lang = explicitVoice?.lang ?? 'es';
       utterance.rate = this.rate;
       this.active = utterance;
       utterance.onend = () => {
@@ -225,7 +235,7 @@ export class SpeechReader {
       };
       utterance.onerror = event => {
         if (this.destroyed || token !== this.token || this.active !== utterance) return;
-        this.fail(`Error de síntesis: ${event?.error || 'desconocido'}`);
+        this.fail(synthesisError(event?.error || 'desconocido'));
       };
       this.notify();
       if (this.destroyed || token !== this.token || this.active !== utterance) return;
@@ -237,7 +247,7 @@ export class SpeechReader {
       }
       this.synthesis.speak(utterance);
     } catch (error) {
-      if (token === this.token) this.fail(`Error de síntesis: ${error?.message || String(error)}`);
+      if (token === this.token) this.fail(synthesisError(error?.message || String(error)));
     }
   }
 
@@ -251,7 +261,11 @@ export class SpeechReader {
   pause() {
     if (this.destroyed || this.state !== 'playing') return;
     this.state = 'paused';
-    try { this.synthesis?.pause?.(); this.nativePaused = true; } catch { /* native pause is platform dependent */ }
+    // Android speech engines can stall on native resume. Keep the chunk position, not the utterance.
+    if (this.restartChunkOnResume) this.cancel();
+    else {
+      try { this.synthesis?.pause?.(); this.nativePaused = true; } catch { /* native pause is platform dependent */ }
+    }
     this.notify();
   }
 
@@ -265,7 +279,7 @@ export class SpeechReader {
     if (this.state === 'error') { this.play(); return; }
     if (this.state !== 'paused') return;
     this.state = 'playing';
-    this.resumeNative();
+    if (!this.restartChunkOnResume) this.resumeNative();
     if (this.active) this.notify();
     else this.startChunk();
   }

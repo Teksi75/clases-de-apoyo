@@ -41,7 +41,7 @@ export function mountReaderPlayer({ content, launcherHost, panelHost = content?.
     launcherHost, panelHost, before, spaceTarget: document.body, materialTitle, onSpaceIncrease: followActive, onAction,
   });
   const reader = createReader({
-    synthesis: view.speechSynthesis, Utterance: view.SpeechSynthesisUtterance, onChange: render, allowOnlineVoices,
+    synthesis: view.speechSynthesis, Utterance: view.SpeechSynthesisUtterance, onChange: render, allowOnlineVoices, allowSystemVoice: true,
   });
 
   const contextTitle = () => targets.get(context)?.title ?? 'Todo el cuaderno';
@@ -131,8 +131,11 @@ export function mountReaderPlayer({ content, launcherHost, panelHost = content?.
     const sectionTitle = context
       ? queue.slice(0, selected + 1).reverse().find(block => block.element.localName === 'h3')?.text
       : headingNow?.block.text;
+    const automatic = snapshot.supported && snapshot.systemVoice;
     const unavailable = !snapshot.supported ? 'La síntesis de voz no está disponible.' :
-      !snapshot.voices.length ? 'No hay voces en español disponibles.' : '';
+      !snapshot.voices.length && !automatic ? 'No hay voces en español disponibles.' : '';
+    const voiceOptions = automatic ? [option('', 'Voz automática (español)')] :
+      snapshot.voices.map(item => option(item.voiceURI, `${item.name} (${item.lang})`));
     const transport = snapshot.error || STATUS[snapshot.state];
     const status = !unavailable || transport === unavailable ? transport :
       snapshot.state === 'idle' ? unavailable : `${transport} ${unavailable}`;
@@ -141,12 +144,13 @@ export function mountReaderPlayer({ content, launcherHost, panelHost = content?.
       location: current ? [contextTitle(), sectionTitle].filter(Boolean).join(' / ') : EMPTY_SCOPE,
       progress: current ? { value: selected + 1, max: queue.length } : null,
       voiceNotice: !snapshot.supported ? 'La síntesis de voz no está disponible en este navegador.' :
-        unavailable || (!snapshot.hasArgentineVoice ? 'No hay voz argentina (es-AR); se usa otra voz en español.' : ''),
+        automatic ? 'El navegador no informa voces. Al reproducir se prueba su voz automática en español.' :
+          unavailable || (!snapshot.hasArgentineVoice ? 'No hay voz argentina (es-AR); se usa otra voz en español.' : ''),
       menus: {
         chapter: menu([option('', 'Todo el cuaderno'), ...[...targets].map(([id, { title }]) => option(id, title))], context),
         heading: menu(headings.map(({ index, block }) => option(index, block.text)), headingNow?.index ?? ''),
         point: menu(queue.map((block, index) => option(index, block.text)), selected),
-        voice: menu(snapshot.voices.map(item => option(item.voiceURI, `${item.name} (${item.lang})`)), snapshot.voice?.voiceURI ?? ''),
+        voice: menu(voiceOptions, snapshot.voice?.voiceURI ?? ''),
         rate: menu(RATES.map(value => option(value, `${String(value).replace('.', ',')}×`)), snapshot.rate),
       },
     });

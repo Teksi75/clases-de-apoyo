@@ -150,6 +150,32 @@ test('native pause and resume retain the same active utterance', () => {
   assert.equal(reader.snapshot.state, 'finished');
 });
 
+test('Android pause cancels and resumes from the same chunk without a native resume', t => {
+  t.mock.getter(globalThis, 'navigator', () => ({ userAgent: 'Mozilla/5.0 (Linux; Android 15)' }));
+  const { synthesis, reader } = setup();
+  reader.setBlocks([block('a', 'uno '.repeat(110)), block('b')]);
+  reader.play();
+  synthesis.spoken[0].onend();
+  const beforePause = synthesis.spoken.at(-1);
+  const cancels = synthesis.cancels;
+  reader.pause();
+  assert.equal(synthesis.cancels, cancels + 1);
+  assert.equal(synthesis.pauses, 0);
+  beforePause.onend();
+  beforePause.onerror({ error: 'canceled' });
+  assert.equal(synthesis.spoken.length, 2);
+  assert.equal(reader.snapshot.state, 'paused');
+  assert.equal(reader.snapshot.chunkIndex, 1);
+  reader.resume();
+  assert.equal(synthesis.resumes, 0);
+  assert.equal(synthesis.spoken.length, 3);
+  assert.equal(synthesis.spoken[2].text, beforePause.text);
+  assert.equal(reader.snapshot.state, 'playing');
+  assert.equal(reader.snapshot.index, 0);
+  assert.equal(reader.snapshot.chunkIndex, 1);
+  assert.equal(reader.snapshot.error, null);
+});
+
 test('stop, skip and replacement invalidate late end and error events', () => {
   const { synthesis, reader } = setup();
   reader.setBlocks([block('a'), block('b'), block('c')]);

@@ -195,6 +195,28 @@ await withBrowser(async context => {
 await withBrowser(async context => {
   const { evaluate } = context;
   await start(context);
+  assert.deepEqual(await evaluate(`(() => { get('open').click();
+    const option = get('voice').options[0]?.textContent;
+    const before = spoken.length;
+    get('play').click();
+    const first = spoken.at(-1);
+    const playing = get('status').textContent;
+    first?.onerror({ error: 'voice-unavailable' });
+    const failure = get('status').textContent;
+    const afterError = spoken.length;
+    ${sampleVoices}
+    const afterDiscovery = spoken.length;
+    get('play').click();
+    return { option, before, lang: first?.lang, explicitVoice: Boolean(first?.voice), playing, failure,
+      afterError, afterDiscovery, nextVoice: spoken.at(-1)?.voice?.voiceURI, errors };
+  })()`), { option: 'Voz automática (español)', before: 0, lang: 'es', explicitVoice: false, playing: 'Leyendo.',
+    failure: 'El navegador no pudo reproducir la voz automática en español.',
+    afterError: 1, afterDiscovery: 1, nextVoice: 'ar', errors: [] });
+}, { beforeNavigate: stub + `Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Linux; Android 15)' });` });
+
+await withBrowser(async context => {
+  const { evaluate } = context;
+  await start(context);
   assert.deepEqual(await evaluate(`(() => { get('open').click(); get('play').click();
     return { speech: typeof speechSynthesis, status: get('status').textContent,
       narrated: document.querySelectorAll('math[data-speech]').length, chapters: document.querySelectorAll('article[id]').length, errors };
