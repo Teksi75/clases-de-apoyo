@@ -6,7 +6,7 @@ import { collectSpeech } from './speech-content.mjs';
  * `allowOnlineVoices` also offers the voices the browser reports as network-backed, whose text
  * leaves the device through the browser vendor's service.
  */
-export function createReader({ synthesis = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, onChange, allowOnlineVoices = false } = {}) {
+export function createReader({ synthesis = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance, onChange, allowOnlineVoices = false, allowSystemVoice = false } = {}) {
   const available = typeof synthesis?.speak === 'function' ? {
     getVoices: () => Array.from(synthesis.getVoices?.() ?? []).filter(voice => allowOnlineVoices || voice.localService === true),
     addEventListener: (...args) => synthesis.addEventListener?.(...args),
@@ -14,7 +14,7 @@ export function createReader({ synthesis = globalThis.speechSynthesis, Utterance
     speak: utterance => synthesis.speak(utterance),
     cancel: () => synthesis.cancel?.(), pause: () => synthesis.pause?.(), resume: () => synthesis.resume?.(),
   } : null;
-  return new SpeechReader({ synthesis: available, Utterance, onChange });
+  return new SpeechReader({ synthesis: available, Utterance, onChange, allowSystemVoice: allowOnlineVoices && allowSystemVoice });
 }
 
 const STATUS = {
