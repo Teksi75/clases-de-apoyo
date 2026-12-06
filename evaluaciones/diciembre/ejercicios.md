@@ -110,7 +110,7 @@ El enunciado no fija la unidad de `t`. Las tasas de esta sección se expresan en
 
 > El compuesto A estabiliza el reactor a 85 °C; el B, a 82 °C; y el C, a 80 °C. Determinar qué compuesto utiliza el reactor.
 
-**Pista.** Buscá a qué temperatura se acerca el reactor si dejás pasar mucho tiempo, no la temperatura en un instante particular.
+**Pista.** Buscá a qué temperatura se acerca el reactor si dejás pasar mucho tiempo, no la temperatura en un instante particular. Para repasar esta diferencia, volvé a [Límites al infinito y asíntotas horizontales](../../teoria/index.html#limites-l%C3%ADmites-al-infinito-y-as%C3%ADntotas-horizontales).
 
 1. Como `e^(−0,3t) = 1/e^(0,3t)` y el denominador crece sin límite, la fracción se acerca a cero.
 2. Por eso `T(t)` se acerca a `80 °C`. En símbolos, `lim(t → ∞) T(t) = 80 °C`: la flecha indica que hacemos crecer `t` sin cota, no que evaluamos `T` en un tiempo llamado infinito.

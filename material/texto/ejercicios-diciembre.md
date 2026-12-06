@@ -15,6 +15,8 @@ Un dron despega verticalmente. Su posición está modelada por `h(t) = 2t² + 5t
 3. El techo del lugar tiene una altura de 20 metros. Determinar cuánto tarda el dron en tocarlo.
 4. Si el dron no volara en un lugar cerrado, ¿a qué altura llegaría a los 5 segundos de vuelo?
 
+<a id="reactor"></a>
+
 ### 2. Temperatura de un reactor químico
 
 La temperatura (en °C) de un pequeño reactor está dada por `T(t) = 80 − 20e^(−0,3t)`.

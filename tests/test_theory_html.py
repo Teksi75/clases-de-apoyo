@@ -9,6 +9,11 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "teoria"
 CHAPTERS = {"funciones": "01-funciones.md", "limites": "02-limites.md"}
+# These two student pages are published by Pages from Markdown, unlike theory itself.
+PAGES_PRACTICE_SOURCES = {
+    "../material/texto/examen-simulacro.html#helicoptero": "examen-simulacro.md",
+    "../material/texto/ejercicios-diciembre.html#reactor": "ejercicios-diciembre.md",
+}
 
 
 class Content(HTMLParser):
@@ -78,8 +83,13 @@ class TheoryHTMLTests(unittest.TestCase):
             headings = re.findall(r'<h[1-6]\b[^>]*id="([^"]+)"', article)
             self.assertTrue(headings)
             self.assertTrue(all(item.startswith(chapter + "-") for item in headings))
+        self.assertTrue(PAGES_PRACTICE_SOURCES.keys() <= set(self.page.links))
         for link in self.page.links:
             parsed = urlsplit(link)
+            if link in PAGES_PRACTICE_SOURCES:
+                source = ROOT / "material" / "texto" / PAGES_PRACTICE_SOURCES[link]
+                self.assertEqual(Content(source.read_text(encoding="utf-8")).ids.count(parsed.fragment), 1, link)
+                continue
             if parsed.scheme:
                 continue
             path = FOLDER / unquote(parsed.path) if parsed.path else FOLDER / "index.html"

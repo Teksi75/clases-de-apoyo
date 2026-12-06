@@ -24,13 +24,9 @@ Base de conocimiento y planificación inicial para preparar clases a partir de m
 6. La [resolución pedagógica de EVA1](evaluaciones/eva1.html) desarrolla los incisos a–d paso a paso, con fórmulas, tablas y gráfica disponibles sin conexión.
 7. La [resolución del TP2 · Límites](evaluaciones/tp2.html) reúne la lectura de los gráficos originales, cálculo de límites, asíntotas, continuidad y el modelo del peaje. Distingue valores exactos de aproximaciones y señala las limitaciones del PDF. Se puede abrir sin conexión; conserva la estética y la navegación del cuaderno de teoría.
 
-### Material para resolver · Diciembre
+### Práctica y evaluaciones de Análisis Matemático
 
-Práctica de Matemática de 5.º año. Los enunciados están transcriptos y enlazan a sus originales. Intentá resolverlos primero; después consultá el [solucionario de diciembre](evaluaciones/diciembre/README.md), con una guía para empezar desde cero, pistas y comprobaciones.
-
-- [Ejercicios adicionales](material/texto/ejercicios-diciembre.md): cinco problemas de límites, derivadas e integrales.
-- [Examen simulacro](material/texto/examen-simulacro.md): diez consignas sobre dos modelos de helicóptero.
-- [Mesa de diciembre · Lanzamiento de un cohete](material/texto/mesa-diciembre-cohete.md): siete consignas y descripción del gráfico; la hoja está fechada el 15/12/2025.
+Abrí el [índice de práctica y evaluaciones](evaluaciones/analisis-matematico/index.html): ejercicios contextualizados, un simulacro sobre helicópteros y una mesa de examen sobre el lanzamiento de un cohete. Entrá por los **enunciados** si querés intentar resolverlos por tu cuenta, o por las **resoluciones** para consultar pistas, pasos y comprobaciones. También podés empezar por la [guía para elegir qué herramienta usar](evaluaciones/diciembre/README.md).
 
 ## Mecánica de fluidos
 

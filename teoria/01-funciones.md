@@ -134,6 +134,8 @@ $$
 
 el discriminante $b^2-4ac$ indica dos raíces reales si es positivo, una raíz doble si es cero y ninguna raíz real si es negativo. Una parábola puede, por tanto, no cortar el eje horizontal.
 
+Para practicar cómo se interpretan las raíces y el vértice en una situación real, probá con el [enunciado sin resolver del simulacro sobre la altura de un helicóptero](../material/texto/examen-simulacro.html#helicoptero).
+
 ## 8. Modelo de EVA1: la altura de una pelota
 
 Para seguir todos los pasos de los incisos a–d, consultar la [resolución pedagógica de EVA1](../evaluaciones/eva1.html), con gráfica y distinción entre altura y distancias.
