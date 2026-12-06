@@ -10,6 +10,7 @@ Materiales, ejercicios y evaluaciones de clases de apoyo en distintas materias. 
 |---|---|---|
 | Análisis matemático | [Funciones / Límites](teoria/index.html) | [teoria/README.md](teoria/README.md) |
 | Mecánica de fluidos | [Mecánica de los fluidos](fluidos/index.html) | [fluidos/README.md](fluidos/README.md) |
+| Informática · Unidad 2 | [Resoluciones lógicas](resoluciones-logicas/index.html) | Sin fuentes editables: HTML único |
 
 ## Análisis matemático
 
@@ -27,6 +28,10 @@ Base de conocimiento y planificación inicial para preparar clases a partir de m
 
 Abrir el [cuaderno de Mecánica de los Fluidos](fluidos/index.html): siete capítulos de hidrostática con fórmulas, esquemas y diecisiete ejercicios resueltos, más un capítulo de evaluaciones con el examen del Tema 1 y la Recuperación de Saberes, y el capítulo del Trabajo Práctico n.º 1, transcriptos y resueltos. Es material de Física, independiente de la secuencia de Análisis Matemático. Se conservan las [fuentes editables](fluidos/README.md).
 
+## Resoluciones lógicas
+
+Abrir el [cuaderno de Resoluciones lógicas](resoluciones-logicas/index.html): cinco capítulos de Informática para pasar del enunciado a un algoritmo que se puede explicar y comprobar, con pseudocódigo, decisiones, casos, bucles y diagramas de flujo, más prácticas con su comprobación. Funciona sin conexión y se lee con el mismo reproductor de voz que el cuaderno de Mecánica de los Fluidos. No tiene fuentes editables: el cuaderno es un único HTML.
+
 ## Estructura
 
 | Carpeta o archivo | Contenido |
@@ -38,6 +43,7 @@ Abrir el [cuaderno de Mecánica de los Fluidos](fluidos/index.html): siete capí
 | [teoria/](teoria/README.md) | Apuntes desarrollados de funciones y límites para estudiantes de secundario; elaboración docente con fuentes identificadas. |
 | [fluidos/](fluidos/README.md) | Cuaderno de Mecánica de los Fluidos en HTML, sin conexión: densidad, presión, hidrostática, Pascal, empuje y estabilidad, con ejercicios y sus resoluciones, un capítulo de evaluaciones con dos exámenes y el capítulo del Trabajo Práctico n.º 1, transcriptos y resueltos. Se genera desde Markdown con Pandoc. |
 | [conocimiento/](conocimiento/) | Fichas temáticas, prerrequisitos, alertas y referencias. |
+| [resoluciones-logicas/](resoluciones-logicas/index.html) | Cuaderno de Resoluciones lógicas en HTML, sin conexión: pseudocódigo, decisiones, casos, bucles y diagramas de flujo, con prácticas y sus comprobaciones. Es un único HTML, sin fuentes editables. |
 | [planificacion/](planificacion/) | Secuencia ajustable y plantilla para nuevas clases. |
 | [evaluaciones/diagnosticos/](evaluaciones/diagnosticos/) | Cuatro pruebas matemáticas por tema y guía docente separada; sin computación ni electrónica. |
 | [clases/analisis/](clases/analisis/) | Clases de Análisis Matemático. |
