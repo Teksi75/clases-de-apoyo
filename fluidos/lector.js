@@ -3,6 +3,7 @@ import { mathRules } from './lectura-matematica.js';
 
 mountReader({
   root: document.querySelector('main#contenido'),
+  materialTitle: 'Mecánica de los fluidos',
   contentSelector: ':scope > article',
   chapterSelector: 'article',
   chapterHeadingSelector: 'h1, h2',

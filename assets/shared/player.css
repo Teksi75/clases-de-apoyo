@@ -1,0 +1,172 @@
+.lector, [data-lector-open] {
+  --player-ink: var(--ink, #f2eee5);
+  --player-muted: var(--muted, #bcb8af);
+  --player-surface: var(--paper, #202020);
+  --player-control: #312d29;
+  --player-border: #80776d;
+  --player-accent: var(--accent-strong, #ff4b16);
+  --player-focus: var(--accent, #ff805c);
+}
+
+.lector [hidden] { display: none !important; }
+.lector-barra, .lector-mini {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  padding: .25rem max(.625rem, env(safe-area-inset-right))
+    calc(.25rem + env(safe-area-inset-bottom)) max(.625rem, env(safe-area-inset-left));
+  border: 1px solid var(--player-border);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--player-surface);
+  color: var(--player-ink);
+  color-scheme: dark;
+  font: .875rem/1.3 var(--font, system-ui, sans-serif);
+}
+.lector-barra {
+  display: grid;
+  align-items: center;
+  grid-template: "settings settings settings settings" minmax(0, auto)
+    "info transport prefs window" auto / minmax(0, 1fr) auto auto auto;
+  column-gap: .65rem;
+  max-block-size: 68vh;
+  max-block-size: 68dvh;
+}
+.lector-informacion {
+  grid-area: info;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .0625rem .6rem;
+}
+.lector-informacion :is(strong, .lector-material) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lector-material { color: var(--player-muted); font-size: .8em; }
+.lector-insignia {
+  grid-column: 1;
+  grid-row: 1 / 5;
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: .65rem;
+  background: #462b1e;
+  color: var(--player-accent);
+}
+.lector-metadata { color: var(--player-muted); overflow-wrap: anywhere; }
+[data-lector-progress]:not(:empty)::before { content: "· "; }
+.lector progress {
+  appearance: none;
+  inline-size: 100%;
+  block-size: .35rem;
+  margin-block: .2rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: #5d554c;
+  color: var(--player-accent);
+  accent-color: var(--player-accent);
+}
+.lector progress::-webkit-progress-bar { background: #5d554c; }
+.lector progress::-webkit-progress-value { background: var(--player-accent); }
+.lector progress::-moz-progress-bar { background: var(--player-accent); }
+.lector-transporte { grid-area: transport; }
+.lector-preferencias { grid-area: prefs; }
+.lector-ventana { grid-area: window; }
+.lector-transporte, .lector-preferencias, .lector-ventana {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+.lector svg, [data-lector-open] svg { display: block; flex: none; inline-size: 1.375rem; block-size: 1.375rem; }
+.lector button, .lector select {
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--player-border);
+  border-radius: .65rem;
+  padding: .35rem .6rem;
+  background: var(--player-control);
+  color: var(--player-ink);
+  font: inherit;
+}
+.lector button { display: inline-grid; place-items: center; cursor: pointer; }
+.lector [data-lector-play], .lector [data-lector-mini-play] {
+  border-color: var(--player-accent);
+  border-radius: 50%;
+  background: var(--player-accent);
+  color: #201610;
+}
+.lector [data-lector-play] { inline-size: 52px; block-size: 52px; }
+.lector :is(button, select, input):focus-visible {
+  outline: 2px solid var(--player-focus);
+  outline-offset: 2px;
+}
+.lector [aria-expanded="true"] { border-color: var(--player-accent); }
+[data-lector-open] { display: inline-flex; align-items: center; gap: .35rem; min-block-size: 44px; }
+.lector-configuracion {
+  grid-area: settings;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem .75rem;
+  overflow: auto;
+  padding: .6rem .5rem;
+  margin-block-end: .4rem;
+  border-bottom: 1px solid var(--player-border);
+  overscroll-behavior: contain;
+}
+.lector-configuracion label { display: grid; align-content: start; gap: .25rem; }
+.lector-configuracion select { inline-size: 100%; }
+.lector-configuracion p { margin: 0; color: var(--player-muted); }
+.lector-configuracion p:empty { display: none; }
+.lector-configuracion p, .lector-configuracion .lector-seguimiento { grid-column: 1 / -1; }
+.lector-configuracion .lector-seguimiento {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  gap: .6rem;
+  cursor: pointer;
+}
+.lector-seguimiento input { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--player-accent); }
+.lector-configuracion button { justify-self: start; }
+.lector-mini {
+  inset-inline-start: auto;
+  max-inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .35rem;
+}
+.lector-mini [role="status"] { flex: 1 1 8rem; overflow-wrap: anywhere; }
+
+@media (max-width: 42rem) and (min-height: 24rem), (max-width: 32rem) {
+  .lector-barra {
+    grid-template: "settings settings settings" minmax(0, auto)
+      "info info info" auto "transport prefs window" auto / minmax(0, 1fr) auto auto;
+    column-gap: 4px;
+    row-gap: .18rem;
+  }
+  .lector-insignia { display: none; }
+  .lector-informacion { grid-template-columns: minmax(0, 1fr); }
+  .lector-transporte { flex-wrap: wrap; }
+  .lector button { padding-inline: 0; }
+  .lector-configuracion button { padding-inline: .6rem; }
+}
+@media (min-width: 32.01rem) and (max-height: 24rem) {
+  .lector-insignia { display: none; }
+  .lector-informacion { grid-template-columns: minmax(0, 1fr); line-height: 1.2; }
+}
+@media (max-width: 23rem) {
+  .lector-configuracion { grid-template-columns: minmax(0, 1fr); }
+}
+/* La reserva corresponde al reproductor visible, incluida su configuración. */
+body { padding-bottom: var(--lector-space, 0px); }
+.lector-activo { outline: 3px solid var(--accent, #eabf59); outline-offset: 4px; }
+@media (forced-colors: active) { .lector-activo { outline-color: Highlight; } }
+@media print {
+  .lector, [data-lector-open] { display: none; }
+  .lector-activo { outline: none; }
+  body { padding-bottom: 0; }
+}
