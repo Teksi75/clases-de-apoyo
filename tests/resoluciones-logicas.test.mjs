@@ -10,10 +10,8 @@ test('publica un cuaderno navegable con recursos locales y cinco capítulos sele
   assert.match(html, /<title>Resoluciones lógicas · Clases de Apoyo<\/title>/);
   assert.match(html, /<main\b[^>]*\bid="contenido"[^>]*\btabindex="-1"/);
   assert.match(html, /<fieldset data-size-controls hidden>/);
-  assert.match(html, /<fieldset data-reader-controls hidden>/);
-  assert.match(html, /<button[^>]+data-reader-launch[^>]+aria-controls="lector"[^>]+aria-expanded="false"[^>]*>Escuchar<\/button>/);
-  assert.match(html, /<div id="lector"[^>]+data-reader-dock[^>]+hidden[^>]*>[\s\S]*?<fieldset data-reader-controls hidden>/);
-  assert.match(html, /<button[^>]+data-reader-close[^>]*>Cerrar lector<\/button>/);
+  assert.match(html, /<div class="notebook-reading" data-reading-content data-reader-title="Resoluciones lógicas" data-reader-voices="any">/);
+  assert.doesNotMatch(html, /data-reader-(?:dock|launch|controls)/, 'la barra anterior no convive con el reproductor compartido');
   assert.match(html, /data-reading-content/);
   assert.match(html, /<math data-speech="[^"<>]+">/);
   assert.match(html, /href="#contenido"/);
@@ -30,7 +28,7 @@ test('publica un cuaderno navegable con recursos locales y cinco capítulos sele
 
   const assets = [...html.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+)"/g)]
     .map((match) => match[1]);
-  assert.deepEqual(assets, ['design-tokens.css', 'notebook.css', 'accessibility.css', 'reader-dock.css', 'notebook.mjs', 'reader-dock.mjs']
+  assert.deepEqual(assets, ['design-tokens.css', 'notebook.css', 'accessibility.css', 'player.css', 'notebook.mjs', 'reader-player.mjs']
     .map((name) => `../assets/shared/${name}`));
   await Promise.all(assets.map((path) => readFile(new URL(path, page))));
 });

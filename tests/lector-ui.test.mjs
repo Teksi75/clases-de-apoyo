@@ -117,6 +117,8 @@ await withBrowser(async ({ evaluate, call, screenshot }) => {
   assert.match(await run('return document.querySelector("[data-lector-status]").textContent'), /leyendo/i);
   for (const width of [320, 375, 1280]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 400 });
+    // Measure after the viewport change and its ResizeObserver delivery, not during the prior frame.
+    await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
     assert.equal(await run('return document.documentElement.scrollWidth <= innerWidth'), true, `F19: sin desborde ${width}`);
     const layout = await run(`const p=document.querySelector('[data-lector-bar]').getBoundingClientRect(); const controls=[...document.querySelectorAll('[data-lector-bar] button, [data-lector-bar] select')].filter(e=>e.getClientRects().length); return { inside:p.left>=0 && p.right<=innerWidth+1, usable:controls.every(e=>{const r=e.getBoundingClientRect(); return r.width>=24 && r.height>=24 && r.left>=p.left-1 && r.right<=p.right+1}) };`);
     assert.deepEqual(layout, {inside:true, usable:true}, `F19: controles ${width}`);

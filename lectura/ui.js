@@ -1,6 +1,7 @@
 import { SpeechReader } from './engine.js';
 import { extractBlocks } from './extractor.js';
 import { createMathNarrator } from './math.js';
+import { mountPlayer } from '../assets/shared/player.mjs';
 
 const speeds = [0.8, 1, 1.2, 1.5];
 function nearestSpeed(value) {
@@ -13,52 +14,13 @@ function nearestSpeed(value) {
 }
 
 // La posición seleccionada y la presentación son independientes del estado del motor.
-export function mountReader({ root, storageKey, mathRules = [], indexSelector = '', ...extractOptions }) {
+export function mountReader({ root, storageKey, mathRules = [], indexSelector = '', materialTitle, ...extractOptions }) {
   if (!root) throw new TypeError('Se requiere un elemento raíz');
-  const trigger = document.createElement('button');
-  trigger.type = 'button';
-  trigger.dataset.lectorOpen = '';
-  trigger.innerHTML = '<span aria-hidden="true">🎧</span> Escuchar';
-  (root.querySelector('.reading-controls') || root).append(trigger);
-  const panel = document.createElement('section');
-  panel.className = 'lector';
-  panel.dataset.lector = '';
-  panel.setAttribute('aria-label', 'Lector de voz');
-  panel.innerHTML = `
-    <div class="lector-barra" data-lector-bar hidden>
-      <div class="lector-informacion"><strong data-lector-location></strong><span><span data-lector-status role="status" aria-live="polite"></span> <span data-lector-progress></span></span></div>
-      <div class="lector-transporte">
-        <button type="button" data-lector-previous aria-label="Fragmento anterior">Anterior</button>
-        <button type="button" data-lector-play>Reproducir</button>
-        <button type="button" data-lector-next aria-label="Fragmento siguiente">Siguiente</button>
-        <button type="button" data-lector-follow hidden>Seguir lectura</button>
-      </div>
-      <div class="lector-secundarios">
-        <label>Velocidad <select data-lector-rate><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select></label>
-        <button type="button" data-lector-settings-toggle aria-expanded="false" aria-controls="lector-configuracion">Configuración</button>
-        <button type="button" data-lector-minimize>Minimizar</button>
-        <button type="button" data-lector-close>Cerrar lector</button>
-      </div>
-      <div class="lector-configuracion" id="lector-configuracion" data-lector-settings hidden>
-        <label>Capítulo <select data-lector-chapter></select></label>
-        <label>Encabezado <select data-lector-heading></select></label>
-        <label>Punto de lectura <select data-lector-point></select></label>
-        <label>Voz <select data-lector-voice></select></label>
-        <p data-lector-voices-status></p>
-        <p>La voz y la velocidad cambian en el próximo fragmento.</p>
-        <button type="button" data-lector-stop>Detener</button>
-      </div>
-    </div>
-    <div class="lector-mini" data-lector-mini hidden>
-      <span data-lector-mini-status></span>
-      <button type="button" data-lector-mini-play>Reproducir</button>
-      <button type="button" data-lector-mini-follow hidden>Seguir lectura</button>
-      <button type="button" data-lector-restore>Restaurar lector</button>
-      <button type="button" data-lector-mini-close>Cerrar lector</button>
-    </div>`;
-  root.insertBefore(panel, root.querySelector('article'));
-  const $ = name => panel.querySelector(`[data-lector-${name}]`);
-  const chapter = $('chapter'), heading = $('heading'), point = $('point'), voice = $('voice'), rate = $('rate');
+  const view = mountPlayer({
+    launcherHost: root.querySelector('.reading-controls') || root,
+    panelHost: root, before: root.querySelector('article'),
+    spaceTarget: document.body, materialTitle, onSpaceIncrease: followActive, onAction,
+  });
   let saved = {};
   try {
     const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -67,7 +29,9 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
   let preferred = typeof saved.voiceURI === 'string' ? saved.voiceURI : '';
   let appliedPreference = '';
   let selected = 0, blocks = [], highlighted = null, changingQueue = false;
-  let message = '', reader, presentation = 'closed', following = true, queueDirty = false;
+  let reader, followEnabled = true, followSuspended = false, queueDirty = false;
+  const followKey = `${storageKey}-follow`;
+  try { followEnabled = sessionStorage.getItem(followKey) !== 'off'; } catch { /* preferencia en memoria */ }
   const narrator = createMathNarrator(mathRules);
   const opts = { ...extractOptions, narrateMath: narrator };
   const extract = () => extractBlocks(root, opts).map(block => ({ ...block,
@@ -75,32 +39,28 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
   const persist = () => {
     const current = blocks[selected];
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ voiceURI: preferred, rate: Number(rate.value),
+      localStorage.setItem(storageKey, JSON.stringify({ voiceURI: preferred, rate: reader.snapshot.rate,
         chapterId: current?.chapterId || '', blockId: current?.id || '' }));
     } catch { /* seguir funcionando sin almacenamiento */ }
   };
   const clearHighlight = () => { highlighted?.classList.remove('lector-activo'); highlighted = null; };
-  const option = (select, value, label) => {
-    const item = document.createElement('option'); item.value = value; item.textContent = label; select.append(item);
-  };
-  function showSelection() {
+  const option = (value, label) => ({ value: String(value), label });
+  const menu = (options, value) => ({ options, value: String(value) });
+  function describeSelection() {
     const current = blocks[selected];
     const chapters = [...new Map(blocks.map(b => [b.chapterId, b.chapterTitle || b.chapterId])).entries()];
-    chapter.replaceChildren();
-    for (const [id, title] of chapters) option(chapter, id, title);
-    chapter.value = current?.chapterId || '';
     const local = blocks.map((block, index) => ({ block, index })).filter(({ block }) => block.chapterId === current?.chapterId);
     const headings = local.filter(({ block }) => block.element.matches(`${extractOptions.chapterHeadingSelector || 'h1, h2'}, ${extractOptions.sectionHeadingSelector || 'h3, h4, h5, h6'}`));
-    heading.replaceChildren(); point.replaceChildren();
-    for (const item of headings) option(heading, String(item.index), item.block.text);
-    for (const item of local) option(point, String(item.index), item.block.text);
-    heading.value = String(headings.filter(item => item.index <= selected).at(-1)?.index ?? '');
-    point.value = String(selected);
-    $('progress').textContent = current ? `Fragmento ${local.findIndex(item => item.index === selected) + 1} de ${local.length}` : '';
-    $('location').textContent = current ? [current.chapterTitle, current.sectionTitle].filter(Boolean).join(' / ') : 'No hay bloques visibles para leer.';
+    return {
+      chapter: menu(chapters.map(([id, title]) => option(id, title)), current?.chapterId || ''),
+      heading: menu(headings.map(({ index, block }) => option(index, block.text)), headings.filter(item => item.index <= selected).at(-1)?.index ?? ''),
+      point: menu(local.map(({ index, block }) => option(index, block.text)), selected),
+      progress: current ? { value: local.findIndex(item => item.index === selected) + 1, max: local.length } : null,
+      location: current ? [current.chapterTitle, current.sectionTitle].filter(Boolean).join(' / ') : 'No hay bloques visibles para leer.',
+    };
   }
   function followActive() {
-    if (!following || presentation === 'closed' || !highlighted) return;
+    if (!followEnabled || followSuspended || view.presentation === 'closed' || !highlighted) return;
     const rect = highlighted.getBoundingClientRect();
     let top = 12, bottom = innerHeight - 12;
     for (const element of document.body.querySelectorAll('*')) {
@@ -118,20 +78,24 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
   function render(snapshot) {
     if (changingQueue) return;
     if (['playing', 'paused', 'finished'].includes(snapshot.state) && snapshot.index >= 0) selected = snapshot.index;
-    showSelection();
-    voice.replaceChildren();
-    for (const item of snapshot.voices) option(voice, item.voiceURI, `${item.name} (${item.lang})`);
-    voice.value = snapshot.voice?.voiceURI || '';
-    $('voices-status').textContent = !snapshot.supported ? 'La síntesis de voz no está disponible en este navegador.' :
-      !snapshot.voices.length ? 'No hay voces en español disponibles.' :
-      !snapshot.hasArgentineVoice ? 'No hay voz argentina (es-AR); se usa otra voz en español.' : '';
-    rate.value = String(snapshot.rate);
-    const status = snapshot.error || message || (!snapshot.supported ? 'La síntesis de voz no está disponible.' :
-      ({ idle: 'Listo para reproducir.', playing: 'Leyendo.', paused: 'En pausa.', stopped: 'Detenido.', finished: 'Lectura terminada.', error: 'Error de lectura.' }[snapshot.state]));
-    $('status').textContent = status;
-    $('mini-status').textContent = status;
-    $('play').textContent = $('mini-play').textContent = snapshot.state === 'playing' ? 'Pausar' : snapshot.state === 'paused' ? 'Reanudar' : 'Reproducir';
-    const active = presentation !== 'closed' && ['playing', 'paused'].includes(snapshot.state) ? snapshot.block?.element : null;
+    const { chapter, heading, point, progress, location } = describeSelection();
+    const unavailable = !snapshot.supported ? 'La síntesis de voz no está disponible.' :
+      !snapshot.voices.length ? 'No hay voces en español disponibles.' : '';
+    const transport = snapshot.error ||
+      ({ idle: 'Listo para reproducir.', playing: 'Leyendo.', paused: 'En pausa.', stopped: 'Detenido.', finished: 'Lectura terminada.', error: 'Error de lectura.' }[snapshot.state]);
+    const status = !unavailable || transport === unavailable ? transport :
+      snapshot.state === 'idle' ? unavailable : `${transport} ${unavailable}`;
+    view.render({
+      state: snapshot.state, status, location, progress,
+      voiceNotice: !snapshot.supported ? 'La síntesis de voz no está disponible en este navegador.' :
+        unavailable || (!snapshot.hasArgentineVoice ? 'No hay voz argentina (es-AR); se usa otra voz en español.' : ''),
+      menus: {
+        chapter, heading, point,
+        voice: menu(snapshot.voices.map(item => option(item.voiceURI, `${item.name} (${item.lang})`)), snapshot.voice?.voiceURI || ''),
+        rate: menu(speeds.map(value => option(value, `${String(value).replace('.', ',')}×`)), snapshot.rate),
+      },
+    });
+    const active = view.presentation !== 'closed' && ['playing', 'paused'].includes(snapshot.state) ? snapshot.block?.element : null;
     if (active !== highlighted) {
       clearHighlight();
       if (active) {
@@ -158,26 +122,11 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
   reader.setRate(nearestSpeed(saved.rate));
   changingQueue = false;
   render(reader.snapshot);
-  const updateSpace = () => {
-    const visible = presentation === 'open' ? $('bar') : presentation === 'minimized' ? $('mini') : null;
-    document.body.style.setProperty('--lector-space', visible ? `${visible.getBoundingClientRect().height}px` : '0px');
-  };
-  const observer = new ResizeObserver(updateSpace);
-  observer.observe($('bar')); observer.observe($('mini'));
-  function show(state) {
-    presentation = state;
-    $('bar').hidden = state !== 'open';
-    $('mini').hidden = state !== 'minimized';
-    if (state !== 'open') {
-      $('settings').hidden = true;
-      $('settings-toggle').setAttribute('aria-expanded', 'false');
-    }
-    updateSpace();
-  }
+  updateFollowControls();
   function select(index) {
     if (index < 0 || index >= blocks.length) return;
     if (reader.snapshot.state === 'finished') reader.stop();
-    selected = index; message = '';
+    selected = index;
     reader.select(index);
   }
   function visibleIndex() {
@@ -186,33 +135,53 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
       return rect.bottom > Math.min(96, innerHeight / 4) && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
     });
   }
-  trigger.addEventListener('click', () => {
-    if (queueDirty) reconcile();
-    following = true; updateFollowControls();
-    const index = visibleIndex();
-    if (index >= 0) select(index);
-    show('open'); $('play').focus({ preventScroll: true });
-  });
-  const close = () => {
-    const x = window.scrollX, y = window.scrollY;
-    following = true; updateFollowControls();
-    show('closed'); message = ''; reader.stop(); clearHighlight();
-    window.scrollTo({ left: x, top: y, behavior: 'instant' });
-    trigger.focus({ preventScroll: true });
-  };
-  $('close').addEventListener('click', close);
-  $('mini-close').addEventListener('click', close);
-  $('minimize').addEventListener('click', () => { show('minimized'); $('mini-play').focus({ preventScroll: true }); });
-  $('restore').addEventListener('click', () => { show('open'); $('minimize').focus({ preventScroll: true }); });
-  $('settings-toggle').addEventListener('click', () => {
-    $('settings').hidden = !$('settings').hidden;
-    $('settings-toggle').setAttribute('aria-expanded', String(!$('settings').hidden));
-  });
-  chapter.addEventListener('change', () => select(blocks.findIndex(b => b.chapterId === chapter.value)));
-  heading.addEventListener('change', () => select(Number(heading.value)));
-  point.addEventListener('change', () => select(Number(point.value)));
+  function onAction(type, value) {
+    switch (type) {
+      case 'open': {
+        if (view.presentation !== 'closed') return;
+        if (queueDirty) reconcile();
+        followSuspended = false; updateFollowControls();
+        const index = visibleIndex();
+        if (index >= 0) select(index);
+        view.show('open');
+        break;
+      }
+      case 'close': {
+        const x = window.scrollX, y = window.scrollY;
+        followSuspended = false; updateFollowControls();
+        view.show('closed'); reader.stop(); clearHighlight();
+        window.scrollTo({ left: x, top: y, behavior: 'instant' });
+        break;
+      }
+      case 'chapter': select(blocks.findIndex(b => b.chapterId === value)); break;
+      case 'heading':
+      case 'point': select(Number(value)); break;
+      case 'voice':
+        if (reader.setVoice(value)) { preferred = value; appliedPreference = preferred; persist(); }
+        break;
+      case 'rate': reader.setRate(Number(value)); break;
+      case 'play':
+        if (reader.snapshot.state === 'playing') reader.pause();
+        else if (reader.snapshot.state === 'paused') reader.resume();
+        else if (reader.snapshot.state === 'finished') reader.play();
+        else reader.play(selected);
+        break;
+      case 'stop': reader.stop(); break;
+      case 'previous': move(-1); break;
+      case 'next': move(1); break;
+      case 'follow':
+        if (followEnabled) { followSuspended = false; updateFollowControls(); followActive(); }
+        break;
+      case 'follow-enabled':
+        followEnabled = value; followSuspended = false; updateFollowControls();
+        try { sessionStorage.setItem(followKey, value ? 'on' : 'off'); } catch { /* preferencia en memoria */ }
+        if (followEnabled) followActive();
+        else cancelFollowScroll();
+        break;
+    }
+  }
   const onIndexClick = event => {
-    if (presentation === 'closed' || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (view.presentation === 'closed' || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest?.(indexSelector || ':not(*)');
     if (!link || link.target && link.target !== '_self' || link.hasAttribute('download')) return;
     const url = new URL(link.href, location.href);
@@ -223,35 +192,22 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
     if (index >= 0) select(index);
   };
   document.addEventListener('click', onIndexClick);
-  voice.addEventListener('change', () => {
-    if (reader.setVoice(voice.value)) { preferred = voice.value; appliedPreference = preferred; persist(); }
-  });
-  rate.addEventListener('change', () => reader.setRate(Number(rate.value)));
-  const togglePlayback = () => {
-    message = '';
-    if (reader.snapshot.state === 'playing') reader.pause();
-    else if (reader.snapshot.state === 'paused') reader.resume();
-    else if (reader.snapshot.state === 'finished') reader.play();
-    else reader.play(selected);
-  };
-  $('play').addEventListener('click', togglePlayback);
-  $('mini-play').addEventListener('click', togglePlayback);
-  $('stop').addEventListener('click', () => { message = ''; reader.stop(); });
   const move = delta => {
-    message = '';
     if (['playing', 'paused'].includes(reader.snapshot.state)) {
       if (delta < 0) reader.previous(); else reader.next();
     } else select(Math.max(0, Math.min(blocks.length - 1, selected + delta)));
   };
-  $('previous').addEventListener('click', () => move(-1));
-  $('next').addEventListener('click', () => move(1));
   function updateFollowControls() {
-    $('follow').hidden = $('mini-follow').hidden = following;
+    view.setFollow({ enabled: followEnabled, suspended: followSuspended });
+  }
+  function cancelFollowScroll() {
+    window.scrollTo({ left: window.scrollX, top: window.scrollY, behavior: 'instant' });
   }
   function suspendFollow(event) {
-    if (presentation === 'closed' || !following || event.target?.closest?.('input, select, textarea, button, [contenteditable="true"]')) return;
-    following = false; updateFollowControls();
-    window.scrollTo({ left: window.scrollX, top: window.scrollY, behavior: 'instant' });
+    if (view.presentation === 'closed' || !followEnabled || followSuspended ||
+        view.contains(event.target) || event.target?.closest?.('input, select, textarea, button, [contenteditable="true"]')) return;
+    followSuspended = true; updateFollowControls();
+    cancelFollowScroll();
   }
   const onKey = event => {
     if (!event.altKey && !event.ctrlKey && !event.metaKey && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) suspendFollow(event);
@@ -259,9 +215,6 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
   const onPointer = event => {
     if (event.clientX >= document.documentElement.clientWidth || event.clientY >= document.documentElement.clientHeight) suspendFollow(event);
   };
-  const resumeFollow = () => { following = true; updateFollowControls(); followActive(); };
-  $('follow').addEventListener('click', resumeFollow);
-  $('mini-follow').addEventListener('click', resumeFollow);
   window.addEventListener('wheel', suspendFollow, { passive: true });
   window.addEventListener('touchmove', suspendFollow, { passive: true });
   window.addEventListener('keydown', onKey);
@@ -307,12 +260,11 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
       }
     } else reader.setBlocks(blocks);
     changingQueue = false;
-    message = '';
     render(reader.snapshot);
   }
   const onToggle = event => {
     if (event.target.localName !== 'details' || !event.target.closest('article') || !root.contains(event.target)) return;
-    if (presentation === 'closed') queueDirty = true;
+    if (view.presentation === 'closed') queueDirty = true;
     else reconcile();
   };
   root.addEventListener('toggle', onToggle, true);
@@ -320,6 +272,6 @@ export function mountReader({ root, storageKey, mathRules = [], indexSelector = 
     document.removeEventListener('click', onIndexClick); root.removeEventListener('toggle', onToggle, true);
     window.removeEventListener('wheel', suspendFollow); window.removeEventListener('touchmove', suspendFollow);
     window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onPointer);
-    observer.disconnect(); reader.destroy(); clearHighlight(); panel.remove(); trigger.remove(); document.body.style.removeProperty('--lector-space');
+    reader.destroy(); clearHighlight(); view.destroy();
   } };
 }

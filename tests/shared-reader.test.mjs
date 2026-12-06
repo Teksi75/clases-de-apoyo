@@ -74,3 +74,17 @@ test('sin motor o sin voces locales nunca arranca una voz remota', () => {
   reader.setBlocks([{ text: 'No enviar' }]); reader.play();
   assert.equal(reader.snapshot.state, 'error');
 });
+
+test('con allowOnlineVoices ofrece también las voces en línea y puede elegirlas', () => {
+  const spoken = [];
+  const synthesis = Object.assign(new EventTarget(), {
+    getVoices: () => voices, speak: entry => spoken.push(entry), cancel: () => {},
+  });
+  const reader = createReader({ synthesis, Utterance, allowOnlineVoices: true });
+  // El orden por región del motor no cambia: es-AR primero y, a igualdad, el orden del navegador.
+  assert.deepEqual(reader.snapshot.voices.map(voice => voice.voiceURI), ['remota', 'argentina', 'peninsular']);
+  assert.equal(reader.setVoice('remota'), true);
+  reader.setBlocks([{ text: 'Con voz en línea' }]);
+  reader.play();
+  assert.deepEqual(spoken.map(item => [item.text, item.voice.voiceURI]), [['Con voz en línea', 'remota']]);
+});

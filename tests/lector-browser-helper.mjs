@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 export async function withBrowser(test, { beforeNavigate } = {}) {
   const profile = await mkdtemp(join(tmpdir(), 'lector-chromium-'));
-  const browser = spawn('/usr/bin/chromium', [
+  const browser = spawn(process.env.LECTOR_CHROMIUM || '/usr/bin/chromium', [
     '--headless', '--no-sandbox', '--disable-gpu', '--no-first-run',
     '--disable-background-networking', '--allow-file-access-from-files',
     '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank',

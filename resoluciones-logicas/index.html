@@ -7,14 +7,14 @@
   <link rel="stylesheet" href="../assets/shared/design-tokens.css">
   <link rel="stylesheet" href="../assets/shared/notebook.css">
   <link rel="stylesheet" href="../assets/shared/accessibility.css">
-  <link rel="stylesheet" href="../assets/shared/reader-dock.css">
+  <link rel="stylesheet" href="../assets/shared/player.css">
   <style>
     .logic-title-second { display: block; color: var(--muted); }
     .logic-title-mark { color: var(--accent-strong); }
     .logic-title-slash { margin-inline-start: .12em; }
   </style>
   <script type="module" src="../assets/shared/notebook.mjs"></script>
-  <script type="module" src="../assets/shared/reader-dock.mjs"></script>
+  <script type="module" src="../assets/shared/reader-player.mjs"></script>
 </head>
 <body>
 <a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
@@ -68,34 +68,8 @@
           <button type="button" data-size-reset>Restablecer tamaño</button>
         </div>
       </fieldset>
-      <button type="button" data-reader-launch aria-controls="lector" aria-expanded="false" hidden>Escuchar</button>
-      <div id="lector" class="notebook-reader-dock" data-reader-dock hidden>
-        <fieldset data-reader-controls hidden>
-          <legend class="notebook-label">Lectura en voz alta</legend>
-          <div class="notebook-actions">
-            <button type="button" data-reader-play>Reproducir</button>
-            <button type="button" data-reader-pause>Pausar</button>
-            <button type="button" data-reader-resume>Reanudar</button>
-            <button type="button" data-reader-stop>Detener</button>
-            <button type="button" data-reader-close>Cerrar lector</button>
-            <p class="notebook-status" data-reader-status role="status"></p>
-          </div>
-          <details>
-            <summary>Opciones de lectura</summary>
-            <div class="notebook-actions">
-              <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
-              <label>Voz <select data-reader-voice></select></label>
-              <label>Velocidad <select data-reader-rate>
-                <option value="0.75">0,75×</option><option value="1" selected>1×</option>
-                <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
-              </select></label>
-              <label class="notebook-reader-follow"><input type="checkbox" data-reader-follow checked> Seguir el texto</label>
-            </div>
-          </details>
-        </fieldset>
-      </div>
     </div>
-    <div class="notebook-reading" data-reading-content>
+    <div class="notebook-reading" data-reading-content data-reader-title="Resoluciones lógicas" data-reader-voices="any">
       <section aria-labelledby="como-usar">
         <h2 id="como-usar">Cómo estudiar con este cuaderno</h2>
         <p>Antes de escribir pasos, respondé tres preguntas: <strong>¿qué datos recibo, qué hago con ellos y qué resultado muestro?</strong> Después seguí los pasos con datos concretos, como si vos fueras la computadora. A eso le vamos a llamar <strong>prueba de escritorio</strong>.</p>
