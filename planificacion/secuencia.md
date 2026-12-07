@@ -30,6 +30,12 @@ Los números de página se refieren al PDF enlazado, no al texto extraído.
 - El bloque electrónico es una extensión opcional según orientación y conocimientos físicos. Si no corresponde, usar el encuentro 9 como refuerzo informático y presentar los modelos electrónicos de modo cualitativo: no exigir números sin `R`, `L` o un modelo de brillo.
 - Mantener el orden conceptual funciones → límites → derivadas → integrales. La estimación por áreas puede anticiparse, pero el cálculo formal requiere primitivas.
 
+## Práctica integradora opcional · Diciembre
+
+- Desde el encuentro 7: usar el problema del dron y el del reactor de los [ejercicios adicionales](../material/texto/ejercicios-diciembre.md), p. 1, para distinguir altura, tasa instantánea y comportamiento a largo plazo.
+- Después del encuentro 11: completar los ejercicios 3–5 del mismo PDF (pp. 1–2) y usar el [simulacro de helicópteros](../material/texto/examen-simulacro.md) para combinar funciones, derivadas e integrales.
+- Como alternativa de práctica al cierre: usar la [mesa de diciembre sobre el cohete](../material/texto/mesa-diciembre-cohete.md) con su [gráfico original](../material/vistas/mesa-diciembre-cohete.jpeg).
+
 ## Precauciones transversales
 
 Ver los gráficos del TP2 y su cartel de peaje en el original. En TP3, `sen(t)/t` no define posición en 0 sin una extensión; una meseta exponencial no se alcanza exactamente. TP3/TP4 modelan descarga en MB/s con coeficientes 50 y 0,3; EVA2 usa Mbps con 100 y 0,5: su integral da Mbits. La [ficha integradora](../conocimiento/05-integracion.md) recoge esta revisión del manuscrito.

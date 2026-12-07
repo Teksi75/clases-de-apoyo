@@ -53,6 +53,24 @@
       "extracto_sha256": "5764f50e82c6c804ee55d5ad6a5bf781b6a90807b4cec5a3006e61dd44b83d4e",
       "texto": "material/texto/stewart-examenes-diagnostico.txt",
       "extraccion": "pdftotext -layout, páginas PDF 22–26; solo búsqueda aproximada: símbolos matemáticos incorrectos, consultar el PDF para ejercicios y respuestas"
+    },
+    {
+      "id": "PRACTICA-DICIEMBRE",
+      "archivo": "material/pdf/ejercicios-diciembre.pdf",
+      "origen": "EJERCICIOS PARA ENTRENARSE PARA DICIEMBRE.pdf",
+      "paginas": 2,
+      "sha256": "0a0d7d47f2da8441415579d0c9f53b8ef3657a779c8896322843848e27918ffe",
+      "texto": "material/texto/ejercicios-diciembre.md",
+      "extraccion": "pdftotext -layout y cotejo visual con el PDF; transcripción sin resoluciones"
+    },
+    {
+      "id": "MESA-DICIEMBRE-COHETE",
+      "archivo": "material/vistas/mesa-diciembre-cohete.jpeg",
+      "origen": "WhatsApp Image 2026-12-03 at 8.22.33 PM.jpeg",
+      "paginas": 1,
+      "sha256": "8a9769e2141d3a7617f01958d3f84e410af31663ee6735e89a68e308f399c4b5",
+      "texto": "material/texto/mesa-diciembre-cohete.md",
+      "extraccion": "transcripción visual con descripción del gráfico; fecha impresa en la hoja: 15/12/2025"
     }
   ]
 }
