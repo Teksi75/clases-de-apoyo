@@ -9,6 +9,7 @@ Materiales, ejercicios y evaluaciones de clases de apoyo en distintas materias. 
 | Materia | Cuaderno en HTML | Fuentes editables |
 |---|---|---|
 | Análisis matemático | [Funciones / Límites](teoria/index.html) | [teoria/README.md](teoria/README.md) |
+| Análisis matemático · Derivadas | [Cuaderno de Derivadas](derivadas/index.html) | Edición directa en HTML |
 | Mecánica de fluidos | [Mecánica de los fluidos](fluidos/index.html) | [fluidos/README.md](fluidos/README.md) |
 | Informática · Unidad 2 | [Resoluciones lógicas](resoluciones-logicas/index.html) | Sin fuentes editables: HTML único |
 
@@ -23,6 +24,8 @@ Base de conocimiento y planificación inicial para preparar clases a partir de m
 5. Como material de consulta adicional, los [exámenes de diagnóstico de Stewart en HTML](evaluaciones/stewart/index.html) reúnen álgebra, geometría analítica, funciones y trigonometría, con desarrollos y respuestas. También está disponible el [extracto original en PDF](material/pdf/stewart-examenes-diagnostico.pdf). Son las páginas 22 a 26 del [libro completo](material/pdf/JAMES_STEWART_Sexta_edicion_Sexta_edicio.pdf); en el libro están numeradas xx a xxiv.
 6. La [resolución pedagógica de EVA1](evaluaciones/eva1.html) desarrolla los incisos a–d paso a paso, con fórmulas, tablas y gráfica disponibles sin conexión.
 7. La [resolución del TP2 · Límites](evaluaciones/tp2.html) reúne la lectura de los gráficos originales, cálculo de límites, asíntotas, continuidad y el modelo del peaje. Distingue valores exactos de aproximaciones y señala las limitaciones del PDF. Se puede abrir sin conexión; conserva la estética y la navegación del cuaderno de teoría.
+
+Después de Funciones y Límites, seguí con el [cuaderno de Derivadas](derivadas/index.html): pasá de la tasa media a la instantánea, practicá las reglas y usá las unidades para interpretar qué cambia antes de abordar las evaluaciones.
 
 ### Práctica y evaluaciones de Análisis Matemático
 
