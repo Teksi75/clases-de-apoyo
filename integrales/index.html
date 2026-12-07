@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrales: reconstruir y acumular · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <script type="module" src="../assets/shared/notebook.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Análisis matemático · Cuaderno de continuidad</p>
+      <h1>Integrales: reconstruir y acumular</h1>
+      <p class="notebook-subtitle">De conocer una tasa de cambio a descubrir cuánto cambió una magnitud.</p>
+      <p>Aprendé a reconstruir una función a partir de su derivada y a calcular cuánto se acumuló cuando la tasa cambia, eligiendo la herramienta con criterio.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <!-- Tasa v(t) = 4 + 2t en 0 ≤ t ≤ 5 con cinco rectángulos por defecto. Escala: x = 50 + 40t, y = 168 − 10·v. -->
+      <path d="M34 168H288 M42 176V26" fill="none" stroke="var(--muted)"/>
+      <path d="M50 168L50 128L90 128L90 168" fill="none" stroke="var(--muted)"/>
+      <path d="M90 168L90 108L130 108L130 168" fill="none" stroke="var(--muted)"/>
+      <path d="M130 168L130 88L170 88L170 168" fill="none" stroke="var(--muted)"/>
+      <path d="M170 168L170 68L210 68L210 168" fill="none" stroke="var(--muted)"/>
+      <path d="M210 168L210 48L250 48L250 168" fill="none" stroke="var(--muted)"/>
+      <path d="M50 128L250 28" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición 01 · Teoría y práctica</span><span>Clases de Apoyo · Análisis matemático</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <nav class="notebook-index" aria-label="Índice">
+    <p class="notebook-label">Índice</p>
+    <ol>
+      <li><a href="#tasa-a-cantidad">De una tasa a una cantidad</a></li>
+      <li><a href="#reconstruir">Reconstruir una función</a></li>
+      <li><a href="#reglas">Elegir una regla de integración</a></li>
+      <li><a href="#rectangulo-a-integral">Del rectángulo a la integral</a></li>
+      <li><a href="#signos">Interpretar acumulaciones y signos</a></li>
+      <li><a href="#instante">Encontrar un instante desconocido</a></li>
+      <li><a href="#elegir-herramienta">Elegir la herramienta y pasar a diciembre</a></li>
+      <li><a href="#fuentes">Fuentes y alcance</a></li>
+    </ol>
+    <p>Primera vuelta: apartados 1–2. Segunda vuelta: 3–4. Tercera vuelta: 5–6. Cierre: 7 y fuentes.</p>
+  </nav>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+      <article id="tasa-a-cantidad">
+        <h2>1. De una tasa a una cantidad</h2>
+        <p>En <a href="../derivadas/index.html">Derivadas</a> aprendiste a medir cómo cambia una magnitud en cada instante. Acá la pregunta se da vuelta: si conocés esa tasa, ¿podés saber cuánto cambió la magnitud en total?</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo podemos calcular cuánto se acumuló cuando conocemos una tasa que cambia?</p>
+        </section>
+        <details>
+          <summary>Qué necesitás recordar de Derivadas</summary>
+          <p>Una <strong>tasa de cambio</strong> compara dos variaciones: la de la magnitud y la del tiempo. La <strong>tasa media</strong> usa un intervalo; la <strong>derivada</strong> es la tasa instantánea, es decir, el límite de esas tasas medias cuando el intervalo se achica.</p>
+          <p>También conviene tener a mano la lectura de unidades: si la tasa está en metros por segundo, la magnitud acumulada estará en metros. Si necesitás repasar, volvé a <a href="../teoria/index.html#funciones">Funciones</a> y <a href="../teoria/index.html#limites">Límites</a>.</p>
+        </details>
+      </article>
+      <article id="reconstruir">
+        <h2>2. Reconstruir una función</h2>
+        <p>Conocer la derivada no alcanza para conocer la función: hay toda una familia de funciones con la misma derivada. En este apartado vas a ver cómo se reconstruye una función y qué información hace falta para elegir una en particular.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Qué función pudo haber producido esta derivada?</p>
+        </section>
+      </article>
+      <article id="reglas">
+        <h2>3. Elegir una regla de integración</h2>
+        <p>Las primitivas no se adivinan: se proponen y se comprueban derivando. Acá vas a construir, a partir de las reglas de derivación que ya conocés, las reglas que pide el trabajo práctico.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo encontramos una primitiva según la estructura de la función?</p>
+        </section>
+      </article>
+      <article id="rectangulo-a-integral">
+        <h2>4. Del rectángulo a la integral</h2>
+        <p>Cuando la tasa cambia, sumar rectángulos cada vez más finos se acerca a la acumulación exacta. Ese límite es la integral definida, y el teorema fundamental explica por qué una primitiva permite calcularla.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo podemos sumar una cantidad de aportes cada vez más pequeños?</p>
+        </section>
+      </article>
+      <article id="signos">
+        <h2>5. Interpretar acumulaciones y signos</h2>
+        <p>Una integral no es siempre un área positiva: donde la tasa es negativa, el aporte resta. Acá vas a distinguir acumulación neta, área geométrica total, desplazamiento y distancia recorrida.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Qué significa realmente el resultado de una integral?</p>
+        </section>
+      </article>
+      <article id="instante">
+        <h2>6. Encontrar un instante desconocido</h2>
+        <p>Muchas veces no se pide cuánto se acumuló, sino cuándo se alcanza una cantidad. Eso se resuelve planteando una ecuación sobre la función de acumulación y verificando la solución en el dominio del problema.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cuándo se alcanza una cantidad acumulada determinada?</p>
+        </section>
+      </article>
+      <article id="elegir-herramienta">
+        <h2>7. Elegir la herramienta y pasar a diciembre</h2>
+        <p>Integrar no es la respuesta automática. Acá vas a entrenarte en decidir si corresponde evaluar, resolver una ecuación, derivar, calcular un límite o integrar, usando como referencia los siete problemas de diciembre y la evaluación EVA2.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo sabemos qué herramienta matemática corresponde utilizar en cada situación?</p>
+        </section>
+      </article>
+      <article id="fuentes">
+        <h2>8. Fuentes y alcance</h2>
+        <p>Este cuaderno se apoya en el trabajo práctico de Integrales, en las fichas de conocimiento y en la planificación de la secuencia. Los encuentros 10, 11 y 12 de la planificación —Primitivas, Acumulación e Integración EVA2— son esquemas para preparar, no clases terminadas: este cuaderno desarrolla material para ellos sin presentar como existente lo que todavía no está elaborado.</p>
+        <p>El hilo conductor es la tasa de transmisión del ejercicio 4 del trabajo práctico: <math data-speech="La velocidad de transmisión es cuatro más dos te, en megabytes por segundo"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math>, con <var>t</var> en segundos y <var>v</var> en megabytes por segundo.</p>
+        <ul>
+          <li><a href="../conocimiento/04-integrales.md">Ficha de conocimiento: Integrales, primitivas y acumulación</a>.</li>
+          <li><a href="../conocimiento/05-integracion.md">Ficha de conocimiento: Integración de conceptos y revisión EVA2</a>.</li>
+          <li><a href="../material/pdf/tp4%20integrales.pdf">Trabajo práctico N.º 4 de Integrales (PDF original)</a>.</li>
+          <li><a href="../planificacion/secuencia.md">Planificación y secuencia didáctica</a>.</li>
+          <li><a href="../evaluaciones/diciembre/README.md">Materiales de preparación para diciembre</a>.</li>
+          <li><a href="../evaluaciones/analisis-matematico/index.html">Práctica y evaluaciones de Análisis Matemático</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Análisis matemático</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>

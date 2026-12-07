@@ -21,8 +21,8 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 
 ## Tasks
 
-- T1 · S1, S2 · inline · Política condicional del lector de voz en `AGENTS.md`, `docs/infraestructura-editorial.md` y `docs/reproductor-pedagogico.md`, con la decisión documentada · pendiente · commit pendiente.
-- T2 · S3, S4, S9 · inline · Estructura editorial desde la plantilla: portada con motivo SVG original, índice, control de tamaño, raíz de lectura, esqueleto de capítulos y prueba de contrato · pendiente · commit pendiente.
+- T1 · S1, S2 · inline · Política condicional del lector de voz en `AGENTS.md`, `docs/infraestructura-editorial.md` y `docs/reproductor-pedagogico.md`, con la decisión documentada · verificado · `a059f01`.
+- T2 · S3, S4, S9 · inline · Estructura editorial desde la plantilla: portada con motivo SVG original, índice, control de tamaño, raíz de lectura, esqueleto de capítulos y prueba de contrato · verificado · commit de este corte.
 - T3 · S5, S6, S12 · inline · Verificación del TP4 contra el PDF y capítulos 1–2 (de una tasa a una cantidad; reconstruir una función) · pendiente · commit pendiente.
 - T4 · S5, S12 · inline · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · pendiente · commit pendiente.
 - T5 · S5, S6, S12 · inline · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · pendiente · commit pendiente.
@@ -1258,3 +1258,11 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - `docs/infraestructura-editorial.md:35` hace condicionales las comprobaciones del reproductor.
 - Revisados sin cambios necesarios: `README.md`, `conocimiento/README.md`, `docs/auditoria-diciembre.md` (registro de una decisión seccional compatible), `fluidos/README.md` y `lectura/EXTRACCION.md` (documentan lectores existentes), `templates/cuaderno/index.html` (la plantilla no se modifica globalmente).
 - No se modificó ningún lector existente ni `assets/shared/`.
+
+### L4 — evidencia de estructura (T2) y límite de corte
+
+- `integrales/index.html` nace de `templates/cuaderno/index.html` con las rutas `../assets/shared/`, sin fieldset de voz, sin `reader-dock`, sin `player.css` y con el control de tamaño intacto.
+- Portada con el título y el subtítulo de S4 y un motivo SVG original: la tasa `v(t) = 4 + 2t` en `0 ≤ t ≤ 5` con cinco rectángulos por defecto, con la escala declarada en el comentario del SVG.
+- `tests/test_integrales_notebook.py` verifica la geometría del motivo, los recursos locales y la navegación, la ausencia de cualquier atributo `data-reader-*`, los controles compartidos y la accesibilidad, y que la integración en `README.md`, `evaluaciones/diciembre/README.md` y Teoría siga diferida.
+- Verificación: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK.
+- Límite de corte: el primer commit (`a059f01`) incluye este documento con L1 y L2 textuales, por eso supera las ~400 líneas; los cortes siguientes quedan acotados a unidades de trabajo.
