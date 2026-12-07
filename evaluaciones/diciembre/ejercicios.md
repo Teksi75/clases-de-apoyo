@@ -1,3 +1,6 @@
+---
+published: false
+---
 # Solucionario · Ejercicios adicionales de diciembre
 
 **Matemática · 5.º año.** [Guía para empezar](README.md) · [Enunciados para practicar sin ver las soluciones](../../material/texto/ejercicios-diciembre.md).
