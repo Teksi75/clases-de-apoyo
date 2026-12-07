@@ -5,8 +5,8 @@ Elegí un enunciado e intentá el primer paso. Si no sabés por dónde empezar, 
 | Material | Para intentar | Para revisar |
 | --- | --- | --- |
 | Ejercicios adicionales: dron, reactor, auto, moto y colonia | [Enunciados](../../material/texto/ejercicios-diciembre.md) | [17 incisos resueltos](ejercicios.md) |
-| Simulacro: dos modelos de helicóptero | [Enunciado](../../material/texto/examen-simulacro.md) | Disponible en la siguiente entrega |
-| Mesa de diciembre: lanzamiento de un cohete | [Enunciado y gráfico](../../material/texto/mesa-diciembre-cohete.md) | Disponible en la siguiente entrega |
+| Simulacro: dos modelos de helicóptero | [Enunciado](../../material/texto/examen-simulacro.md) | [10 incisos resueltos](simulacro.md) |
+| Mesa de diciembre: lanzamiento de un cohete | [Enunciado y gráfico](../../material/texto/mesa-diciembre-cohete.md) | [7 incisos resueltos](cohete.md) |
 
 ## Si estás empezando: qué herramienta elegir
 
