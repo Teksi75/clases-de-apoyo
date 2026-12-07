@@ -1368,3 +1368,13 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - La prueba `test_integration_into_existing_pages_is_deferred` se reemplazó por `test_inbound_notebook_routes`, que exige y resuelve los siete enlaces entrantes (Markdown o HTML según el archivo).
 - Verificación: 6 pruebas de Integrales, 5 de Derivadas, 4 de Node del módulo interactivo y 6 compartidas, todas en verde. En navegador, ambas páginas cargan sin errores de consola, sin desborde a 1280 px y con los enlaces nuevos resolviendo.
 - Producción (fusión a `main` y publicación en GitHub Pages) queda pendiente de una autorización explícita y separada.
+
+### L16 — publicación en producción
+
+- Autorización explícita del humano: vista previa aprobada y opción «PR + fusión a main + publicar».
+- Guardia de entrega: la evaluación nativa del rango `origin/main..HEAD` dio riesgo medio, `reviewDue: false` (bajo presupuesto).
+- PR #81 desde `feat/integrales` hacia `main`, estado `CLEAN` y fusionado con merge commit `d2293d5`; `main` local actualizado por avance rápido.
+- GitHub Pages construyó `d2293d5`: consulta de `pages/builds/latest` en estado `built`, sin error.
+- Verificación en producción: `integrales/index.html`, `integrales/cuaderno.css` e `integrales/interactivo.mjs` responden 200; el HTML publicado es idéntico al blob del repositorio (sha256 `381b6e0c99eb3c05`), la diferencia con el archivo local era solo el CRLF del checkout de Windows. Cero atributos `data-reader-*` y cero referencias a `player.css` o `reader-dock` en el HTML publicado.
+- Enlaces entrantes publicados: portada 2, `derivadas/index.html` 1, `evaluaciones/diciembre/README.md` 1, `planificacion/secuencia.md` 3.
+- La rama remota `feat/integrales` se conserva, como en las entregas anteriores.
