@@ -19,9 +19,9 @@ Los números de página se refieren al PDF enlazado, no al texto extraído.
 | 7 · Composición y movimiento | Aplicar cadena, discutir posición/velocidad y restricciones. | TP3, p. 2, ej. 2 y 3 (1–6 de cada uno). | Composición identificada y detección del problema en `sen(t)/t` en 0. |
 | 8 · Aplicaciones informáticas | Analizar descarga, brillo y temperatura; distinguir incremento exacto de aproximación. | TP3, p. 3, ej. 4–6. | Tasa con unidad correcta y criterio explícito de «casi estable». |
 | 9 · Transferencia a electrónica y revisión | Relacionar derivadas con tensión, potencia y corriente, bajo supuestos explícitos. | TP3, p. 3, ej. 7; p. 4, ej. 8–9. | Identificación de parámetros faltantes y planteo simbólico válido. |
-| 10 · Primitivas | Reconstruir familias y comprobar por derivación. | [TP4](../material/pdf/tp4%20integrales.pdf), p. 1, ej. 1 y 2 (1–6 de cada uno). | Primitiva con constante, dominio y comprobación. |
-| 11 · Acumulación | Usar rectángulos e integral definida; datos, energía y tiempo desconocido. | TP4, p. 1, ej. 3; pp. 1–2, ej. 4; p. 2, ej. 5–6. | Integral con extremos, unidades y planteo de inversión de una acumulación. |
-| 12 · Integración EVA2 | Elegir valor, incremento, derivada o integral; estimar sin integrar. | [EVA2](../material/pdf/eva2.pdf), p. 1, a–e; p. 2 para revisión crítica del manuscrito. | Resolución argumentada con Mbits/Mbps/Mbps por segundo distinguidos. |
+| 10 · Primitivas | Reconstruir familias y comprobar por derivación. | [TP4](../material/pdf/tp4%20integrales.pdf), p. 1, ej. 1 y 2 (1–6 de cada uno); [cuaderno de Integrales, capítulos 2 y 3](../integrales/index.html#reconstruir). | Primitiva con constante, dominio y comprobación. |
+| 11 · Acumulación | Usar rectángulos e integral definida; datos, energía y tiempo desconocido. | TP4, p. 1, ej. 3; pp. 1–2, ej. 4; p. 2, ej. 5–6; [cuaderno de Integrales, capítulos 1, 4 y 6](../integrales/index.html#tasa-a-cantidad). | Integral con extremos, unidades y planteo de inversión de una acumulación. |
+| 12 · Integración EVA2 | Elegir valor, incremento, derivada o integral; estimar sin integrar. | [EVA2](../material/pdf/eva2.pdf), p. 1, a–e; p. 2 para revisión crítica del manuscrito; [cuaderno de Integrales, capítulo 7](../integrales/index.html#elegir-herramienta). | Resolución argumentada con Mbits/Mbps/Mbps por segundo distinguidos. |
 
 ## Cómo ajustar sin perder dependencias
 

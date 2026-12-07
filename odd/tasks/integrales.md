@@ -1360,3 +1360,11 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Solución: se agregó esa clase a los 20 `<summary>` del cuaderno. No se agregó color nuevo ni se tocó CSS compartido.
 - Medición en navegador: color computado `rgb(134, 219, 198)`, contraste 10,06:1 sobre `rgb(32, 32, 32)`, 20 de 20 desplegables marcados.
 - La prueba de contrato ahora exige que todos los `<summary>` usen la clase compartida.
+
+### L15 — integración autorizada (vista previa aprobada)
+
+- El humano aprobó la vista previa y pidió completar las tareas pendientes antes de pasar a producción.
+- Navegación entrante ejecutada: fila y párrafo de continuidad en `README.md`; enlace desde `evaluaciones/diciembre/README.md` (el otro worktree estaba limpio: no había trabajo paralelo sin commitear); desde `conocimiento/04-integrales.md` y `05-integracion.md`; desde los encuentros 10, 11 y 12 de `planificacion/secuencia.md`; y cierre «siguiente cuaderno» al final de `derivadas/index.html`.
+- La prueba `test_integration_into_existing_pages_is_deferred` se reemplazó por `test_inbound_notebook_routes`, que exige y resuelve los siete enlaces entrantes (Markdown o HTML según el archivo).
+- Verificación: 6 pruebas de Integrales, 5 de Derivadas, 4 de Node del módulo interactivo y 6 compartidas, todas en verde. En navegador, ambas páginas cargan sin errores de consola, sin desborde a 1280 px y con los enlaces nuevos resolviendo.
+- Producción (fusión a `main` y publicación en GitHub Pages) queda pendiente de una autorización explícita y separada.

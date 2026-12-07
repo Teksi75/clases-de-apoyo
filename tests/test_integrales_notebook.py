@@ -147,16 +147,38 @@ class IntegralesNotebook(unittest.TestCase):
                 opening = html.rindex('<math', 0, html.index(f'data-speech="{prefix}'))
                 self.assertIn('class="notebook-scroll"', html[opening - 160:opening])
 
-    def test_integration_into_existing_pages_is_deferred(self):
-        """La integración en la navegación existente espera aprobación expresa."""
+    def test_inbound_notebook_routes(self):
+        """La navegación entrante existe y resuelve al cuaderno."""
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        december = (ROOT / 'evaluaciones/diciembre/README.md').read_text(encoding='utf-8')
-        for source, content in (('README.md', readme), ('evaluaciones/diciembre/README.md', december),
-                                ('teoria/index.html', (ROOT / 'teoria/index.html').read_text(encoding='utf-8')),
-                                ('teoria/plantilla.html', (ROOT / 'teoria/plantilla.html').read_text(encoding='utf-8'))):
-            with self.subTest(source=source):
-                self.assertNotIn('integrales/index.html', content)
-
+        materials = readme.split('## Materias\n', 1)[1].split('\n## ', 1)[0]
+        analysis = readme.split('## Análisis matemático\n', 1)[1].split('\n## ', 1)[0]
+        sources = (
+            (ROOT / 'README.md', 'Materias', materials, 'integrales/index.html'),
+            (ROOT / 'README.md', 'Análisis matemático', analysis, 'integrales/index.html'),
+            (ROOT / 'evaluaciones/diciembre/README.md', 'Preparación',
+             (ROOT / 'evaluaciones/diciembre/README.md').read_text(encoding='utf-8'),
+             '../../integrales/index.html'),
+            (ROOT / 'planificacion/secuencia.md', 'Secuencia',
+             (ROOT / 'planificacion/secuencia.md').read_text(encoding='utf-8'),
+             '../integrales/index.html'),
+            (ROOT / 'conocimiento/04-integrales.md', 'Ficha 04',
+             (ROOT / 'conocimiento/04-integrales.md').read_text(encoding='utf-8'),
+             '../integrales/index.html'),
+            (ROOT / 'conocimiento/05-integracion.md', 'Ficha 05',
+             (ROOT / 'conocimiento/05-integracion.md').read_text(encoding='utf-8'),
+             '../integrales/index.html'),
+            (ROOT / 'derivadas/index.html', 'Derivadas',
+             (ROOT / 'derivadas/index.html').read_text(encoding='utf-8'),
+             '../integrales/index.html'),
+        )
+        for source, section, content, href in sources:
+            with self.subTest(source=source.relative_to(ROOT), section=section):
+                if source.suffix == '.html':
+                    pattern = rf'<a\b[^>]*\bhref="{re.escape(href)}"[^>]*>[^<]*Integrales'
+                else:
+                    pattern = rf'\[[^\]\n]*Integrales[^\]\n]*\]\({re.escape(href)}'
+                self.assertRegex(content, pattern)
+                self.assertEqual((source.parent / href).resolve(), PAGE)
 
 if __name__ == '__main__':
     unittest.main()

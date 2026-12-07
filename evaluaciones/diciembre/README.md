@@ -2,7 +2,7 @@
 
 Elegí un enunciado e intentá el primer paso. Si no sabés por dónde empezar, leé solo la **pista**. Después podés seguir la resolución y usar la **comprobación** para revisar tu respuesta. No hace falta resolver los materiales en orden.
 
-Si querés repasar cómo pasar de una tasa media a una instantánea e interpretar el resultado con sus unidades, empezá por el [cuaderno de Derivadas](../../derivadas/index.html). Después, elegí un enunciado para ponerlo en práctica.
+Si querés repasar cómo pasar de una tasa media a una instantánea e interpretar el resultado con sus unidades, empezá por el [cuaderno de Derivadas](../../derivadas/index.html). Para los problemas que piden acumular una tasa —combustible, frenado, colonia bacterial y parte del cohete—, el [cuaderno de Integrales](../../integrales/index.html#elegir-herramienta) trae las herramientas y el criterio para elegirlas. Después, elegí un enunciado para ponerlo en práctica.
 
 | Material | Para intentar | Para revisar |
 | --- | --- | --- |

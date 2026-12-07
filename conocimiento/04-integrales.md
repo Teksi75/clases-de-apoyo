@@ -2,6 +2,8 @@
 
 **Idea central:** una primitiva reconstruye una familia de funciones; una integral definida mide acumulación neta en un intervalo. Ficha de preparación, no solucionario de TP4.
 
+Cuaderno para estudiantes: [Integrales: reconstruir y acumular](../integrales/index.html), que desarrolla estos contenidos con ejemplos, actividades y comprobaciones.
+
 ## Fuentes y recorrido
 
 Fuente: [tp4 integrales.pdf](../material/pdf/tp4%20integrales.pdf).
