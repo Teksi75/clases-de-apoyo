@@ -14,9 +14,9 @@ Continuación de Análisis Matemático en la rama `Teksi75/derivadas`. Fuentes: 
 
 ## Tasks
 
-- T1 · S1–S3, S5–S7 · inline · Cuaderno base y puente de tasa media a derivada · commit pendiente.
-- T2 · S2–S4, S7 · inline · Reglas, composición, interpretación y salida a práctica · commit pendiente.
-- T3 · S4–S6 · inline · Navegación de entrada y comprobación integral · commit pendiente.
+- T1 · S1–S3, S5–S7 · inline · Cuaderno base y puente de tasa media a derivada · verificado · `d2a8c4a`.
+- T2 · S2–S4, S7 · inline · Reglas, composición, interpretación y salida a práctica · verificado · `48f6ff8`.
+- T3 · S4–S6 · inline · Navegación de entrada y comprobación integral · verificado con pendientes manuales en L2 · commit `feat: integrate derivatives notebook and verify navigation` (este corte).
 
 ## Log
 
@@ -116,3 +116,16 @@ El material estará correctamente desarrollado cuando un estudiante que inicialm
 **No diseñes el material desde la perspectiva de quien ya conoce la matemática, sino desde la perspectiva de quien está intentando aprenderla.**
 
 Ante cualquier decisión de diseño, contenido o implementación, utiliza este principio como criterio prioritario.
+
+### L2 — evidencia de implementación
+
+- T1: comprobación exacta de la tabla de secantes y de la autoevaluación; contrato HTML y pruebas compartidas aprobados.
+- T2: cotejo visual con las cuatro páginas del TP3; contraste numérico de tasas, dominio y unidades revisados. El cuaderno no sustituye el práctico ni el solucionario de diciembre.
+- T3: 138 pruebas de Python y 6 de JavaScript aprobadas. El generador de Teoría espera `/usr/bin/pandoc`; en Windows se verificó con el Pandoc en `PATH` sin modificar el generador. En navegador: navegación por teclado, foco, persistencia y restablecimiento de tamaño, contraste del texto y enlaces y reflujo a 320, 768 y 1280 px al 160 %. La voz real arrancó y terminó; pausa, reanudación y detención se verificaron con síntesis controlada. Queda pendiente la comprobación manual con lector de pantalla y de la audición completa.
+- Los cambios se dividen en tres commits de implementación revisables. En esa etapa no se publicó en GitHub Pages.
+
+### L3 — entrega autorizada
+
+> perfecto publica el en produción para ello haz commit PR, etc
+
+Estrategia elegida: PR encadenados hacia una rama de integración; `main` recibe el cuaderno completo al final. La rama de integración empieza con esta especificación de trabajo; el primer corte entrega el recorrido inicial (`d2a8c4a`) y el segundo completa reglas, transferencia, navegación y corrección geométrica de portada (`48f6ff8`, `a17c8d5` y el commit de la corrección). La captura queda como evidencia local, no como recurso de producción.
