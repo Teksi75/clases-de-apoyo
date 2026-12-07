@@ -28,7 +28,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 - T5 · S5, S6, S12 · worker acotado · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · verificado · commit de este corte.
 - T6 · S5, S7, S12 · worker acotado · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · verificado · commit de este corte.
 - T7 · S8 · worker interrumpido por cuota, completado en línea · Recursos gráficos e interactivos localizados, con explicación textual equivalente · verificado · commit de este corte.
-- T8 · S9, S11 · inline · Validación integral: pruebas, teclado, reflujo, rutas, ausencia de voz, diciembre intacto · pendiente · commit pendiente.
+- T8 · S9, S11 · en línea · Validación integral: pruebas, teclado, reflujo, rutas, ausencia de voz, diciembre intacto · verificado · commit de este corte.
 - T9 · S10, S11 · inline · Vista previa, matriz de cobertura, informe de validación y propuesta de integración documentada sin ejecutar · pendiente · commit pendiente.
 
 ## Log
@@ -1315,3 +1315,14 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Verificación: `node --test tests/integrales-interactivo.test.mjs` → 4 pruebas, 0 fallas; `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK. La revisión del padre corrigió una igualdad estricta de punto flotante en la prueba (`gap` frente a `18/n`) y pasó a tolerancia.
 - Comprobación estructural: 2 scripts de módulo con `src` relativo, ningún atributo de voz, 89 fórmulas MathML con `data-speech`, 20 bloques `<details>` cerrados, 6 SVG (5 informativos con `role="img"` y `aria-labelledby`), ids únicos y etiquetas `for` en los tres controles.
 - Pendiente para T8: comprobar en navegador el montaje real de los dos recursos, el teclado, el reflujo a 320 px y el comportamiento sin JavaScript.
+
+### L10 — validación integral (T8)
+
+- Pruebas: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 6 pruebas, OK (se agregó `test_wide_formulas_are_scrollable`); `node --test tests/integrales-interactivo.test.mjs` → 4 pruebas, 0 fallas.
+- Navegador real (Chrome headless con DevTools Protocol, servido por `python -m http.server`): los dos recursos se montan y actualizan sus regiones vivas; el control de tramos responde al teclado (6 → 7 tramos, 19,714 y 22,286 MB con brecha de 2,571 MB); la familia desplaza la curva y el objetivo (`translate(0 -24)` con C = 8 MB) y declara el cumplimiento; el control de tamaño llega a 160 %; el orden de foco arranca en el enlace de salto (`a#contenido.notebook-skip`) y sigue por el inicio de lectura y el índice.
+- Reflujo: sin desborde horizontal a 320 px (con el texto al 160 %), 768 px ni 1280 px. La primera pasada detectó desborde a 320 px con 160 %; se corrigió envolviendo cinco fórmulas anchas en contenedores `.notebook-scroll` (dos con `div` dentro de `li` y tres con `span` dentro de `p`) y se fijó la regresión con una prueba.
+- Contraste medido sobre el fondo `rgb(32, 32, 32)`: párrafo 8,23; `h1` y `h2` 14,07; etiquetas 8,23; `figcaption` 14,07; estado 8,23; enlaces visibles 6,59. El enlace de salto queda fuera de pantalla hasta recibir foco, donde usa tinta sobre papel (14,07).
+- Rutas: las 17 rutas enlazadas responden 200 en el servidor local. El único error de consola es el `favicon.ico` que pide el navegador, que no pertenece al cuaderno.
+- Ausencia de voz: 0 elementos `[data-reader-controls]` y 0 atributos `data-reader-*` en el DOM; los dos scripts son módulos con `src` relativo.
+- Alcance: `git diff --name-only origin/main...HEAD` solo toca `AGENTS.md`, `docs/infraestructura-editorial.md`, `docs/reproductor-pedagogico.md`, `odd/tasks/integrales.md`, `integrales/index.html`, `integrales/interactivo.mjs`, `tests/test_integrales_notebook.py` y `tests/integrales-interactivo.test.mjs`. Diciembre, Teoría, Derivadas, `assets/shared` y `README.md` quedan intactos.
+- La suite completa de Python del repositorio se lanzó en segundo plano; su resultado se registra al cerrar la feature.

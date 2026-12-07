@@ -129,6 +129,18 @@ class IntegralesNotebook(unittest.TestCase):
             for ref in graph['aria-labelledby'].split():
                 self.assertTrue(any(a.get('id') == ref for _, a in page.tags), ref)
 
+    def test_wide_formulas_are_scrollable(self):
+        """Las fórmulas que no entran a 320 px con el texto al 160 % van en un contenedor desplazable."""
+        html = PAGE.read_text(encoding='utf-8')
+        for prefix in ('Veintiún megabytes menos cinco megabytes',
+                       'La potencia es cincuenta más diez veces el coseno',
+                       'La velocidad de descarga es cincuenta por uno menos la exponencial',
+                       'Al derivar menos coseno de cuatro equis',
+                       'La tasa a los seis segundos menos la tasa a los cuatro'):
+            with self.subTest(formula=prefix):
+                opening = html.rindex('<math', 0, html.index(f'data-speech="{prefix}'))
+                self.assertIn('class="notebook-scroll"', html[opening - 160:opening])
+
     def test_integration_into_existing_pages_is_deferred(self):
         """La integración en la navegación existente espera aprobación expresa."""
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
