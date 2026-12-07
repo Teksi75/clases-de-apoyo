@@ -198,6 +198,71 @@
           <h3>Pregunta orientadora</h3>
           <p>¿Cómo encontramos una primitiva según la estructura de la función?</p>
         </section>
+
+        <p>Este capítulo desarrolla el encuentro 10 (Primitivas); el siguiente, el encuentro 11 (Acumulación). Los encuentros 2 a 12 son esquemas de planificación, no clases ya desarrolladas.</p>
+        <h3 id="potencias-y-constantes">Empezá por una pendiente conocida</h3>
+        <p>Una tasa te dice cómo cambia una función, pero no dónde empieza. Como viste en la <a href="#familia-de-primitivas">familia de primitivas</a>, primero buscá <em>una</em> función cuya derivada dé la tasa. Después sumale una constante <var>C</var>: desplaza la función sin cambiar sus pendientes.</p>
+        <p><strong>Si la tasa es constante</strong>, buscá una recta. Si por cada unidad que avanza <var>x</var> el valor cambia <var>k</var> unidades, la pendiente es <var>k</var>. Comprobalo: al derivar <math data-speech="Ka por equis"><mrow><mi>k</mi><mi>x</mi></mrow></math> queda <var>k</var> y al derivar la constante de integración da cero.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Integral de una constante">
+          <math display="block" data-speech="La familia de primitivas de la constante ka es ka por equis más ce"><mrow><mrow><mo>∫</mo><mi>k</mi><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>
+        </div>
+        <p><strong>Si la tasa es una potencia</strong>, usá al revés la regla de Derivadas: al derivar, el exponente baja en uno y el exponente original aparece como factor. Para recuperar un cuadrado, probá con un cubo: su derivada da tres veces el cuadrado. Si querés el cuadrado solo, dividí el cubo por tres; al derivar, los dos tres se cancelan. Para un exponente <var>n</var>, aumentalo en uno y compensá el factor dividiendo por el exponente nuevo:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla de la potencia">
+          <math display="block" data-speech="La familia de primitivas de equis elevado a ene es equis elevado a ene más uno, dividido por ene más uno, más ce; ene no puede ser menos uno"><mrow><mrow><mo>∫</mo><msup><mi>x</mi><mi>n</mi></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mo>,</mo><mi>n</mi><mo>≠</mo><mo>−</mo><mn>1</mn></mrow></math>
+        </div>
+        <p>Comprobá: al derivar baja el factor <math data-speech="Ene más uno"><mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mrow></math>, queda el exponente <var>n</var> y el denominador cancela ese factor. Usá la regla en un intervalo donde las potencias y la derivada tengan sentido.</p>
+
+        <h3 id="linealidad-de-primitivas">Si hay varios términos, separalos</h3>
+        <p>La derivada de una suma o resta se calcula término a término, y un factor constante se conserva al derivar. Al revés, buscá una primitiva de cada término y combinalas con los mismos signos y factores. Eso es la <strong>linealidad</strong>. Las constantes que pudieras sumar por separado se reúnen en un solo <var>C</var>.</p>
+        <p><strong>Ejemplo elaborado sobre el TP4, ej. 1.1.</strong> Para tres veces el cuadrado, elegí el cubo, que al derivarlo ya trae ese tres. Para restar dos veces la entrada, usá el opuesto del cuadrado: al derivarlo baja el dos, queda la potencia uno y se conserva el signo menos.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Primitivas del polinomio del TP4">
+          <math display="block" data-speech="La familia de primitivas de tres equis al cuadrado menos dos equis es equis al cubo menos equis al cuadrado, más ce"><mrow><mrow><mo>∫</mo><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math>
+        </div>
+        <p>Volvé a derivar la expresión completa y comparala término a término con lo que está bajo el signo de integral: <var>C</var> no agrega nada. En los ejercicios 1 y 2 del TP4 primero te piden encontrar las primitivas y después escribirlas con la notación de integral, como arriba.</p>
+
+        <h3 id="reciproco-y-dominio">Cuando la potencia no alcanza: el recíproco y el dominio</h3>
+        <p>El exponente de <math data-speech="Uno dividido por equis"><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow></math> es menos uno. Aumentarlo en uno da cero: no podés dividir por cero y derivar una constante tampoco te devuelve el recíproco. Usá otra regla: para entradas positivas, la derivada del logaritmo natural es el recíproco. Para entradas negativas, aplicá el logaritmo a la entrada cambiada de signo, que ahora es positiva. Al derivar por la regla de la cadena aparece menos uno por el recíproco de esa entrada cambiada de signo: los dos signos menos se cancelan.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Integral del recíproco">
+          <math display="block" data-speech="La familia de primitivas de uno sobre equis es el logaritmo natural del valor absoluto de equis más ce, en cada intervalo que no cruza cero"><mrow><mrow><mo>∫</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mi>ln</mi><mo>⁡</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>+</mo><mi>C</mi><mo>,</mo><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>
+        </div>
+        <p>El valor absoluto reúne los dos casos, pero no habilita el cero. Podés elegir la constante por separado a cada lado de cero. Compará tres estructuras del TP4:</p>
+        <ul>
+          <li><strong>Ej. 1.3:</strong> <math data-speech="Uno sobre equis al cubo, o equis a la menos tres"><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo>=</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math> excluye cero. Probá <math data-speech="Menos un medio por equis a la menos dos"><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math> en un intervalo que no cruce cero. Al derivar, menos dos por menos un medio da uno y queda la potencia menos tres.</li>
+          <li><strong>Ej. 1.5:</strong> <math data-speech="Equis elevado a menos un medio, el recíproco de la raíz cuadrada de equis"><mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msup><mo>=</mo><mfrac><mn>1</mn><msqrt><mi>x</mi></msqrt></mfrac></mrow></math> exige que la entrada sea estrictamente positiva: la raíz está en el denominador. Sumale uno al exponente y probá <math data-speech="Dos veces la raíz de equis"><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></math>. Al derivar, el medio cancela el dos y queda la potencia menos un medio.</li>
+          <li><strong>Ej. 2.3:</strong> <math data-speech="Raíz cuadrada de equis"><mrow><msqrt><mi>x</mi></msqrt></mrow></math> admite cero y entradas positivas. El exponente es un medio, así que probá <math data-speech="Dos tercios por equis a la tres medios"><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><msup><mi>x</mi><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow></math>. Al derivar en el interior, baja el factor tres medios, se cancela con dos tercios y queda la potencia un medio. La expresión también vale en cero; ahí solo podés acercarte por la derecha.</li>
+        </ul>
+        <p>En cada caso se mostró una primitiva. Para escribir la integral indefinida, agregá <var>C</var> a la expresión que comprobaste, en el intervalo que corresponda.</p>
+
+        <h3 id="exponenciales-y-trigonometricas">Elegí la función que devuelve la tasa</h3>
+        <p><strong>Exponencial.</strong> La exponencial de base <var>e</var> se deriva en sí misma. Si la entrada es <var>x</var>, proponé <math data-speech="E elevado a equis"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>: su derivada es exactamente la que buscabas y sumar <var>C</var> no la cambia. En el ej. 1.2 del TP4, usá esta regla para el término exponencial y la de potencias para el cuadrado.</p>
+        <p><strong>Seno y coseno.</strong> En radianes, la derivada del seno es el coseno. La derivada del coseno es el seno con signo menos. Por eso, para recuperar un coseno proponé un seno; para recuperar un seno proponé <em>menos</em> coseno: al derivarlo, los dos signos menos se cancelan. Si hay un signo delante de todo el término, como en el ej. 1.4, conservalo al combinar las primitivas. Derivá tu propuesta para comprobar el signo.</p>
+
+        <h3 id="compensar-factor-interno">Si cambia la entrada, compensá el factor</h3>
+        <p><strong>Ejemplo elaborado sobre el TP4, ej. 2.1.</strong> Buscá una primitiva de <math data-speech="Tres veces el seno de cuatro equis"><mrow><mn>3</mn><mi>sen</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></math>. Recuperá la <a href="../derivadas/index.html#cadena">regla de la cadena en Derivadas</a>: al derivar una composición, la derivada de la entrada interna multiplica a la de afuera.</p>
+        <ol>
+          <li><strong>Reconocé la estructura.</strong> Afuera hay un seno multiplicado por tres; adentro, cuatro veces la entrada.</li>
+          <li><strong>Proponé una primitiva.</strong> Empezá por el opuesto del coseno con la misma entrada interna.</li>
+          <li><strong>Derivala.</strong> Los signos menos se cancelan, pero derivar la entrada interna agrega un factor cuatro: <math data-speech="Al derivar menos coseno de cuatro equis resulta cuatro veces el seno de cuatro equis"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mn>4</mn><mi>sen</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></math>.</li>
+          <li><strong>Identificá qué compensar.</strong> Apareció un cuatro y necesitás un tres. Dividí por cuatro para quedarte con un seno solo.</li>
+          <li><strong>Ajustá.</strong> Multiplicá por tres y sumá la constante de integración.</li>
+          <li><strong>Verificá.</strong> Al derivar la expresión ajustada, el factor tres cuartos multiplica al cuatro que viene de adentro: queda exactamente tres veces el seno de cuatro equis.</li>
+        </ol>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Primitivas del seno con entrada cuatro equis">
+          <math display="block" data-speech="La integral indefinida de tres veces el seno de cuatro equis es menos tres cuartos por el coseno de cuatro equis, más ce"><mrow><mrow><mo>∫</mo><mrow><mn>3</mn><mi>sen</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>+</mo><mi>C</mi></mrow></math>
+        </div>
+        <p>Si la entrada interna es <math data-speech="A por equis más be"><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math>, su derivada es la constante <var>a</var>. Proponé la primitiva de la función de afuera con la <em>misma</em> entrada y dividí por <var>a</var> si no es cero: al derivar reaparece ese factor y se cancela. Si <var>a</var> es cero y la expresión está definida, toda la tasa es constante. En el ej. 5 del TP4 vas a usar este razonamiento con un coseno cuya entrada multiplica el tiempo por pi sobre cuatro. En los ejs. 3 y 6 vas a compensar factores negativos en entradas exponenciales.</p>
+
+        <h3 id="actividad-compensar-exponencial">Probá con una exponencial: anticipá el factor</h3>
+        <p><strong>Ayuda para el TP4, ej. 2.2.</strong> Para <math data-speech="E elevado a seis equis"><mrow><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup></mrow></math>, dejá intacto el exponente y proponé la misma exponencial. Derivala y anotá el factor que aparece. ¿Por qué número tenés que dividir para que desaparezca? Escribí la integral con <var>C</var> y derivá tu respuesta. Repetí con la exponencial del ej. 2.5: ¿qué cambia cuando la entrada interna es el opuesto de <var>x</var>?</p>
+        <details id="pista-compensar-exponencial">
+          <summary>Ver una pista sobre el factor</summary>
+          <p>Derivá primero lo de afuera: la exponencial se conserva. Ahora multiplicá por la derivada de la entrada interna. Para la primera es seis; para la segunda es menos uno.</p>
+        </details>
+        <details id="solucion-compensar-exponencial">
+          <summary>Comprobar las dos primitivas</summary>
+          <p>Para la primera, <math data-speech="La integral indefinida de e a la seis equis es un sexto por e a la seis equis, más ce"><mrow><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>: al derivar, un sexto por seis da uno. Para la segunda, <math data-speech="La integral indefinida de e a la menos equis es menos e a la menos equis, más ce"><mrow><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>: el menos de afuera multiplica al menos uno que viene de adentro y queda signo positivo.</p>
+        </details>
+        <p id="practica-combinar-reglas"><strong>Probá sin un camino dado.</strong> En el ej. 2.4 del TP4 hay un seno y un coseno con entradas distintas. Antes de escribir la integral, decidí qué signo y qué factor necesita cada término. Derivá término a término: si uno no coincide con el original, revisá por separado el signo de la derivada de afuera y el factor que llega de adentro.</p>
       </article>
       <article id="rectangulo-a-integral">
         <h2>4. Del rectángulo a la integral</h2>
@@ -206,6 +271,91 @@
           <h3>Pregunta orientadora</h3>
           <p>¿Cómo podemos sumar una cantidad de aportes cada vez más pequeños?</p>
         </section>
+
+        <h3 id="particion-y-rectangulos">Partí el tiempo y calculá aportes</h3>
+        <p>Volvé al <a href="#ejemplo-tp4-tasa-variable">servidor del ej. 4 del TP4</a>. La tasa es <math data-speech="La tasa del servidor es cuatro más dos te, en megabytes por segundo"><mrow><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></mrow></math> en MB/s. El modelo vale desde cero hasta cinco segundos, pero queremos saber cuánto se transmitió en los primeros tres.</p>
+        <p>Una <strong>partición</strong> es una lista ordenada de cortes que empieza y termina en los extremos del intervalo. Si llamás <math data-speech="Te sub cero, te sub uno, y así hasta te sub ene"><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub></mrow></math> a los cortes, hay <var>n</var> tramos. El ancho <math data-speech="Delta te sub i: duración del tramo i, de te sub i menos uno a te sub i"><mrow><msub><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>i</mi></msub><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math> es la diferencia entre dos cortes consecutivos. Los anchos no tienen por qué ser iguales; usar tramos iguales facilita las cuentas.</p>
+        <p>En cada tramo elegí un instante y usá su tasa como altura del rectángulo. Multiplicá por el ancho: es el aporte que habría si esa tasa no cambiara durante el tramo. Las unidades muestran qué estás estimando: <strong>MB/s por segundos da MB</strong>, no MB/s. Con el mismo razonamiento, en el ej. 5 del TP4, W por segundos da J; en el ej. 6, kB/s por segundos da kB.</p>
+        <p>En <a href="#aproximar-con-rectangulos">la primera estimación</a> usaste tramos de un segundo. Para esta tasa creciente, la izquierda de cada tramo da la altura más baja y la derecha, la más alta. Así obtenés una estimación <strong>por defecto</strong> y otra <strong>por exceso</strong>. Si una tasa baja, los extremos intercambian su papel; si sube y baja dentro de un tramo, buscá el mínimo y máximo en todo el tramo, no solo en sus extremos.</p>
+        <figure id="figura-brecha-rectangulos">
+          <svg viewBox="0 0 360 208" width="100%" role="img" aria-labelledby="brecha-rectangulos-titulo brecha-rectangulos-desc" focusable="false">
+            <title id="brecha-rectangulos-titulo">Estimaciones por defecto y por exceso con tramos de medio segundo</title>
+            <desc id="brecha-rectangulos-desc">La recta sube de cuatro a diez megabytes por segundo entre cero y tres segundos. Hay seis tramos de medio segundo. En cada tramo un escalón continuo toma la tasa de la izquierda y queda debajo de la recta; un escalón discontinuo toma la de la derecha y queda encima. La franja entre escalones atraviesa la recta.</desc>
+            <!-- x = 48 + 84t; y = 160 − 11·v. -->
+            <path d="M48 116H90V105H132V94H174V83H216V72H258V61H300V50H258V61H216V72H174V83H132V94H90V105H48Z" fill="var(--accent)" fill-opacity=".25"/>
+            <path d="M90 160V116 M132 160V105 M174 160V94 M216 160V83 M258 160V72 M300 160V61" fill="none" stroke="var(--accent)" stroke-width="1"/>
+            <path d="M48 116H90V105H132V94H174V83H216V72H258V61H300" fill="none" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M48 105H90V94H132V83H174V72H216V61H258V50H300" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M48 116L300 50" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M42 160H322 M48 166V34 M42 116H48 M42 50H48 M90 160V165 M132 160V166 M174 160V165 M216 160V166 M258 160V165 M300 160V166" fill="none" stroke="currentColor"/>
+            <g fill="currentColor" font-size="14">
+              <text x="9" y="22">Tasa (MB/s)</text>
+              <text x="37" y="121" text-anchor="end">4</text>
+              <text x="37" y="55" text-anchor="end">10</text>
+              <text x="48" y="183" text-anchor="middle">0</text>
+              <text x="132" y="183" text-anchor="middle">1</text>
+              <text x="216" y="183" text-anchor="middle">2</text>
+              <text x="300" y="183" text-anchor="middle">3</text>
+              <text x="324" y="202" text-anchor="end">Tiempo (s)</text>
+            </g>
+          </svg>
+          <figcaption>En cada medio segundo, el escalón continuo usa la tasa de la izquierda y el discontinuo la de la derecha. La recta queda entre los dos. El escalón de abajo da 19,5 MB en total y el de arriba da 22,5 MB. La franja sombreada entre ambos representa la diferencia de 3 MB, no toda la cantidad transmitida.</figcaption>
+        </figure>
+
+        <h3 id="sumas-de-riemann">¿Qué pasa si seguís afinando los tramos?</h3>
+        <p>Sumar los productos de tasa por duración da una <strong>suma de Riemann</strong>. Cada tramo aporta un producto. No tenés obligación de muestrear en un extremo: podés elegir cualquier instante dentro del tramo. Si llamás <math data-speech="Te estrella sub i: instante elegido en el tramo i"><mrow><msub><msup><mi>t</mi><mo>*</mo></msup><mi>i</mi></msub></mrow></math> a ese instante y <var>f</var> a la tasa, el aporte es <math data-speech="Tasa en el instante elegido, multiplicada por la duración del tramo"><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msub><msup><mi>t</mi><mo>*</mo></msup><mi>i</mi></msub><mo>)</mo></mrow></mrow><mo>⋅</mo><msub><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>i</mi></msub></mrow></math>. La letra sigma indica que repetís el producto desde el primer tramo hasta el último:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Suma de aportes por tramos">
+          <math display="block" data-speech="Sumá, desde el tramo uno hasta el tramo ene, la tasa elegida en cada tramo por la duración de ese tramo"><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi>f</mi><mrow><mo>(</mo><msub><msup><mi>t</mi><mo>*</mo></msup><mi>i</mi></msub><mo>)</mo></mrow></mrow><mo>⋅</mo><msub><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>i</mi></msub></mrow></math>
+        </div>
+        <p>Para el servidor, la brecha entre estimaciones con tres tramos era de 6 MB; con seis tramos bajó a 3 MB. Al partir cada tramo por la mitad, la diferencia entre la tasa más alta y la más baja en cada nuevo tramo también se parte por la mitad, porque la tasa crece a ritmo constante. Como la suma de los anchos sigue siendo de tres segundos, la brecha total se reduce a la mitad. Y una suma con instantes elegidos en medio de los tramos queda entre las mismas dos estimaciones.</p>
+        <p>El paso importante no es solo tener más cortes: es hacer que <strong>hasta el tramo más ancho</strong> se vuelva pequeño. Para una tasa continua en un intervalo cerrado, la tasa varía cada vez menos dentro de esos tramos. Las sumas por defecto y por exceso se acercan al mismo número y encierran a las demás. Ese valor al que se acercan es el <strong>límite</strong> de las sumas, no una nueva estimación con un número fijo de rectángulos.</p>
+
+        <h3 id="leer-integral-definida">Leé la integral como una suma que llega a un límite</h3>
+        <p>Ese límite se escribe como una <strong>integral definida</strong>. En el eje del tiempo, se lee así:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Notación de la integral definida">
+          <math display="block" data-speech="Integral desde a hasta be de la tasa efe de te, respecto del tiempo te"><mrow><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <ul>
+          <li><var>a</var> y <var>b</var> son los límites de integración: acá, de qué instante a qué instante sumás.</li>
+          <li>El signo de integral indica la suma llevada al límite; la función que aparece a su derecha es el <strong>integrando</strong>, la tasa que aporta las alturas.</li>
+          <li><math data-speech="Diferencial de te: la variable que se divide en tramos es el tiempo"><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></math> indica respecto de qué variable integrás. En las sumas, a cada altura la multiplicabas por un ancho de tiempo.</li>
+        </ul>
+        <p>Con extremos fijos, el resultado es un <strong>número</strong> con la unidad de la acumulación. Es una acumulación <em>neta</em>: las tasas positivas suman y las negativas restan. La del servidor es positiva en todo el intervalo, por eso coincide con la cantidad de datos transmitida y con el <a href="#ejemplo-trapecio">área del trapecio</a> que ya calculaste.</p>
+
+        <h3 id="teorema-fundamental">Si movés el extremo, la integral se vuelve una función</h3>
+        <p>Ahora no fijes el final en tres segundos. Llamá <var>A</var> a la cantidad transmitida desde el inicio hasta el instante <var>t</var>. En la fórmula, <var>u</var> nombra los instantes que recorrés al sumar; <var>t</var> dice dónde parás:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Función de acumulación del servidor">
+          <math display="block" data-speech="A de te acumula la tasa desde cero hasta el instante te, con te entre cero y cinco segundos"><mrow><mrow><mi>A</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mi>v</mi><mrow><mo>(</mo><mi>u</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>u</mi></mrow><mo>,</mo><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>
+        </div>
+        <p>Al mover un poquito el extremo superior, el cambio de <var>A</var> es lo acumulado en ese pedacito extra. Dividilo por la duración del pedacito: da la <em>tasa media</em> en ese tramo. Esa tasa queda entre la mínima y la máxima del tramo. Como la tasa es continua, ambas se acercan a la tasa en el instante <var>t</var> cuando el ancho tiende a cero. Desde la izquierda pasa lo mismo si comparás lo acumulado en el tramo anterior con su duración. Entonces la derivada de <var>A</var> en un instante interior es precisamente la tasa original. Esa es la idea del <strong>teorema fundamental del cálculo</strong>: acumular una tasa continua desde un inicio fijo produce una primitiva de esa tasa.</p>
+        <p>Esto conecta con <a href="#ejemplo-reconstruir-servidor">la reconstrucción del contador</a>. Si <var>F</var> es cualquier primitiva, <var>A</var> y <var>F</var> tienen la misma derivada. Su diferencia tiene pendiente cero, así que es constante. Como al inicio todavía no se acumuló nada en <var>A</var>, esa constante se ajusta restándole a <var>F</var> su valor inicial.</p>
+
+        <h3 id="regla-de-barrow">Regla de Barrow: final menos inicial</h3>
+        <p>Para una tasa continua entre <var>a</var> y <var>b</var>, elegí cualquier primitiva <var>F</var> de la tasa. La acumulación desde <var>a</var> hasta <var>b</var> es cuánto cambia esa primitiva entre ambos extremos:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla de Barrow">
+          <math display="block" data-speech="Integral de la tasa efe entre a y be: primitiva evaluada en be menos primitiva evaluada en a"><mrow><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow></mrow></math>
+        </div>
+        <p><strong>Ejemplo elaborado sobre el TP4, ej. 4.3.</strong> Elegí <math data-speech="Efe de te es cuatro te más te al cuadrado"><mrow><mrow><mi>F</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mrow></math>, con valores en MB. Al derivar, el primer término da cuatro y el segundo da dos veces el tiempo: obtenés la tasa en MB/s. Evaluá la primitiva en el final y en el inicio, no la tasa.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Datos transferidos en los primeros tres segundos">
+          <math display="block" data-speech="Integral de la tasa desde cero hasta tres segundos: efe de tres menos efe de cero; doce más nueve menos cero da veintiún megabytes"><mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mrow><mo>(</mo><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow><mo>)</mo></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mo>(</mo><mn>12</mn><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mo>−</mo><mn>0</mn><mo>)</mo></mrow><mtext> MB</mtext><mo>=</mo><mn>21</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p>Los 21 MB coinciden con el trapecio y caen entre las dos aproximaciones de medio segundo. Si usás otra primitiva, la misma constante se suma en los dos extremos y se cancela al restar. Por eso el resultado definido no lleva <var>C</var>. Si restás al revés, cambia el signo: para contar los datos nuevos, hacé final menos inicial.</p>
+        <ul id="distinguir-tres-objetos">
+          <li><strong>Integral definida:</strong> con final en el segundo tres, da 21 MB. Es un número.</li>
+          <li><strong>Función de acumulación:</strong> el final <var>t</var> va cambiando. Desde cero, <math data-speech="A de te, datos nuevos acumulados, es cuatro te más te al cuadrado"><mrow><mrow><mi>A</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mrow></math>; al inicio vale cero.</li>
+          <li><strong>Familia de primitivas:</strong> <math data-speech="Cuatro te más te al cuadrado, más una constante inicial ce"><mrow><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mo>+</mo><mi>C</mi></mrow></math> tiene la misma derivada para cualquier <var>C</var>. En la <a href="#actividad-contador-inicial">actividad del contador con una lectura inicial</a>, ese valor inicial elige una función concreta, pero no cambia lo transmitido entre dos instantes.</li>
+        </ul>
+
+        <h3 id="actividad-acumular-entre-instantes">Probá cambiar los dos extremos</h3>
+        <p><strong>Actividad del cuaderno.</strong> ¿Cuántos datos nuevos se transmiten entre el segundo uno y el segundo tres? Antes de calcularlo, decidí si el resultado será mayor o menor que 21 MB. Usá Barrow y explicá por qué no alcanza con mirar la tasa del final.</p>
+        <details id="pista-acumular-entre-instantes">
+          <summary>Ver una pista sobre los extremos</summary>
+          <p>No estás empezando en cero: a lo acumulado hasta el segundo tres, quitale lo que ya se había acumulado hasta el segundo uno.</p>
+        </details>
+        <details id="solucion-acumular-entre-instantes">
+          <summary>Comprobar el cálculo y la predicción</summary>
+          <p>Al evaluar la primitiva en uno queda cuatro más uno: 5 MB. La diferencia es <math data-speech="Veintiún megabytes menos cinco megabytes da dieciséis megabytes"><mrow><mn>21</mn><mtext> MB</mtext><mo>−</mo><mn>5</mn><mtext> MB</mtext><mo>=</mo><mn>16</mn><mtext> MB</mtext></mrow></math>. Es menor que antes porque quitaste el primer segundo, en el que también se transmitieron datos. La tasa del final es una cantidad <em>por segundo</em> en un instante, no el total del tramo.</p>
+        </details>
       </article>
       <article id="signos">
         <h2>5. Interpretar acumulaciones y signos</h2>

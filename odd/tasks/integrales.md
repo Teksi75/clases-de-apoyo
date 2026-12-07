@@ -24,7 +24,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 - T1 · S1, S2 · inline · Política condicional del lector de voz en `AGENTS.md`, `docs/infraestructura-editorial.md` y `docs/reproductor-pedagogico.md`, con la decisión documentada · verificado · `a059f01`.
 - T2 · S3, S4, S9 · inline · Estructura editorial desde la plantilla: portada con motivo SVG original, índice, control de tamaño, raíz de lectura, esqueleto de capítulos y prueba de contrato · verificado · commit de este corte.
 - T3 · S5, S6, S12 · worker acotado · Verificación del TP4 contra el PDF y capítulos 1–2 (de una tasa a una cantidad; reconstruir una función) · verificado · commit de este corte.
-- T4 · S5, S12 · inline · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · pendiente · commit pendiente.
+- T4 · S5, S12 · worker acotado · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · verificado · commit de este corte.
 - T5 · S5, S6, S12 · inline · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · pendiente · commit pendiente.
 - T6 · S5, S7, S12 · inline · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · pendiente · commit pendiente.
 - T7 · S8 · inline · Recursos gráficos e interactivos localizados, con explicación textual equivalente · pendiente · commit pendiente.
@@ -1276,4 +1276,14 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Capítulos 1 y 2 redactados por un worker con superficie acotada a `integrales/index.html`; revisión del diff hecha por el padre: 10 fórmulas MathML, todas con `data-speech`; 5 bloques `<details>` cerrados; una figura informativa con `role="img"`, `aria-labelledby`, `<title>`, `<desc>` y pie visible; ningún atributo de voz ni script nuevo.
 - Resultados recalculados por el worker y verificados: 4 MB/s × 3 s = 12 MB; tramos de 1 s dan 18 y 24 MB; tramos de 0,5 s dan 19,5 y 22,5 MB (brecha de 6 a 3 MB); trapecio 21 MB; familia 4t + t² + C con C = 0 da 21 MB a los 3 s y con C = 8 MB marca 29 MB con los mismos 21 MB nuevos.
 - Los tres enlaces a diciembre apuntan a los enunciados publicados (`material/texto/ejercicios-diciembre.html` y `material/texto/examen-simulacro.html`), verificados en el sitio con 200 y con las anclas presentes. La prueba de contrato ahora exige que toda ancla tenga un HTML destino verificable.
+- Verificación: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK.
+
+### L6 — capítulos 3–4 (T4)
+
+- Capítulo 3 construye cada regla desde la derivación y hace comprobar derivando: constante, potencias, excepción en 1/x, linealidad, exponenciales, trigonométricas, argumentos lineales con compensación de factores internos y restricciones de dominio. Enlaza con la regla de la cadena de Derivadas (`../derivadas/index.html#cadena`).
+- Capítulo 4 pasa de la partición y los rectángulos a las sumas de Riemann, la integral definida, el teorema fundamental y la regla de Barrow, y distingue los tres objetos: integral definida (número), función de acumulación (función del extremo superior) y familia de primitivas.
+- Figura `#figura-brecha-rectangulos`: escala declarada `x = 48 + 84t`, `y = 160 − 11·v`; los escalones por defecto (4 a 9 MB/s) y por exceso (5 a 10 MB/s) coinciden con la recta `v(t) = 4 + 2t` en `0 ≤ t ≤ 3`. El pie declara 19,5 MB, 22,5 MB y la franja de 3 MB.
+- Verificación del padre: 46 fórmulas MathML, todas con `data-speech` y ninguna `aria-hidden`; 9 bloques `<details>` cerrados; 3 SVG (1 decorativo y 2 informativos con `role="img"` y `aria-labelledby`); ids únicos; un solo `<script>` (el módulo compartido) y ningún atributo `data-reader-*`.
+- Primitivas comprobadas derivando: `x³ − x²`, `eˣ + x³/3`, `−1/(2x²)`, `−cos x − sen x`, `2√x`, `x³ − (1/5)cos(5x)`, `−(3/4)cos(4x)`, `e^(6x)/6`, `−e^(−x)`, `x³/3 − cos x`. Acumulación entre 1 y 3 s: 21 − 5 = 16 MB.
+- Sin técnicas fuera de alcance (integración por partes, sustitución general, fracciones parciales, integrales impropias).
 - Verificación: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK.
