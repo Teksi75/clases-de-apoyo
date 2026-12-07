@@ -2,6 +2,8 @@
 
 **Funciones, derivadas e integrales.** El original en Word se conserva en el archivo local y no forma parte de esta edición. Transcripción sin resoluciones.
 
+<a id="helicoptero"></a>
+
 La función `h(t) = 25t · (4 − t)` representa la altura de un helicóptero que ascendió verticalmente en una estación. La altura se mide en metros y el tiempo, en minutos.
 
 1. El altímetro registró dos medidas: una al minuto de ascender y otra dos minutos después de la primera. ¿Cuál de las dos indica mayor altura? (0,5 puntos).

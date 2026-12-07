@@ -172,6 +172,8 @@ Ahora cambia la pregunta: $x\to+\infty$ significa entradas cada vez mayores; $x\
 
 Si $\lim_{x\to+\infty}f(x)=L$ o $\lim_{x\to-\infty}f(x)=L$, con $L$ real, la recta $y=L$ es una **asíntota horizontal** en ese sentido. Hay que estudiar ambos sentidos: en otras familias pueden dar resultados diferentes. Una asíntota horizontal describe el comportamiento lejano y no prohíbe que el gráfico la cruce.
 
+Para practicar cómo se interpreta un límite cuando pasa mucho tiempo, probá con el [enunciado sin resolver sobre la temperatura de un reactor](../material/texto/ejercicios-diciembre.html#reactor).
+
 ### Normalizar un cociente
 
 **Desarrollo docente basado en [TP2, p. 2, ej. 5.1](../material/pdf/TP2%20LIMITES.pdf):** dividimos numerador y denominador por la mayor potencia del denominador, $x^2$, para $x\ne0$:
