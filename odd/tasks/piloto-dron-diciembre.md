@@ -14,11 +14,14 @@ Base: `origin/main` (`10c503d`). Rama aislada; no integrar, enviar ni publicar.
 
 ## Tasks
 
-- T1 · S1 · completar el informe de auditoría y continuación · inline · commit pendiente
-- T2 · S2–S6 · implementar y probar las ayudas y transferencia · worker acotado · commit pendiente
-- T3 · S6–S7 · validar y dejar vista previa local · inline · commit pendiente
+- T1 · S1 · informe de auditoría y continuación validado (17 + 10 + 7, enlaces y comprobaciones) · inline · `a4dd538`
+- T2 · S2–S6 · ayudas, transferencia y pruebas públicas RED/GREEN · worker acotado y verificación inline · `d7a7309`
+- T3 · S6–S7 · Chromium, vista previa y verificaciones focalizadas aprobados · inline · evidencia en el commit de cierre de este registro
 
 ## Log
 
 - L1 · «Refinamiento pedagógico de Práctica y evaluaciones de Análisis Matemático»: «La presente etapa comprende una auditoría general y una implementación piloto limitada al ejercicio del dron. No implica modificar masivamente el material ni publicar los cambios.»
 - L2 · Revisión previa: cotejo de 17 + 10 + 7 incisos; PDF de ejercicios, transcripción disponible del simulacro, foto de la mesa, soluciones, teoría, guía y anclas. La rama incorpora por avance rápido `10c503d` (PR #79), que coincide con lo observado en Derivadas publicado y retira su voz independientemente del piloto. No se editarán los cuadernos ni sus controles.
+- L3 · Límites de unidades locales: `a4dd538` (auditoría), `d7a7309` (piloto autocontenido, HTML generado y pruebas); la forma de entrega pública queda fuera del alcance. Assess del piloto: riesgo nativo medio; revisión adicional no requerida.
+- L4 · Chromium a 320 px y 160 %, teclado, árbol accesible, enlaces y regreso comprobados. No equivale a una prueba manual con lector de pantalla.
+- L5 · 150 pruebas Python con UTF-8 y resolución del Pandoc instalado; 67 pruebas Node aprobadas y dos fallos de Fluidos reproducidos en `10c503d`. Los seis HTML están sincronizados y Pages sigue sirviendo el solucionario original.
