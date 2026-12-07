@@ -1,4 +1,5 @@
 """Contrato público del cuaderno de Derivadas."""
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -24,6 +25,32 @@ class Notebook(HTMLParser):
 
 
 class DerivadasNotebook(unittest.TestCase):
+    def test_inbound_notebook_routes(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        materials = readme.split('## Materias\n', 1)[1].split('\n## ', 1)[0]
+        analysis = readme.split('## Análisis matemático\n', 1)[1].split('\n## ', 1)[0]
+        december = ROOT / 'evaluaciones/diciembre/README.md'
+        markdown_sources = (
+            (ROOT / 'README.md', 'Materias', materials, 'derivadas/index.html'),
+            (ROOT / 'README.md', 'Análisis matemático', analysis, 'derivadas/index.html'),
+            (december, 'Preparación', december.read_text(encoding='utf-8'),
+             '../../derivadas/index.html'),
+        )
+        for source, section, content, href in markdown_sources:
+            with self.subTest(source=source.relative_to(ROOT), section=section):
+                self.assertRegex(content, rf'\[[^\]\n]*Derivadas[^\]\n]*\]\({re.escape(href)}\)')
+                self.assertEqual((source.parent / href).resolve(), PAGE)
+
+        for source in (ROOT / 'teoria/plantilla.html', ROOT / 'teoria/index.html'):
+            with self.subTest(source=source.relative_to(ROOT)):
+                html = source.read_text(encoding='utf-8')
+                navigation = html.split('<div class="chapter-shortcuts"', 1)[1].split('</div>', 1)[0]
+                links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>[^<]*Derivadas', navigation)
+                self.assertEqual(links, ['../derivadas/index.html'])
+                self.assertEqual((source.parent / links[0]).resolve(), PAGE)
+
+        self.assertTrue(PAGE.is_file())
+
     def test_local_resources_and_navigation(self):
         page = Notebook()
         ids = [attrs['id'] for _, attrs in page.tags if 'id' in attrs]

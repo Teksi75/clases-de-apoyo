@@ -2,6 +2,8 @@
 
 Elegí un enunciado e intentá el primer paso. Si no sabés por dónde empezar, leé solo la **pista**. Después podés seguir la resolución y usar la **comprobación** para revisar tu respuesta. No hace falta resolver los materiales en orden.
 
+Si querés repasar cómo pasar de una tasa media a una instantánea e interpretar el resultado con sus unidades, empezá por el [cuaderno de Derivadas](../../derivadas/index.html). Después, elegí un enunciado para ponerlo en práctica.
+
 | Material | Para intentar | Para revisar |
 | --- | --- | --- |
 | Ejercicios adicionales: dron, reactor, auto, moto y colonia | [Enunciados](../../material/texto/ejercicios-diciembre.html) | [17 incisos resueltos](ejercicios.html) |

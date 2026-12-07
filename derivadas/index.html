@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="../assets/shared/design-tokens.css">
   <link rel="stylesheet" href="../assets/shared/notebook.css">
   <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <style>
+    .notebook-tools label { grid-template-columns: minmax(0, 1fr); }
+  </style>
   <script type="module" src="../assets/shared/notebook.mjs"></script>
 </head>
 <body>
@@ -128,15 +131,22 @@
         </div>
         <p>La tabla sugiere 9 m/s desde ambos lados. Una tabla finita orienta, pero no prueba el límite. Para probarlo, calculamos la pendiente para cualquier desplazamiento pequeño distinto de cero:</p>
         <ol>
-          <li>Sustituí el tiempo <strong>entero</strong> en la fórmula: <math data-speech="Ese de uno más hache es dos por el cuadrado de uno más hache, más cinco por uno más hache"><mrow><mi>s</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></math>.</li>
+          <li>Sustituí el tiempo <strong>entero</strong> en cada término de la fórmula: el cuadrado pasa a ser <math data-speech="El cuadrado de uno más hache"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup></math>, multiplicado por 2. El término lineal pasa a ser <math data-speech="Cinco por uno más hache"><mrow><mn>5</mn><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></math>.</li>
           <li>Al multiplicar el paréntesis por sí mismo aparecen 1, dos términos <var>h</var> y un término h². Distribuí el 2 y el 5: la nueva altura es 7 + 9h + 2h². Restale la altura inicial, 7 m: queda 9h + 2h².</li>
-          <li>Dividí por el tiempo transcurrido. Sacar factor común permite cancelar <var>h</var> porque todavía no es cero: <math data-speech="Nueve hache más dos hache al cuadrado, sobre hache, es hache por nueve más dos hache, sobre hache. Queda nueve más dos hache si hache no es cero"><mrow><mfrac><mrow><mn>9</mn><mi>h</mi><mo>+</mo><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mi>h</mi><mo>(</mo><mn>9</mn><mo>+</mo><mn>2</mn><mi>h</mi><mo>)</mo></mrow><mi>h</mi></mfrac><mo>=</mo><mn>9</mn><mo>+</mo><mn>2</mn><mi>h</mi></mrow></math>.</li>
+          <li>Dividí por el tiempo transcurrido. En el numerador sacá factor común <var>h</var>:
+            <div class="notebook-scroll" tabindex="0" role="region" aria-label="Factor común">
+              <math display="block" data-speech="Nueve hache más dos hache al cuadrado es hache por nueve más dos hache"><mrow><mn>9</mn><mi>h</mi><mo>+</mo><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mi>h</mi><mo>(</mo><mn>9</mn><mo>+</mo><mn>2</mn><mi>h</mi><mo>)</mo></mrow></math>
+            </div>
+            Al dividir por <var>h</var>, ese factor se cancela porque todavía no vale cero. Queda <math data-speech="Nueve más dos hache"><mrow><mn>9</mn><mo>+</mo><mn>2</mn><mi>h</mi></mrow></math>.
+          </li>
           <li>Ahora sí, dejá que <var>h</var> se acerque a cero. El término 2h se acerca a cero, así que el resultado se acerca a 9. <strong>En el segundo 1 el dron sube a 9 m/s.</strong> Ese número es también la pendiente de la tangente en A.</li>
         </ol>
         <section class="notebook-note">
           <h3>La definición que acabás de usar</h3>
           <p>En un punto interior <var>a</var> del dominio, si las pendientes de las secantes tienden al mismo número finito desde ambos lados, ese número es la <strong>derivada de la función en a</strong>:</p>
-          <math display="block" data-speech="Efe prima en a es el límite, cuando hache tiende a cero, del cambio en la salida, efe de a más hache menos efe de a, dividido por el cambio en la entrada, hache"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mi>h</mi></mfrac></mrow></math>
+          <div class="notebook-scroll" tabindex="0" role="region" aria-label="Definición de derivada">
+            <math display="block" data-speech="Efe prima en a es el límite, cuando hache tiende a cero, del cambio en la salida, efe de a más hache menos efe de a, dividido por el cambio en la entrada, hache"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mi>h</mi></mfrac></mrow></math>
+          </div>
           <p>No reemplaces <var>h</var> por cero en el cociente original: dividirías por cero. Tampoco confundas la salida (7 m en A) con su derivada (9 m/s en A). Si la situación empieza en el tiempo cero, hablá del cambio inicial <strong>desde la derecha</strong>, o distinguí explícitamente la extensión algebraica del modelo físico.</p>
         </section>
         <h3>Probá antes de seguir</h3>
@@ -158,11 +168,17 @@
         <p><strong>Ejemplo (TP3, p. 1, ej. 1.1).</strong> En <math data-speech="Efe de equis es tres equis al cuadrado menos dos equis"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi></mrow></math>, el primer término aporta 3 por 2x, y el segundo resta 2 por 1. Queda <math data-speech="Efe prima de equis es seis equis menos dos"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></math>. Para hallar la tasa <em>en</em> una entrada, recién ahora sustituí: en 1, la pendiente es 4.</p>
         <h3>Después: ¿se multiplican o se dividen dos funciones?</h3>
         <p>Si ambos factores dependen de la entrada, al cambiarla se modifica cada uno. Para separar sus aportes, imaginá que primero cambia el segundo mientras el primero queda fijo, y después cambia el primero mientras el segundo queda en su nuevo valor. Al tomar el límite, ese nuevo valor se acerca al anterior. Por eso quedan <em>dos</em> términos:</p>
-        <math display="block" data-speech="La derivada de un producto es derivada del primer factor por el segundo, más primer factor por derivada del segundo"><mrow><msup><mrow><mo>(</mo><mi>u</mi><mi>v</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi><mo>+</mo><mi>u</mi><msup><mi>v</mi><mo>′</mo></msup></mrow></math>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla del producto">
+          <math display="block" data-speech="La derivada de un producto es derivada del primer factor por el segundo, más primer factor por derivada del segundo"><mrow><msup><mrow><mo>(</mo><mi>u</mi><mi>v</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi><mo>+</mo><mi>u</mi><msup><mi>v</mi><mo>′</mo></msup></mrow></math>
+        </div>
         <p><strong>Ejemplo (TP3, p. 1, ej. 1.2).</strong> En el producto de la exponencial por el cuadrado, dejá el cuadrado intacto para el primer aporte y la exponencial intacta para el segundo. La exponencial de base <var>e</var> se deriva en sí misma y el cuadrado da 2x:</p>
-        <math display="block" data-speech="La derivada de e a la equis por equis al cuadrado es e a la equis por equis al cuadrado, más e a la equis por dos equis"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>e</mi><mi>x</mi></msup><mo>⋅</mo><mn>2</mn><mi>x</mi></mrow></math>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Ejemplo de producto">
+          <math display="block" data-speech="La derivada de e a la equis por equis al cuadrado es e a la equis por equis al cuadrado, más e a la equis por dos equis"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>e</mi><mi>x</mi></msup><mo>⋅</mo><mn>2</mn><mi>x</mi></mrow></math>
+        </div>
         <p>Para un cociente, multiplicar el cociente por su denominador devuelve el numerador. Aplicar la regla del producto a esa igualdad y despejar da:</p>
-        <math display="block" data-speech="La derivada de u sobre ve es derivada del numerador por el denominador, menos numerador por derivada del denominador, todo sobre el denominador al cuadrado"><mrow><msup><mrow><mo>(</mo><mfrac><mi>u</mi><mi>v</mi></mfrac><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi><mo>−</mo><mi>u</mi><msup><mi>v</mi><mo>′</mo></msup></mrow><msup><mi>v</mi><mn>2</mn></msup></mfrac></mrow></math>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla del cociente">
+          <math display="block" data-speech="La derivada de u sobre ve es derivada del numerador por el denominador, menos numerador por derivada del denominador, todo sobre el denominador al cuadrado"><mrow><msup><mrow><mo>(</mo><mfrac><mi>u</mi><mi>v</mi></mfrac><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi><mo>−</mo><mi>u</mi><msup><mi>v</mi><mo>′</mo></msup></mrow><msup><mi>v</mi><mn>2</mn></msup></mfrac></mrow></math>
+        </div>
         <p><strong>Atajo (TP3, p. 1, ej. 1.3).</strong> En <math data-speech="Equis al cuadrado más equis, todo sobre equis al cubo"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow><msup><mi>x</mi><mn>3</mn></msup></mfrac></math>, primero anotá que <var>x</var> no puede valer cero. Separá en dos fracciones con el mismo denominador y restá exponentes en cada una: quedan las potencias −1 y −2. Al derivarlas, queda <math data-speech="Menos equis a la menos dos, menos dos por equis a la menos tres"><mrow><mo>−</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>. Simplificar no habilita entradas excluidas. Podés usar la fórmula del cociente como comprobación.</p>
         <section class="notebook-note">
           <h3>Para las reglas que siguen</h3>
@@ -177,13 +193,15 @@
       <article id="cadena" data-reader-start="Derivar una composición">
         <h2>4. Derivar una composición</h2>
         <p>Una composición no combina dos salidas como un producto. Primero aplicás una función y su resultado se vuelve la <strong>entrada</strong> de la siguiente. Si cambiás la entrada inicial, la función interna transmite ese cambio a la externa. Por eso multiplicamos tasas: cambio externo por unidad intermedia, por cambio intermedio por unidad inicial. La unidad intermedia se cancela. La regla expresa ese encadenamiento cerca del punto, para funciones derivables en los puntos correspondientes.</p>
-        <math display="block" data-speech="La derivada de efe compuesta con ge es efe prima evaluada en ge de equis, multiplicada por ge prima de equis"><mrow><msup><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>⋅</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla de la cadena">
+          <math display="block" data-speech="La derivada de efe compuesta con ge es efe prima evaluada en ge de equis, multiplicada por ge prima de equis"><mrow><msup><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>⋅</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+        </div>
         <h3>Ejemplo: cambiar la entrada de una cuadrática</h3>
         <p>En el TP3 (p. 2, ej. 2.1), a la función del ejercicio 1.1 no le damos <var>x</var> sino <math data-speech="Equis al cuadrado"><msup><mi>x</mi><mn>2</mn></msup></math>.</p>
         <ol>
           <li><strong>Identificá las capas.</strong> Primero el cuadrado (interna). Después la función que toma ese resultado, lo eleva al cuadrado, triplica y resta el doble de la entrada (externa).</li>
           <li><strong>Derivá la externa sin quitar la interna.</strong> Si la entrada intermedia es <var>u</var>, la tasa externa es 6u − 2. Volvé a poner el cuadrado en lugar de <var>u</var>.</li>
-          <li><strong>Multiplicá por la derivada interna.</strong> El cuadrado tiene tasa 2x. Distribuí ese factor: <math data-speech="Seis equis al cuadrado menos dos, todo por dos equis, da doce equis al cubo menos cuatro equis"><mrow><mo>(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>)</mo><mo>⋅</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>.</li>
+          <li><strong>Multiplicá por la derivada interna.</strong> El cuadrado tiene tasa 2x. Multiplicá cada término de la tasa externa por 2x: el primero da <math data-speech="Doce equis al cubo"><mrow><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></math> y el segundo aporta −4x. Así, la tasa es <math data-speech="Doce equis al cubo menos cuatro equis"><mrow><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>.</li>
         </ol>
         <p><strong>Comprobación independiente.</strong> Si antes expandís la función original, queda tres veces la cuarta potencia menos dos veces el cuadrado. Al derivar cada término obtenés el mismo resultado. Si solo te queda la tasa de la externa, revisá el paso 3.</p>
         <h3>Ejemplo: de posición a velocidad</h3>
@@ -208,7 +226,9 @@
         </ol>
         <h3>¿Se estabiliza o solo cambia más lento? (TP3, p. 3, ej. 6)</h3>
         <p>La CPU empieza en 30 °C. Su modelo suma el producto de 50 por uno menos una exponencial decreciente:</p>
-        <math display="block" data-speech="Te mayúscula de te es treinta más cincuenta por uno menos e elevado a menos cero coma uno por te"><mrow><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mn>50</mn><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,1</mn><mi>t</mi></mrow></msup><mo>)</mo></mrow></math>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Modelo de temperatura">
+          <math display="block" data-speech="Te mayúscula de te es treinta más cincuenta por uno menos e elevado a menos cero coma uno por te"><mrow><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mn>50</mn><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,1</mn><mi>t</mi></mrow></msup><mo>)</mo></mrow></math>
+        </div>
         <p>La derivada de la exponencial conserva la exponencial y multiplica por −0,1 (cadena). La resta cambia ese signo, y 50 por 0,1 da 5. La tasa es <math data-speech="Cinco por e elevado a menos cero coma uno por te"><mrow><mn>5</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,1</mn><mi>t</mi></mrow></msup></mrow></math> en grados por segundo. Sigue siendo positiva en todo tiempo finito, aunque tiende a cero. <strong>La temperatura tiende a 80 °C; la tasa, a 0 °C/s.</strong> Son afirmaciones distintas. «Casi estable» requiere un criterio: por ejemplo, una tasa de a lo sumo 1 °C/s. Como la tasa decrece, basta hallar cuándo llega a 1: dividí por 5, aplicá logaritmo natural y dividí por −0,1. Da 10 veces el logaritmo de 5, unos 16,09 s, solo para ese umbral.</p>
         <p><strong>Probá una transferencia.</strong> Un sensor mide la velocidad de descarga en MB/s. Si la velocidad tiene derivada positiva, ¿qué está aumentando? ¿En qué unidad medirías esa derivada?</p>
         <details data-reader-ignore>
