@@ -72,7 +72,7 @@
           <p>¿Cómo podemos calcular cuánto se acumuló cuando conocemos una tasa que cambia?</p>
         </section>
         <details id="repaso-tasa">
-          <summary>Qué necesitás recordar de Derivadas</summary>
+          <summary class="notebook-disclosure-accent">Qué necesitás recordar de Derivadas</summary>
           <p>Una <strong>tasa media</strong> compara cuánto cambió una magnitud con el tiempo transcurrido. La <strong>derivada</strong> es la tasa instantánea: el límite de las tasas medias cuando el intervalo se achica alrededor del instante que te interesa.</p>
         </details>
 
@@ -123,11 +123,11 @@
         <h3 id="actividad-medio-segundo">Probá con tramos de medio segundo</h3>
         <p>Partí en dos cada uno de los tramos anteriores. En el primer par, las alturas de los extremos izquierdos son 4 y 5 MB/s. Multiplicá cada una por medio segundo y repetí con los otros dos pares. ¿La suma por la izquierda queda más cerca del total? Pensá también qué pasa con la estimación por la derecha antes de recalcularla.</p>
         <details id="pista-medio-segundo">
-          <summary>Ver una pista para completar las alturas</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista para completar las alturas</summary>
           <p>De un extremo al siguiente pasan 0,5 s. La tasa sube 1 MB/s en ese tiempo: duplicá medio para verlo en el modelo. Para la estimación por la derecha, empezá con 5 MB/s y terminá con 10 MB/s.</p>
         </details>
         <details id="solucion-medio-segundo">
-          <summary>Comprobar las dos estimaciones</summary>
+          <summary class="notebook-disclosure-accent">Comprobar las dos estimaciones</summary>
           <p>Por la izquierda, sumá las tasas de 4 a 9 MB/s: dan 39 MB/s. Por la derecha, las de 5 a 10 MB/s suman 45 MB/s. Como cada rectángulo dura 0,5 s, los totales son 19,5 MB y 22,5 MB, respectivamente. El total real sigue encerrado, pero ahora las dos estimaciones difieren en 3 MB, no en 6 MB.</p>
         </details>
         <p>Al achicar los tramos, la tasa de este modelo cambia menos dentro de cada uno. Así los rectángulos inferiores dejan menos espacio vacío y los superiores agregan menos de más. Si volvés a partir por la mitad, la diferencia de alturas se reduce a la mitad en cada pedacito, mientras que el ancho total sigue siendo el mismo. Por eso la diferencia entre las dos estimaciones vuelve a reducirse a la mitad.</p>
@@ -215,11 +215,11 @@
         <h3 id="actividad-contador-inicial">Probá con un contador que ya marcaba 8 MB</h3>
         <p>Esta es una variante para practicar, no un inciso del TP4. Usá la misma familia y cambiá solo la condición inicial. ¿Cuánto marca el contador en el segundo 3? ¿Cuántos megabytes <em>nuevos</em> fueron transmitidos? Anotá por separado el valor final y el cambio; verificá que la nueva función todavía tenga la misma derivada.</p>
         <details id="pista-contador-inicial">
-          <summary>Ver cómo usar el dato inicial</summary>
+          <summary class="notebook-disclosure-accent">Ver cómo usar el dato inicial</summary>
           <p>En el instante cero solo sobrevive el término constante. Elegilo para que la lectura inicial sea 8 MB. Para obtener el cambio, preguntate qué parte del valor final ya estaba antes de la transmisión.</p>
         </details>
         <details id="solucion-contador-inicial">
-          <summary>Comprobar la función y las dos cantidades</summary>
+          <summary class="notebook-disclosure-accent">Comprobar la función y las dos cantidades</summary>
           <p><math data-speech="La lectura del contador es cuatro te más te al cuadrado más ocho, en megabytes"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn></mrow></math>. Al derivar, el 8 desaparece y queda la tasa original. El contador marca 29 MB a los 3 s porque a los 21 MB nuevos se suman los 8 MB iniciales. Si restás esos 8 MB de la lectura final, recuperás la misma acumulación: 21 MB.</p>
         </details>
 
@@ -297,11 +297,11 @@
         <h3 id="actividad-compensar-exponencial">Probá con una exponencial: anticipá el factor</h3>
         <p><strong>Ayuda para el TP4, ej. 2.2.</strong> Para <math data-speech="E elevado a seis equis"><mrow><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup></mrow></math>, dejá intacto el exponente y proponé la misma exponencial. Derivala y anotá el factor que aparece. ¿Por qué número tenés que dividir para que desaparezca? Escribí la integral con <var>C</var> y derivá tu respuesta. Repetí con la exponencial del ej. 2.5: ¿qué cambia cuando la entrada interna es el opuesto de <var>x</var>?</p>
         <details id="pista-compensar-exponencial">
-          <summary>Ver una pista sobre el factor</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre el factor</summary>
           <p>Derivá primero lo de afuera: la exponencial se conserva. Ahora multiplicá por la derivada de la entrada interna. Para la primera es seis; para la segunda es menos uno.</p>
         </details>
         <details id="solucion-compensar-exponencial">
-          <summary>Comprobar las dos primitivas</summary>
+          <summary class="notebook-disclosure-accent">Comprobar las dos primitivas</summary>
           <p>Para la primera, <math data-speech="La integral indefinida de e a la seis equis es un sexto por e a la seis equis, más ce"><mrow><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>: al derivar, un sexto por seis da uno. Para la segunda, <math data-speech="La integral indefinida de e a la menos equis es menos e a la menos equis, más ce"><mrow><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>: el menos de afuera multiplica al menos uno que viene de adentro y queda signo positivo.</p>
         </details>
         <p id="practica-combinar-reglas"><strong>Probá sin un camino dado.</strong> En el ej. 2.4 del TP4 hay un seno y un coseno con entradas distintas. Antes de escribir la integral, decidí qué signo y qué factor necesita cada término. Derivá término a término: si uno no coincide con el original, revisá por separado el signo de la derivada de afuera y el factor que llega de adentro.</p>
@@ -423,11 +423,11 @@
         <h3 id="actividad-acumular-entre-instantes">Probá cambiar los dos extremos</h3>
         <p><strong>Actividad del cuaderno.</strong> ¿Cuántos datos nuevos se transmiten entre el segundo uno y el segundo tres? Antes de calcularlo, decidí si el resultado será mayor o menor que 21 MB. Usá Barrow y explicá por qué no alcanza con mirar la tasa del final.</p>
         <details id="pista-acumular-entre-instantes">
-          <summary>Ver una pista sobre los extremos</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre los extremos</summary>
           <p>No estás empezando en cero: a lo acumulado hasta el segundo tres, quitale lo que ya se había acumulado hasta el segundo uno.</p>
         </details>
         <details id="solucion-acumular-entre-instantes">
-          <summary>Comprobar el cálculo y la predicción</summary>
+          <summary class="notebook-disclosure-accent">Comprobar el cálculo y la predicción</summary>
           <p>Al evaluar la primitiva en uno queda cuatro más uno: 5 MB. La diferencia es <span class="notebook-scroll" tabindex="0" role="region" aria-label="Diferencia entre veintiún y cinco megabytes"><math data-speech="Veintiún megabytes menos cinco megabytes da dieciséis megabytes"><mrow><mn>21</mn><mtext> MB</mtext><mo>−</mo><mn>5</mn><mtext> MB</mtext><mo>=</mo><mn>16</mn><mtext> MB</mtext></mrow></math>.</span> Es menor que antes porque quitaste el primer segundo, en el que también se transmitieron datos. La tasa del final es una cantidad <em>por segundo</em> en un instante, no el total del tramo.</p>
         </details>
       </article>
@@ -500,11 +500,11 @@
         <h3 id="actividad-otro-tramo-carro">Probá con un tramo en el que no se cancela todo</h3>
         <p><strong>Actividad del cuaderno.</strong> Con el mismo modelo, mirá ahora todo el movimiento desde el inicio hasta el segundo 4. Antes de calcular, anticipá si el desplazamiento será positivo o negativo. Calculá el desplazamiento y la distancia recorrida e indicá qué le pasa a la integral de la velocidad si invertís los límites.</p>
         <details id="pista-otro-tramo-carro">
-          <summary>Ver una pista sobre el corte</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre el corte</summary>
           <p>Buscá la posición al inicio, en el giro y al final. Para la distancia, calculá cuánto se movió en cada tramo sin importar el sentido. Para el desplazamiento, conservá el sentido.</p>
         </details>
         <details id="solucion-otro-tramo-carro">
-          <summary>Comprobar el saldo y la distancia</summary>
+          <summary class="notebook-disclosure-accent">Comprobar el saldo y la distancia</summary>
           <p>Parte de 20 m, llega a 29 m en el giro y termina a 28 m del origen. Los aportes son 9 m y −1 m: el desplazamiento es 8 m hacia la derecha. La distancia es 10 m porque suma 9 m de ida y 1 m de vuelta. Al invertir los límites, la integral de la velocidad da −8 m: invertiste la comparación entre posiciones, no el recorrido.</p>
         </details>
 
@@ -608,11 +608,11 @@
         <h3 id="actividad-umbral-ram">Elegí cómo responder sin salir del modelo</h3>
         <p><strong>Actividad del cuaderno.</strong> Otra tarea requiere 900 kB. Con el mismo modelo de la RAM, ¿podés garantizar que la tarea termine en los primeros diez segundos? Indicá qué cantidad y qué unidad necesitás comparar, justificá tu procedimiento y explicá qué no te permite afirmar el modelo.</p>
         <details id="pista-umbral-ram">
-          <summary>Ver una pista sobre la mayor lectura posible</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre la mayor lectura posible</summary>
           <p>Fijate en el signo de la tasa y en qué instante termina el intervalo de validez del modelo.</p>
         </details>
         <details id="solucion-umbral-ram">
-          <summary>Comprobar el alcance de la respuesta</summary>
+          <summary class="notebook-disclosure-accent">Comprobar el alcance de la respuesta</summary>
           <p>No: según el modelo, la cantidad escrita siempre crece y a los 10 s alcanza aproximadamente 864,66 kB, menos que los 900 kB pedidos. No hay un instante válido que cumpla la meta. Esto no dice que la RAM nunca pueda terminar: el modelo no te dice qué pasa después del segundo diez.</p>
         </details>
       </article>
@@ -668,11 +668,11 @@
         <h3 id="actividad-aire">Transferencia: una caja que se enfría</h3>
         <p>Al sacar una caja de una cámara caliente, su temperatura en grados Celsius se modela por <math data-speech="La temperatura es veinte más ocho por la exponencial de menos te"><mrow><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>8</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow></math>, donde <var>t</var> es el tiempo en minutos desde que la sacaste. ¿A qué temperatura se acerca si la dejás afuera mucho tiempo? ¿Cuándo marca 24 °C? Seguí el protocolo y explicá por qué los dos pedidos no buscan la misma magnitud.</p>
         <details id="pista-aire">
-          <summary>Ver una pista sobre tendencia y lectura</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre tendencia y lectura</summary>
           <p>Cuando pasan muchos minutos, ¿qué le pasa al término exponencial? Para el otro pedido ya conocés la lectura del termómetro: ¿qué dato falta?</p>
         </details>
         <details id="solucion-aire">
-          <summary>Consultar la solución de la caja</summary>
+          <summary class="notebook-disclosure-accent">Consultar la solución de la caja</summary>
           <p>Para la tendencia, calculá el límite cuando el tiempo crece sin cota: la exponencial tiende a cero. La temperatura se acerca a 20 °C desde arriba, sin alcanzar ese valor en un tiempo finito según el modelo.</p>
           <p>Para saber cuándo marca 24 °C, igualá la temperatura a 24. Restá 20 y dividí por 8: la exponencial debe valer un medio. Tomá logaritmo natural y cambiá el signo; el único instante es <math data-speech="El tiempo es el logaritmo natural de dos, aproximadamente cero coma sesenta y nueve"><mrow><mi>t</mi><mo>=</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0,69</mn></mrow></math> minutos. Está después de la salida de la cámara y, al reemplazar el valor exacto, el término exponencial aporta 4 °C sobre los 20 °C de referencia: la lectura es la pedida. Fijate cómo se aísla la exponencial también en <a href="#ram-tp4">el ejemplo de la RAM</a>.</p>
         </details>
@@ -680,11 +680,11 @@
         <h3 id="actividad-energia">Transferencia: el contador de un calentador</h3>
         <p>Durante una prueba de 5 s, un calentador entrega potencia en watts según <math data-speech="La potencia es dos más el tiempo"><mrow><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mi>t</mi></mrow></math>, con <var>t</var> en segundos. El contador de energía ya marcaba 5 J al iniciar la prueba. ¿Cuánta energía nueva entregó en los primeros 2 s? ¿Cuándo marca 21 J el contador? Antes de calcular, anotá cuál de los pedidos incluye la lectura que ya estaba al inicio.</p>
         <details id="pista-energia">
-          <summary>Ver una pista sobre lo nuevo y lo registrado</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre lo nuevo y lo registrado</summary>
           <p>Un watt es un joule por segundo. Una lectura de potencia no es una lectura del contador. ¿Te hace falta conocer el valor inicial del contador para los dos pedidos?</p>
         </details>
         <details id="solucion-energia">
-          <summary>Consultar la solución del calentador</summary>
+          <summary class="notebook-disclosure-accent">Consultar la solución del calentador</summary>
           <p>Para los joules nuevos, acumulá la potencia de 0 a 2 s. Una primitiva es <math data-speech="Dos por el tiempo más el tiempo al cuadrado dividido por dos"><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>. Al evaluarla en 2 y restar su valor en 0, resultan 6 J nuevos. Podés confirmar el total con el área del trapecio: la potencia sube en línea recta de 2 a 4 W en 2 s.</p>
           <p>Para la lectura del contador, sumale los 5 J iniciales a la primitiva, que valía cero al inicio. Igualá esa lectura a la meta. Restá 21 y multiplicá por dos para obtener la ecuación factorizable:</p>
           <div class="notebook-scroll" tabindex="0" role="region" aria-label="Ecuación de la meta del contador de energía">
@@ -750,15 +750,15 @@
           <li>Distintos contadores podrían traer datos de antes de la prueba. ¿Qué funciones describirían sus lecturas con esta tasa? ¿Cuál mostraría solo los datos descargados desde el inicio?</li>
         </ol>
         <details id="pista-eva2-magnitudes">
-          <summary>Ver una pista para distinguir los pedidos</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista para distinguir los pedidos</summary>
           <p>En el primer pedido comparás lecturas del medidor; en el segundo, querés saber a qué ritmo se mueve una lectura justo al arrancar. En los pedidos de datos, combiná las unidades del eje vertical y del horizontal. Para el último, preguntate cuánto debería marcar al inicio un contador que solo registra lo nuevo.</p>
         </details>
         <details id="pista-eva2-grafico">
-          <summary>Ver una pista sobre el tramo casi horizontal</summary>
+          <summary class="notebook-disclosure-accent">Ver una pista sobre el tramo casi horizontal</summary>
           <p>Para estimar, dibujá un rectángulo de base igual a la duración del tramo. Su altura es la tasa a la que se acerca la curva. Compará el borde superior con la curva sobre todo el tramo, como en <a href="#rectangulo-a-integral">Del rectángulo a la integral</a>.</p>
         </details>
         <details id="solucion-eva2">
-          <summary>Consultar la resolución y sus comprobaciones</summary>
+          <summary class="notebook-disclosure-accent">Consultar la resolución y sus comprobaciones</summary>
           <ol>
             <li><strong>Lectura y aumento.</strong> Evaluá a los 4 s: la primera lectura es aproximadamente 86,47 Mbps. La segunda medición es a los 6 s. Restá la primera tasa a la segunda, sin redondear antes de restar: <div class="notebook-scroll" tabindex="0" role="region" aria-label="Incremento de la tasa entre los segundos cuatro y seis">
                 <math data-speech="La tasa a los seis segundos menos la tasa a los cuatro es cien por la diferencia entre la exponencial de menos dos y la de menos tres"><mrow><mi>v</mi><mo>(</mo><mn>6</mn><mo>)</mo><mo>−</mo><mi>v</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>100</mn><mrow><mo>(</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow></mrow></math>

@@ -125,6 +125,11 @@ class IntegralesNotebook(unittest.TestCase):
                             for a in page.attrs('math')))
         self.assertTrue(page.attrs('details'))
         self.assertTrue(all('open' not in a for a in page.attrs('details')))
+        summaries = page.attrs('summary')
+        self.assertTrue(summaries)
+        # El despliegue reutiliza el color compartido de la base editorial.
+        self.assertTrue(all('notebook-disclosure-accent' in a.get('class', '').split()
+                            for a in summaries))
         for graph in [a for a in page.attrs('svg') if a.get('role') == 'img']:
             self.assertTrue(graph['aria-labelledby'])
             for ref in graph['aria-labelledby'].split():

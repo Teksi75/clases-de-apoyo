@@ -1352,3 +1352,11 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Medición en navegador: a 1280 px la tabla mide 604 px con columnas de 176 y 428 px y sin desplazamiento; a 768 px, igual; a 320 px la tabla mide 512 px dentro de un contenedor de 273 px que desplaza, y la página no desborda (305/305). Sin atributos de voz.
 - La prosa conserva la medida editorial: no se modificó `--measure` ni ningún archivo compartido.
 - Verificación: 6 pruebas de Python y 4 de Node en verde; la prueba de contrato ahora admite `cuaderno.css` como hoja local después de las tres compartidas.
+
+### L14 — color del desplegable
+
+- Pedido del humano: que la flecha de los desplegables destaque, con la página de diciembre como referencia.
+- La referencia no define color propio: usa el componente compartido `summary.notebook-disclosure-accent` (`assets/shared/notebook.css:72-76`, turquesa `#86DBC6` para el texto y, vía `::marker`, para el triángulo).
+- Solución: se agregó esa clase a los 20 `<summary>` del cuaderno. No se agregó color nuevo ni se tocó CSS compartido.
+- Medición en navegador: color computado `rgb(134, 219, 198)`, contraste 10,06:1 sobre `rgb(32, 32, 32)`, 20 de 20 desplegables marcados.
+- La prueba de contrato ahora exige que todos los `<summary>` usen la clase compartida.
