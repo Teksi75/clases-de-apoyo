@@ -1,0 +1,332 @@
+<!doctype html>
+<!-- Generado por evaluaciones/analisis-matematico/generar.py. -->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solucionario · Ejercicios adicionales de diciembre · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../../assets/shared/accessibility.css">
+  <style>
+    .notebook-reading pre, .notebook-reading math[display="block"] {
+      max-inline-size: 100%;
+      overflow: auto;
+    }
+    .notebook-reading pre { white-space: pre; }
+    .notebook-index ul { list-style: none; margin: 0; padding-inline-start: 0; }
+    .notebook-index ul ul { padding-inline-start: 1rem; }
+  </style>
+  <script type="module" src="../../evaluaciones/analisis-matematico/tamano.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Matemática · Desarrollo</p>
+      <h1>Solucionario · Ejercicios adicionales de diciembre</h1>
+      <p class="notebook-subtitle">Límites, derivadas e integrales</p>
+      <p>Compará tu resolución con el desarrollo y sus comprobaciones.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <path d="M40 24v152h250 m-7-4 7 4-7 4 M36 31l4-7 4 7" fill="none" stroke="var(--muted)"/>
+      <path d="M40 123.5h110v52.5" fill="none" stroke="var(--muted)" stroke-dasharray="3 6"/>
+      <path d="M40 151Q150 151 260 41" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M78 159.5 236 80.5" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <circle cx="150" cy="123.5" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición digital</span><span>Práctica y evaluaciones de Análisis Matemático</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <aside>
+    <nav aria-label="Material de práctica">
+      <ul>
+        <li><a href="../../evaluaciones/analisis-matematico/#ejercicios">Volver al índice de práctica</a></li>
+        <li><a href="../../material/texto/ejercicios-diciembre.html">Volver al enunciado</a></li>
+      </ul>
+    </nav>
+    <nav class="notebook-index" aria-label="Índice de apartados">
+      <p class="notebook-label">En esta página</p>
+<ul>
+<li><a href="#dron" id="toc-dron">1. Dron</a>
+<ul>
+<li><a href="#modo-sport" id="toc-modo-sport">1.1. Modo sport</a></li>
+<li><a href="#gráfico-y-tangente" id="toc-gráfico-y-tangente">1.2. Gráfico y tangente</a></li>
+<li><a href="#llegada-al-techo" id="toc-llegada-al-techo">1.3. Llegada al techo</a></li>
+<li><a href="#altura-en-vuelo-libre" id="toc-altura-en-vuelo-libre">1.4. Altura en vuelo libre</a></li>
+</ul></li>
+<li><a href="#temperatura-de-un-reactor-químico" id="toc-temperatura-de-un-reactor-químico">2. Temperatura de un reactor químico</a>
+<ul>
+<li><a href="#calentamiento-inicial" id="toc-calentamiento-inicial">2.1. Calentamiento inicial</a></li>
+<li><a href="#tasa-en-t-4" id="toc-tasa-en-t-4">2.2. Tasa en <code>t = 4</code></a></li>
+<li><a href="#temperatura-de-estabilización" id="toc-temperatura-de-estabilización">2.3. Temperatura de estabilización</a></li>
+</ul></li>
+<li><a href="#consumo-total-de-combustible" id="toc-consumo-total-de-combustible">3. Consumo total de combustible</a>
+<ul>
+<li><a href="#litros-consumidos-en-dos-horas" id="toc-litros-consumidos-en-dos-horas">3.1. Litros consumidos en dos horas</a></li>
+<li><a href="#viaje-de-120-km" id="toc-viaje-de-120-km">3.2. Viaje de 120 km</a></li>
+<li><a href="#consumo-instantáneo-y-consumo-acumulado" id="toc-consumo-instantáneo-y-consumo-acumulado">3.3. Consumo instantáneo y consumo acumulado</a></li>
+<li><a href="#duración-de-un-tanque-de-45-litros" id="toc-duración-de-un-tanque-de-45-litros">3.4. Duración de un tanque de 45 litros</a></li>
+</ul></li>
+<li><a href="#frenado-de-una-moto" id="toc-frenado-de-una-moto">4. Frenado de una moto</a>
+<ul>
+<li><a href="#función-velocidad" id="toc-función-velocidad">4.1. Función velocidad</a></li>
+<li><a href="#instante-de-detención" id="toc-instante-de-detención">4.2. Instante de detención</a></li>
+<li><a href="#distancia-hasta-detenerse" id="toc-distancia-hasta-detenerse">4.3. Distancia hasta detenerse</a></li>
+</ul></li>
+<li><a href="#crecimiento-de-una-colonia-bacterial" id="toc-crecimiento-de-una-colonia-bacterial">5. Crecimiento de una colonia bacterial</a>
+<ul>
+<li><a href="#función-para-la-cantidad-de-bacterias" id="toc-función-para-la-cantidad-de-bacterias">5.1. Función para la cantidad de bacterias</a></li>
+<li><a href="#población-a-las-cinco-horas" id="toc-población-a-las-cinco-horas">5.2. Población a las cinco horas</a></li>
+<li><a href="#sentido-de-la-condición-inicial" id="toc-sentido-de-la-condición-inicial">5.3. Sentido de la condición inicial</a></li>
+</ul></li>
+</ul>
+    </nav>
+  </aside>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+<p><strong>Matemática · 5.º año.</strong> <a href="./">Guía para empezar</a> · <a href="../../material/texto/ejercicios-diciembre.html">Enunciados para practicar sin ver las soluciones</a>.</p>
+<p>Leé el enunciado e intentá avanzar con la pista antes de mirar la resolución. El símbolo <code>=</code> indica igualdad exacta; <code>≈</code> indica que redondeamos o que damos una estimación. En las cuentas, la coma separa los decimales.</p>
+<h2 id="dron">1. Dron</h2>
+<blockquote>
+<p>Un dron despega verticalmente. Su posición está modelada por <code>h(t) = 2t² + 5t</code>, con <code>t ≥ 0</code>. El tiempo <code>t</code> se mide en segundos y la altura <code>h</code>, en metros.</p>
+</blockquote>
+<h3 id="modo-sport">1.1. Modo sport</h3>
+<blockquote>
+<p>El fabricante DJI informa que, si se lo despega a una velocidad superior a 5 m/s, el dron ingresa en el modo sport. Determinar si despegó con ese modo activado.</p>
+</blockquote>
+<p><strong>Pista.</strong> La altura inicial no es la velocidad inicial. Mirá cuánto sube el dron durante un intervalo muy corto al despegar.</p>
+<ol type="1">
+<li><p>En un intervalo de <code>Δt</code> segundos después del despegue (<code>Δt &gt; 0</code>), la <strong>velocidad media</strong> es el cambio de altura dividido por el tiempo transcurrido. Como <code>h(0) = 0</code>, queda:</p>
+<p><code>(h(Δt) − h(0))/Δt = (2(Δt)² + 5Δt)/Δt = 2Δt + 5</code>.</p></li>
+<li><p>Si hacemos que <code>Δt</code> se acerque a cero desde valores positivos, <code>2Δt</code> se acerca a cero y la velocidad media se acerca a <code>5 m/s</code>. Ese valor al que se acerca es un <strong>límite</strong>. Aquí da la velocidad instantánea al despegar, llamada <strong>derivada</strong> de <code>h</code> en <code>0</code> y escrita <code>h′(0)</code>. No dividimos por cero: simplificamos con <code>Δt &gt; 0</code> y recién después tomamos el límite.</p></li>
+<li><p><strong>No se activó el modo sport al despegar:</strong> <code>h′(0) = 5 m/s</code> y «superior a 5» significa estrictamente mayor que 5, no igual.</p></li>
+</ol>
+<p><strong>Comprobación.</strong> En los primeros <code>0,1 s</code>, la velocidad media es <code>5,2 m/s</code>; en los primeros <code>0,01 s</code>, es <code>5,02 m/s</code>. Se acercan a 5 desde arriba, pero ninguna de esas medias es la velocidad justo al despegar.</p>
+<h3 id="gráfico-y-tangente">1.2. Gráfico y tangente</h3>
+<blockquote>
+<p>Graficar <code>h(t)</code> e indicar en el gráfico qué significado geométrico tiene lo calculado en el punto anterior.</p>
+</blockquote>
+<p><strong>Pista.</strong> Dibujá la altura y la recta que sale del mismo punto con la inclinación obtenida en 1.1.</p>
+<ol type="1">
+<li>Una función con término <code>t²</code> es cuadrática y su gráfica es una <strong>parábola</strong>. Solo mostramos el tramo inicial para <code>t ≥ 0</code>; no hay tiempos negativos en el modelo.</li>
+<li>La <strong>recta tangente</strong> en el despegue pasa por <code>(0; 0)</code> y tiene pendiente <code>5 m/s</code>: sube 5 metros por cada segundo horizontal. Su ecuación es <code>y = 5t</code>, donde <code>y</code> es la altura sobre el eje vertical. El valor de 1.1 es esa pendiente, no la altura del punto.</li>
+</ol>
+<pre tabindex="0" class="text"><code>Altura (m)    ● h(t), parábola   · tangente   ◆ ambos en la misma casilla
+
+25,0 |                         ●
+22,5 |
+20,0 |
+17,5 |                    ●
+15,0 |
+12,5 |               ●         ·
+10,0 |                    ·
+ 7,5 |          ●    ·
+ 5,0 |          ·
+ 2,5 |     ◆
+ 0,0 |◆
+     +--------------------------&gt; t (s)
+      0   0,5   1   1,5   2   2,5</code></pre>
+<p>Los puntos de la parábola se ubican en la fila más cercana; la tangente está dibujada con puntos separados. Ambas coinciden exactamente en el origen. A <code>0,5 s</code> la parábola está a <code>3 m</code> y la recta a <code>2,5 m</code>, pero el dibujo las muestra en la misma casilla por la escala. La parábola se curva hacia arriba y se separa de la tangente a medida que pasa el tiempo.</p>
+<p><strong>Comprobación.</strong> A <code>2 s</code>, la parábola pasa por <code>(2; 18)</code> y la recta por <code>(2; 10)</code>. Su diferencia es <code>8 m</code>, tal como da <code>h(t) − 5t = 2t²</code> al usar <code>t = 2</code>.</p>
+<h3 id="llegada-al-techo">1.3. Llegada al techo</h3>
+<blockquote>
+<p>El techo del lugar tiene una altura de 20 metros. Determinar cuánto tarda el dron en tocarlo.</p>
+</blockquote>
+<p><strong>Pista.</strong> Conocés la altura que querés alcanzar; buscá el tiempo que la produce.</p>
+<ol type="1">
+<li>Pedimos <code>h(t) = 20</code>, o sea, <code>2t² + 5t − 20 = 0</code>. Es una ecuación cuadrática porque contiene <code>t²</code> como mayor potencia de <code>t</code>.</li>
+<li>Para <code>at² + bt + c = 0</code>, con <code>a ≠ 0</code>, la fórmula cuadrática es <code>t = (−b ± √(b² − 4ac))/(2a)</code>. Acá <code>a</code>, <code>b</code> y <code>c</code> son los coeficientes: <code>2</code>, <code>5</code> y <code>−20</code>. El símbolo <code>√</code> indica raíz cuadrada y <code>±</code> pide calcular dos opciones, una con suma y otra con resta.</li>
+<li>Sustituyendo queda <code>t = (−5 ± √(25 + 160))/4 = (−5 ± √185)/4</code>. Con la resta, el tiempo es negativo y no corresponde al vuelo. <strong>El dron toca el techo a los <code>(−5 + √185)/4 s ≈ 2,15 s</code>.</strong></li>
+</ol>
+<p><strong>Comprobación.</strong> <code>h(2) = 18 m</code>, <code>h(2,2) = 20,68 m</code> y <code>h(2,15) = 19,995 m</code>; el redondeo concuerda. La altura aumenta para <code>t ≥ 0</code> porque <code>2t²</code> y <code>5t</code> aumentan allí, así que no hubo un contacto anterior.</p>
+<h3 id="altura-en-vuelo-libre">1.4. Altura en vuelo libre</h3>
+<blockquote>
+<p>Si el dron no volara en un lugar cerrado, ¿a qué altura llegaría a los 5 segundos de vuelo?</p>
+</blockquote>
+<p><strong>Pista.</strong> Ahora el dato es el tiempo; evaluá la función en ese instante sin imponer un techo.</p>
+<ol type="1">
+<li><code>h(5) = 2·5² + 5·5 = 2·25 + 25 = 75</code>.</li>
+<li><strong>Llegaría a <code>75 m</code></strong> según el modelo.</li>
+</ol>
+<p><strong>Comprobación.</strong> Los dos términos aportan <code>50 m</code> y <code>25 m</code>. Es una altura mayor que la del techo: el resultado solo responde al caso hipotético sin ese obstáculo.</p>
+<h2 id="temperatura-de-un-reactor-químico">2. Temperatura de un reactor químico</h2>
+<blockquote>
+<p>La temperatura (en °C) de un pequeño reactor está dada por <code>T(t) = 80 − 20e^(−0,3t)</code>.</p>
+</blockquote>
+<p>El enunciado no fija la unidad de <code>t</code>. Las tasas de esta sección se expresan en <strong>°C por unidad de tiempo</strong>; no podemos afirmar que sean por segundo o por minuto. La letra <code>e</code> es la base de la exponencial natural (<code>e ≈ 2,71828</code>), y <code>e^(...)</code> significa elevarla al exponente entre paréntesis.</p>
+<h3 id="calentamiento-inicial">2.1. Calentamiento inicial</h3>
+<blockquote>
+<p>Determinar si el reactor se está calentando o enfriando en <code>t = 0</code>.</p>
+</blockquote>
+<p><strong>Pista.</strong> Buscá el signo de la tasa de cambio, no el signo de la temperatura.</p>
+<ol type="1">
+<li>Escribimos <code>T′(t)</code> para la tasa instantánea, la derivada de <code>T</code>. La regla de la exponencial dice que la derivada de <code>e^(kt)</code>, con <code>k</code> constante, es <code>k·e^(kt)</code>: la exponencial se conserva y se multiplica por lo que cambia el exponente por unidad de <code>t</code>.</li>
+<li>El <code>80</code> es constante y su derivada es cero. Así, <code>T′(t) = (−20)·(−0,3)·e^(−0,3t) = 6e^(−0,3t)</code>.</li>
+<li><code>T′(0) = 6e^0 = 6 °C por unidad de tiempo</code>. <strong>Se está calentando</strong> porque la tasa es positiva.</li>
+</ol>
+<p><strong>Comprobación.</strong> <code>T(0) = 80 − 20 = 60 °C</code>, y enseguida el término que se resta baja de 20 porque <code>e^(−0,3t) &lt; 1</code> para <code>t &gt; 0</code>. La temperatura sube desde <code>60 °C</code>.</p>
+<h3 id="tasa-en-t-4">2.2. Tasa en <code>t = 4</code></h3>
+<blockquote>
+<p>Calcular la tasa instantánea de cambio de la temperatura en <code>t = 4</code>. Indicar si en ese momento la variación es rápida o lenta, comparándola con lo que sucede en <code>t = 0</code>.</p>
+</blockquote>
+<p><strong>Pista.</strong> Usá la función <code>T′</code> de 2.1 y compará ambas tasas en las mismas unidades.</p>
+<ol type="1">
+<li><code>T′(4) = 6e^(−0,3·4) = 6e^(−1,2) ≈ 1,81 °C por unidad de tiempo</code>.</li>
+<li>Sigue calentándose, pero <strong>más lentamente que al inicio</strong>, cuando la tasa era <code>6 °C por unidad de tiempo</code>. La tasa en <code>t = 4</code> es aproximadamente el 30 % de la inicial. «Lenta» es una comparación, no un umbral absoluto.</li>
+</ol>
+<p><strong>Comprobación.</strong> <code>e^(−1,2) ≈ 0,301</code> está entre 0 y 1, así que al multiplicar 6 por ese factor la tasa queda positiva y menor que 6.</p>
+<h3 id="temperatura-de-estabilización">2.3. Temperatura de estabilización</h3>
+<blockquote>
+<p>El compuesto A estabiliza el reactor a 85 °C; el B, a 82 °C; y el C, a 80 °C. Determinar qué compuesto utiliza el reactor.</p>
+</blockquote>
+<p><strong>Pista.</strong> Buscá a qué temperatura se acerca el reactor si dejás pasar mucho tiempo, no la temperatura en un instante particular. Para repasar esta diferencia, volvé a <a href="../../teoria/index.html#limites-l%C3%ADmites-al-infinito-y-as%C3%ADntotas-horizontales">Límites al infinito y asíntotas horizontales</a>.</p>
+<ol type="1">
+<li>Como <code>e^(−0,3t) = 1/e^(0,3t)</code> y el denominador crece sin límite, la fracción se acerca a cero.</li>
+<li>Por eso <code>T(t)</code> se acerca a <code>80 °C</code>. En símbolos, <code>lim(t → ∞) T(t) = 80 °C</code>: la flecha indica que hacemos crecer <code>t</code> sin cota, no que evaluamos <code>T</code> en un tiempo llamado infinito.</li>
+<li><strong>El modelo corresponde al compuesto C.</strong> Estabilizarse a <code>80 °C</code> significa acercarse a ese valor; en el modelo no lo alcanza en un tiempo finito.</li>
+</ol>
+<p><strong>Comprobación.</strong> La exponencial es positiva para todo <code>t</code> finito, así que siempre se resta algo a 80. El modelo no puede estabilizarse a <code>82 °C</code> ni a <code>85 °C</code>.</p>
+<h2 id="consumo-total-de-combustible">3. Consumo total de combustible</h2>
+<blockquote>
+<p>La tasa instantánea de consumo de combustible (en L/h) de un auto se aproxima por <code>C(t) = 0,5t + 2</code>, donde <code>t</code> se mide en horas desde el inicio del viaje.</p>
+</blockquote>
+<h3 id="litros-consumidos-en-dos-horas">3.1. Litros consumidos en dos horas</h3>
+<blockquote>
+<p>¿Cuánto combustible consume el auto entre <code>t = 0</code> y <code>t = 2</code> horas?</p>
+</blockquote>
+<p><strong>Pista.</strong> La tasa cambia durante el viaje. Sumá lo gastado en intervalos cortitos: tasa en L/h por duración en h da litros.</p>
+<ol type="1">
+<li>La <strong>integral definida</strong> hace esa suma en el límite; gráficamente es el área bajo la curva de la tasa, que aquí es positiva. <code>∫₀² C(t) dt</code> indica integrar la tasa desde <code>0</code> hasta <code>2</code>; <code>dt</code> señala que la variable de integración es el tiempo <code>t</code>.</li>
+<li>Una <strong>primitiva</strong> es una función cuya derivada devuelve la tasa. Una para <code>C</code> es <code>F(t) = 0,25t² + 2t</code>: al derivar <code>t²</code> se obtiene <code>2t</code>, y al derivar <code>t</code> se obtiene <code>1</code>. El teorema fundamental del cálculo permite hacer la suma con <code>F(2) − F(0)</code>.</li>
+<li><code>F(2) − F(0) = (0,25·4 + 2·2) − 0 = 5</code>. <strong>El modelo da <code>5 L</code> en dos horas</strong>; el consumo real es una estimación porque la tasa del enunciado es aproximada.</li>
+</ol>
+<p><strong>Comprobación.</strong> La tasa sube linealmente de <code>2 L/h</code> a <code>3 L/h</code>, así que su promedio es <code>(2 + 3)/2 = 2,5 L/h</code>. En <code>2 h</code>, eso da <code>5 L</code>.</p>
+<h3 id="viaje-de-120-km">3.2. Viaje de 120 km</h3>
+<blockquote>
+<p>Si se hace un viaje de 120 km a una velocidad constante de 80 km/h, ¿cuánto combustible se necesita? Explicar qué representa físicamente el resultado. El viaje inicia en <code>t = 0</code> horas.</p>
+</blockquote>
+<p><strong>Pista.</strong> Convertí la distancia a tiempo: el modelo toma horas, no kilómetros.</p>
+<ol type="1">
+<li>Como la velocidad es constante, tiempo = distancia ÷ velocidad: <code>120 km ÷ (80 km/h) = 1,5 h</code> (una hora y media).</li>
+<li>Usá la primitiva de 3.1: <code>F(1,5) − F(0) = 0,25·(1,5)² + 2·1,5 = 0,5625 + 3 = 3,5625</code>.</li>
+<li><strong>Se necesitan aproximadamente <code>3,56 L</code></strong> según el modelo. <code>3,5625 L</code> es el total exacto calculado con esa tasa, no los litros por hora ni lo que queda en el tanque: representa todo lo consumido en recorrer los 120 km.</li>
+</ol>
+<p><strong>Comprobación.</strong> Las tasas inicial y final son <code>2</code> y <code>2,75 L/h</code>. Como la tasa es lineal, su promedio es <code>2,375 L/h</code>; multiplicado por <code>1,5 h</code> da <code>3,5625 L</code>.</p>
+<h3 id="consumo-instantáneo-y-consumo-acumulado">3.3. Consumo instantáneo y consumo acumulado</h3>
+<blockquote>
+<p>Encontrar la función que representa el consumo instantáneo en función del tiempo.</p>
+</blockquote>
+<p><strong>Pista.</strong> «Instantáneo» y «acumulado» no nombran la misma cantidad: mirá sus unidades.</p>
+<ol type="1">
+<li>Tomado literalmente, el inciso pide la <strong>tasa instantánea</strong> y <strong>ya está dada</strong>: <code>C(t) = 0,5t + 2</code>, en <code>L/h</code>. No hay que integrarla para obtener esa tasa.</li>
+<li>El encabezado habla de «consumo total». Si se buscaba la función de <strong>litros acumulados desde el inicio</strong>, entonces es <code>F(t) = 0,25t² + 2t</code>, en <code>L</code>. Es la función de 3.1, que empieza en <code>F(0) = 0</code> porque todavía no transcurrió tiempo, y es la que se usa en 3.4.</li>
+</ol>
+<p><strong>Comprobación.</strong> <code>C(0) = 2 L/h</code> aunque <code>F(0) = 0 L</code>: el auto ya tiene una tasa de consumo en ese instante, pero aún no acumuló consumo. Además, <code>F′(t) = C(t)</code>.</p>
+<h3 id="duración-de-un-tanque-de-45-litros">3.4. Duración de un tanque de 45 litros</h3>
+<blockquote>
+<p>Si el tanque tiene 45 litros, ¿cuánto tiempo se puede viajar hasta consumir todo el combustible?</p>
+</blockquote>
+<p><strong>Pista.</strong> Igualá 45 litros al consumo acumulado, no a la tasa en L/h.</p>
+<ol type="1">
+<li><code>F(t) = 45</code> se traduce en <code>0,25t² + 2t = 45</code>. Multiplicar por 4 y pasar todo al mismo lado da <code>t² + 8t − 180 = 0</code>.</li>
+<li>Como <code>18 + (−10) = 8</code> y <code>18·(−10) = −180</code>, podemos escribirlo como <code>(t + 18)(t − 10) = 0</code>. Un producto es cero cuando alguno de sus factores es cero. Eso da <code>t = −18</code> o <code>t = 10</code>; el tiempo negativo no corresponde al viaje.</li>
+<li><strong>El tanque dura <code>10 h</code> según el modelo</strong>, si sale con 45 litros y la tasa dada sigue siendo válida durante todo ese tiempo.</li>
+</ol>
+<p><strong>Comprobación.</strong> <code>F(10) = 0,25·100 + 2·10 = 25 + 20 = 45 L</code>. Como la tasa es positiva para <code>t ≥ 0</code>, antes de las <code>10 h</code> todavía no se habían consumido los 45 litros.</p>
+<h2 id="frenado-de-una-moto">4. Frenado de una moto</h2>
+<blockquote>
+<p>La aceleración es <code>a(t) = −4t + 6</code> y la velocidad inicial es <code>v(0) = 20 m/s</code>.</p>
+</blockquote>
+<p>Usamos segundos para <code>t</code> y <code>m/s²</code> para la aceleración, en coherencia con la velocidad inicial en <code>m/s</code>. Aunque el título dice «frenado», el modelo empieza con aceleración positiva: la moto gana velocidad al principio y frena después de <code>1,5 s</code>, cuando <code>a(t)</code> pasa de positiva a negativa.</p>
+<h3 id="función-velocidad">4.1. Función velocidad</h3>
+<blockquote>
+<p>Obtener la función velocidad <code>v(t)</code>.</p>
+</blockquote>
+<p><strong>Pista.</strong> La aceleración es la derivada de la velocidad. Buscá qué función, al derivarla, da <code>−4t + 6</code> y ajustá su valor inicial.</p>
+<ol type="1">
+<li>Una primitiva es <code>−2t² + 6t</code>. La <strong>integral indefinida</strong>, escrita <code>∫ a(t) dt</code>, representa todas las primitivas: <code>v(t) = −2t² + 6t + K</code>, donde <code>K</code> es una constante. Sumar una constante no cambia la derivada, así que conocer la aceleración no alcanza para fijar <code>K</code>.</li>
+<li>En <code>t = 0</code> los términos con <code>t</code> valen cero: <code>v(0) = K</code>. El enunciado da <code>v(0) = 20 m/s</code>, por eso <strong><code>v(t) = −2t² + 6t + 20</code></strong>, en <code>m/s</code>.</li>
+</ol>
+<p><strong>Comprobación.</strong> Al derivar queda <code>v′(t) = −4t + 6 = a(t)</code>; al sustituir <code>t = 0</code>, queda <code>20 m/s</code>.</p>
+<h3 id="instante-de-detención">4.2. Instante de detención</h3>
+<blockquote>
+<p>Determinar el instante en el cual la motocicleta se detiene completamente.</p>
+</blockquote>
+<p><strong>Pista.</strong> Estar detenida significa tener velocidad cero, no aceleración cero.</p>
+<ol type="1">
+<li>Igualá la velocidad a cero: <code>−2t² + 6t + 20 = 0</code>. Dividí ambos lados por <code>−2</code>: <code>t² − 3t − 10 = 0</code>.</li>
+<li>Como <code>−5 + 2 = −3</code> y <code>−5·2 = −10</code>, queda <code>(t − 5)(t + 2) = 0</code>. Las soluciones son <code>t = 5</code> y <code>t = −2</code>.</li>
+<li>Descartá el tiempo negativo. <strong>La moto se detiene a los <code>5 s</code>.</strong></li>
+</ol>
+<p><strong>Comprobación.</strong> <code>v(5) = −50 + 30 + 20 = 0 m/s</code>. Para <code>0 ≤ t &lt; 5</code>, <code>v(t) = 2(5 − t)(t + 2)</code> es positiva, así que no se detuvo antes.</p>
+<h3 id="distancia-hasta-detenerse">4.3. Distancia hasta detenerse</h3>
+<blockquote>
+<p>Calcular la distancia total recorrida desde el inicio hasta que se detiene. Ayuda: integrar <code>v(t)</code> en el intervalo correspondiente.</p>
+</blockquote>
+<p><strong>Pista.</strong> Integrar velocidad da desplazamiento. Como la moto no cambia de sentido antes de detenerse, aquí ese desplazamiento es también la distancia.</p>
+<ol type="1">
+<li>Del inciso anterior sabemos que <code>v(t) ≥ 0</code> entre <code>0</code> y <code>5 s</code>. La integral <code>∫₀⁵ v(t) dt</code> tiene unidades <code>(m/s)·s = m</code>.</li>
+<li>Una primitiva es <code>P(t) = −(2/3)t³ + 3t² + 20t</code>. La derivada de <code>t³</code> es <code>3t²</code>, por eso el primer coeficiente es <code>−2/3</code>.</li>
+<li><code>P(5) − P(0) = −250/3 + 75 + 100 = 275/3</code>. <strong>La moto recorre <code>275/3 m ≈ 91,67 m</code>.</strong></li>
+</ol>
+<p><strong>Comprobación.</strong> Al derivar <code>P</code> recuperamos <code>v</code>. La distancia corresponde a una velocidad media de <code>(275/3)/5 = 55/3 m/s ≈ 18,33 m/s</code>. Es positiva y menor que la velocidad máxima del intervalo, <code>v(1,5) = 24,5 m/s</code>: la velocidad aumenta hasta ese instante y después baja a cero.</p>
+<h2 id="crecimiento-de-una-colonia-bacterial">5. Crecimiento de una colonia bacterial</h2>
+<blockquote>
+<p>La tasa de crecimiento (bacterias/hora) está dada por <code>N′(t) = 300e^(0,2t)</code>. Al inicio del experimento había 500 bacterias.</p>
+</blockquote>
+<h3 id="función-para-la-cantidad-de-bacterias">5.1. Función para la cantidad de bacterias</h3>
+<blockquote>
+<p>Obtener la función <code>N(t)</code> integrando y calculando la constante de integración.</p>
+</blockquote>
+<p><strong>Pista.</strong> Buscá una función cuya derivada sea <code>300e^(0,2t)</code> y que empiece en 500 bacterias.</p>
+<ol type="1">
+<li>Si <code>N(t)</code> es la cantidad de bacterias a las <code>t</code> horas, su derivada <code>N′(t)</code> es la tasa de crecimiento. Al derivar <code>e^(0,2t)</code> se obtiene <code>0,2e^(0,2t)</code>; para que el coeficiente final sea <code>300</code>, necesitamos multiplicar la exponencial por <code>300/0,2 = 1500</code>.</li>
+<li>Todas las primitivas de la tasa tienen la forma <code>N(t) = 1500e^(0,2t) + K</code>, con <code>K</code> constante. En <code>t = 0</code>, <code>e^0 = 1</code>, así que <code>N(0) = 1500 + K = 500</code> y <code>K = −1000</code>.</li>
+<li><strong><code>N(t) = 1500e^(0,2t) − 1000</code></strong>, en bacterias. La constante negativa es un ajuste del modelo, no una población negativa: en el intervalo del experimento (<code>t ≥ 0</code>), <code>N(t) ≥ 500</code>.</li>
+</ol>
+<p><strong>Comprobación.</strong> <code>N(0) = 1500 − 1000 = 500</code> y <code>N′(t) = 1500·0,2e^(0,2t) = 300e^(0,2t)</code>.</p>
+<h3 id="población-a-las-cinco-horas">5.2. Población a las cinco horas</h3>
+<blockquote>
+<p>Determinar la cantidad de bacterias luego de 5 horas.</p>
+</blockquote>
+<p><strong>Pista.</strong> Evaluá la función <code>N</code>, no la tasa <code>N′</code>.</p>
+<ol type="1">
+<li><code>N(5) = 1500e^(0,2·5) − 1000 = 1500e − 1000</code>.</li>
+<li>El valor exacto del modelo es <code>1500e − 1000</code> bacterias y su aproximación es <code>3077,42</code>. Como un recuento real es entero y el modelo es continuo, la estimación es <strong>unas <code>3077 bacterias</code></strong>.</li>
+</ol>
+<p><strong>Comprobación.</strong> La cantidad aumentó en <code>N(5) − N(0) = 1500(e − 1) ≈ 2577,42</code> bacterias y no en <code>300·5 = 1500</code>: ese último cálculo supondría una tasa constante, pero aquí empieza en <code>300 bacterias/h</code> y crece.</p>
+<h3 id="sentido-de-la-condición-inicial">5.3. Sentido de la condición inicial</h3>
+<blockquote>
+<p>Explicar claramente cómo y por qué se usó la condición inicial <code>N(0) = 500</code>.</p>
+</blockquote>
+<p><strong>Pista.</strong> Dos colonias pueden sumar la misma cantidad de bacterias por hora sin tener el mismo tamaño.</p>
+<ol type="1">
+<li>La tasa informa cuánto cambia la población, pero no cuántas bacterias había de entrada. Por ejemplo, <code>1500e^(0,2t)</code> y <code>1500e^(0,2t) − 1000</code> tienen la misma derivada, pero sus valores iniciales son 1500 y 500.</li>
+<li>Usamos <code>t = 0</code> en la familia <code>1500e^(0,2t) + K</code> y pedimos que diera 500. Eso fija <code>K = −1000</code> y selecciona la curva que corresponde al experimento.</li>
+<li>Otra forma de ver la misma función es <code>N(t) = 500 + 1500(e^(0,2t) − 1)</code>: <strong>población inicial más bacterias añadidas</strong> desde el inicio. El segundo término resulta de sumar la tasa durante el tiempo transcurrido, es decir, integrar <code>N′</code> desde <code>0</code> hasta <code>t</code>.</li>
+</ol>
+<p><strong>Comprobación.</strong> En <code>t = 0</code> ese segundo término vale cero y queda exactamente <code>500 bacterias</code>. Para <code>t &gt; 0</code> es positivo, como corresponde a una tasa de crecimiento positiva.</p>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Matemática</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>
