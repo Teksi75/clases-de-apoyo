@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica y evaluaciones de Análisis Matemático · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../../assets/shared/accessibility.css">
+  <style>
+    [data-reader-controls] label { grid-template-columns: minmax(0, 1fr); }
+    [data-reader-controls] select { min-inline-size: 0; }
+  </style>
+  <script type="module" src="../../assets/shared/notebook.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Matemática</p>
+      <h1>Práctica y evaluaciones de Análisis Matemático</h1>
+      <p class="notebook-subtitle">Funciones, límites, derivadas e integrales</p>
+      <p>Practicá cómo elegir una herramienta de análisis, justificar los pasos y comprobar el resultado.</p>
+      <a class="notebook-start" href="#contenido">Ir a los materiales</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <path d="M40 24v152h250 m-7-4 7 4-7 4 M36 31l4-7 4 7" fill="none" stroke="var(--muted)"/>
+      <path d="M40 123.5h110v52.5" fill="none" stroke="var(--muted)" stroke-dasharray="3 6"/>
+      <path d="M40 151Q150 151 260 41" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M78 159.5 236 80.5" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <circle cx="150" cy="123.5" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición digital</span><span>Selección de materiales</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <nav class="notebook-index" aria-label="Índice">
+    <p class="notebook-label">Índice</p>
+    <ol>
+      <li><a href="#ejercicios">Ejercicios adicionales</a></li>
+      <li><a href="#simulacro">Examen simulacro: helicópteros</a></li>
+      <li><a href="#cohete">Mesa de examen: lanzamiento de un cohete</a></li>
+      <li><a href="#ayuda">Cómo practicar</a></li>
+    </ol>
+  </nav>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+      <fieldset data-reader-controls hidden>
+        <legend class="notebook-label">Lectura en voz alta</legend>
+        <div class="notebook-actions">
+          <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
+          <label>Voz <select data-reader-voice></select></label>
+          <label>Velocidad <select data-reader-rate>
+            <option value="0.75">0,75×</option><option value="1" selected>1×</option>
+            <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+          </select></label>
+        </div>
+        <div class="notebook-actions">
+          <button type="button" data-reader-play>Reproducir</button>
+          <button type="button" data-reader-pause>Pausar</button>
+          <button type="button" data-reader-resume>Reanudar</button>
+          <button type="button" data-reader-stop>Detener</button>
+        </div>
+        <p class="notebook-status" data-reader-status role="status"></p>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+      <article id="ejercicios" data-reader-start="Ejercicios adicionales">
+        <h2>Ejercicios adicionales</h2>
+        <p>Cinco problemas para decidir cuándo conviene usar un límite, una derivada o una integral.</p>
+        <ul>
+          <li><a href="../../material/texto/ejercicios-diciembre.html">Enunciado sin resolver: ejercicios adicionales</a></li>
+          <li><a href="../diciembre/ejercicios.html">Solución: ejercicios adicionales</a></li>
+        </ul>
+      </article>
+      <article id="simulacro" data-reader-start="Examen simulacro: helicópteros">
+        <h2>Examen simulacro: helicópteros</h2>
+        <p>Interpretá una función de altura y compará dos modelos de vuelo.</p>
+        <ul>
+          <li><a href="../../material/texto/examen-simulacro.html">Enunciado sin resolver: simulacro de helicópteros</a></li>
+          <li><a href="../diciembre/simulacro.html">Solución: simulacro de helicópteros</a></li>
+        </ul>
+      </article>
+      <article id="cohete" data-reader-start="Mesa de examen: lanzamiento de un cohete">
+        <h2>Mesa de examen: lanzamiento de un cohete</h2>
+        <p>Usá un gráfico de velocidad y las especificaciones del lanzamiento para relacionar velocidad, altura y tiempo.</p>
+        <ul>
+          <li><a href="../../material/texto/mesa-diciembre-cohete.html">Enunciado sin resolver: lanzamiento de un cohete</a></li>
+          <li><a href="../diciembre/cohete.html">Solución: lanzamiento de un cohete</a></li>
+        </ul>
+      </article>
+      <section class="notebook-note" id="ayuda" data-reader-start="Cómo practicar">
+        <h2>Cómo practicar</h2>
+        <p>Abrí primero el enunciado y anotá qué datos tenés, qué te piden y en qué unidades. Después de intentar resolverlo, consultá la solución para comparar los pasos, no solo el resultado.</p>
+      </section>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Matemática</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>

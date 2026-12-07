@@ -24,6 +24,10 @@ Base de conocimiento y planificación inicial para preparar clases a partir de m
 6. La [resolución pedagógica de EVA1](evaluaciones/eva1.html) desarrolla los incisos a–d paso a paso, con fórmulas, tablas y gráfica disponibles sin conexión.
 7. La [resolución del TP2 · Límites](evaluaciones/tp2.html) reúne la lectura de los gráficos originales, cálculo de límites, asíntotas, continuidad y el modelo del peaje. Distingue valores exactos de aproximaciones y señala las limitaciones del PDF. Se puede abrir sin conexión; conserva la estética y la navegación del cuaderno de teoría.
 
+### Práctica y evaluaciones de Análisis Matemático
+
+Abrí el [índice de práctica y evaluaciones](evaluaciones/analisis-matematico/index.html): ejercicios contextualizados, un simulacro sobre helicópteros y una mesa de examen sobre el lanzamiento de un cohete. Entrá por los **enunciados** si querés intentar resolverlos por tu cuenta, o por las **resoluciones** para consultar pistas, pasos y comprobaciones. También podés empezar por la [guía para elegir qué herramienta usar](evaluaciones/diciembre/README.md).
+
 ## Mecánica de fluidos
 
 Abrir el [cuaderno de Mecánica de los Fluidos](fluidos/index.html): siete capítulos de hidrostática con fórmulas, esquemas y diecisiete ejercicios resueltos, más un capítulo de evaluaciones con el examen del Tema 1 y la Recuperación de Saberes, y el capítulo del Trabajo Práctico n.º 1, transcriptos y resueltos. Es material de Física, independiente de la secuencia de Análisis Matemático. Se conservan las [fuentes editables](fluidos/README.md).
@@ -38,8 +42,8 @@ Abrir el [cuaderno de Resoluciones lógicas](resoluciones-logicas/index.html): c
 |---|---|
 | [material/pdf/](material/pdf/) | PDF originales importados y extracto de los exámenes de diagnóstico de Stewart. |
 | [material/catalogo.json](material/catalogo.json) | Inventario, páginas, rutas y huellas SHA-256. |
-| [material/texto/](material/texto/) | Texto extraído por página; EVA2 tiene una transcripción manual separada. |
-| [material/vistas/](material/vistas/) | Imágenes de las dos páginas de EVA2 para cotejar el manuscrito. |
+| [material/texto/](material/texto/) | Texto extraído por página y transcripciones de EVA2 y de las prácticas de diciembre. |
+| [material/vistas/](material/vistas/) | Imágenes de EVA2 para cotejar el manuscrito y foto original de la mesa de diciembre. |
 | [teoria/](teoria/README.md) | Apuntes desarrollados de funciones y límites para estudiantes de secundario; elaboración docente con fuentes identificadas. |
 | [fluidos/](fluidos/README.md) | Cuaderno de Mecánica de los Fluidos en HTML, sin conexión: densidad, presión, hidrostática, Pascal, empuje y estabilidad, con ejercicios y sus resoluciones, un capítulo de evaluaciones con dos exámenes y el capítulo del Trabajo Práctico n.º 1, transcriptos y resueltos. Se genera desde Markdown con Pandoc. |
 | [conocimiento/](conocimiento/) | Fichas temáticas, prerrequisitos, alertas y referencias. |
