@@ -1,3 +1,6 @@
+---
+published: false
+---
 # Examen simulacro · Helicópteros
 
 **Funciones, derivadas e integrales.** El original en Word se conserva en el archivo local y no forma parte de esta edición. Transcripción sin resoluciones.

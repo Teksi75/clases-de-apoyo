@@ -1,3 +1,6 @@
+---
+published: false
+---
 # Mesa de examen · Diciembre: lanzamiento de un cohete
 
 **Matemática · 5.º año · 15/12/2025** (fecha impresa en la hoja). [Foto original con el gráfico](../vistas/mesa-diciembre-cohete.jpeg). Transcripción visual sin resoluciones.
