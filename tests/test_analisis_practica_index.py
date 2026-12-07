@@ -18,11 +18,11 @@ class Document(HTMLParser):
     VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
             'link', 'meta', 'source', 'track', 'wbr'}
 
-    def __init__(self):
+    def __init__(self, path=INDEX):
         super().__init__()
         self.elements = []
         self.stack = []
-        self.feed(INDEX.read_text(encoding='utf-8'))
+        self.feed(path.read_text(encoding='utf-8'))
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -71,7 +71,7 @@ class AnalisisPracticaIndex(unittest.TestCase):
         sections += [attrs['id'] for _, attrs, _, _ in doc.select('section', main)]
         self.assertEqual(index_targets, ['#' + target for target in sections])
         for _, attrs, _, _ in doc.select('a'):
-            if attrs['href'].startswith('#'):
+            if attrs.get('href', '').startswith('#'):
                 self.assertIn(attrs['href'][1:], ids)
         self.assertEqual(doc.select('svg', doc.select('header')[0])[0][1]
                          .get('aria-hidden'), 'true')
@@ -90,8 +90,7 @@ class AnalisisPracticaIndex(unittest.TestCase):
                 self.assertIn('enunciado', text(links[0]).lower())
                 self.assertIn('solución', text(links[1]).lower())
                 for route in routes:
-                    # Jekyll publication proxy: the corresponding Markdown source exists.
-                    self.assertTrue((INDEX.parent / route).with_suffix('.md').is_file(), route)
+                    self.assertTrue((INDEX.parent / route).is_file(), route)
                 expected.extend(routes)
         outbound = [link[1]['href'] for link in doc.select('a')
                     if not link[1]['href'].startswith('#')]
@@ -102,50 +101,60 @@ class AnalisisPracticaIndex(unittest.TestCase):
         self.assertIn('enunciado', text(help_section).lower())
         self.assertIn('solución', text(help_section).lower())
 
-    def test_shared_assets_and_accessible_reading_controls(self):
-        doc = Document()
-        shared = '../../assets/shared/'
-        styles = [shared + name for name in
+    def test_all_seven_pages_share_editorial_style_and_only_text_size(self):
+        pages = [INDEX]
+        for prompt, solution in MATERIALS:
+            pages += [ROOT / f'material/texto/{prompt}.html',
+                      ROOT / f'evaluaciones/diciembre/{solution}.html']
+        for page in pages:
+            with self.subTest(page=page.name):
+                self.assert_editorial_page(page)
+
+    def assert_editorial_page(self, page):
+        doc = Document(page)
+        styles = ['../../assets/shared/' + name for name in
                   ('design-tokens.css', 'notebook.css', 'accessibility.css')]
         self.assertEqual([attrs['href'] for _, attrs, _, _ in doc.select('link')
                           if attrs.get('rel') == 'stylesheet'], styles)
-        module = shared + 'notebook.mjs'
-        self.assertEqual([attrs for _, attrs, _, _ in doc.select('script')],
-                         [{'type': 'module', 'src': module}])
-        for route in [*styles, module]:
-            self.assertTrue((INDEX.parent / route).is_file(), route)
-
-        reading, = [e for e in doc.elements if 'data-reading-content' in e[1]]
+        scripts = [attrs for _, attrs, _, _ in doc.select('script')]
+        self.assertEqual(len(scripts), 1)
+        self.assertEqual(scripts[0].get('type'), 'module')
+        self.assertEqual((page.parent / scripts[0]['src']).resolve(),
+                         INDEX.parent / 'tamano.mjs')
+        for route in [*styles, scripts[0]['src']]:
+            self.assertTrue((page.parent / route).is_file(), route)
+        self.assertTrue(doc.select('html')[0][1]['lang'].startswith('es'))
+        self.assertEqual(len(doc.select('h1')), 1)
         main, = doc.select('main')
+        self.assertEqual(main[1].get('tabindex'), '-1')
+        self.assertEqual(doc.select('a')[0][1]['href'], '#' + main[1]['id'])
+        reading, = [e for e in doc.elements if 'data-reading-content' in e[1]]
         self.assertIn(main, reading[2])
-        self.assertNotIn(reading, doc.select('nav')[0][2])
-        for section in [*doc.select('article'), *doc.select('section')]:
-            self.assertIn(reading, section[2])
-            self.assertTrue(section[1].get('data-reader-start'))
-        size, reader = doc.select('fieldset', main)
-        for controls, scope in [(size, 'size'), (reader, 'reader')]:
-            self.assertNotIn(reading, controls[2])
-            self.assertIn(f'data-{scope}-controls', controls[1])
-            self.assertIn('hidden', controls[1])
-            self.assertTrue(text(doc.select('legend', controls)[0]))
-        for controls, scope, actions in [
-                (size, 'size', ('less', 'more', 'reset')),
-                (reader, 'reader', ('play', 'pause', 'resume', 'stop'))]:
-            buttons = doc.select('button', controls)
-            self.assertEqual(len(buttons), len(actions))
-            for action in actions:
-                button, = [b for b in buttons if f'data-{scope}-{action}' in b[1]]
-                self.assertEqual(button[1].get('type'), 'button')
-                self.assertTrue(button[1].get('aria-label') or text(button))
+        size, = doc.select('fieldset', main)
+        self.assertNotIn(reading, size[2])
+        self.assertIn('data-size-controls', size[1])
+        self.assertIn('hidden', size[1])
+        self.assertTrue(text(doc.select('legend', size)[0]))
+        buttons = doc.select('button', size)
+        self.assertEqual(len(buttons), 3)
+        for action in ('less', 'more', 'reset'):
+            button, = [b for b in buttons if f'data-size-{action}' in b[1]]
+            self.assertEqual(button[1].get('type'), 'button')
+            self.assertTrue(button[1].get('aria-label') or text(button))
         value, = doc.select('output', size)
         self.assertIn('data-size-value', value[1])
         self.assertTrue(value[1].get('aria-label'))
-        for setting in ('start', 'voice', 'rate'):
-            select, = [e for e in doc.select('select', reader)
-                       if f'data-reader-{setting}' in e[1]]
-            self.assertTrue(any(ancestor[0] == 'label' and text(ancestor)
-                                for ancestor in select[2]))
-        self.assertNotIn('data-reader-voices', reader[1])
-        self.assertNotIn('data-reader-voices', reading[1])
-        status, = [e for e in doc.select('p', reader) if 'data-reader-status' in e[1]]
-        self.assertEqual(status[1].get('role'), 'status')
+        self.assertFalse(any(k.startswith('data-reader-') for _, attrs, _, _ in doc.elements for k in attrs))
+        ids = [attrs['id'] for _, attrs, _, _ in doc.elements if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for _, attrs, _, _ in doc.select('a'):
+            if attrs.get('href', '').startswith('#'):
+                self.assertIn(attrs['href'][1:], ids)
+
+    def test_inbound_theory_fragments_still_lead_to_enunciados(self):
+        for material, anchor in [('examen-simulacro', 'helicoptero'),
+                                 ('ejercicios-diciembre', 'reactor')]:
+            page = ROOT / f'material/texto/{material}.html'
+            doc = Document(page)
+            self.assertEqual(sum(e[1].get('id') == anchor for e in doc.elements), 1)
+            self.assertNotIn('Comprobación.', page.read_text(encoding='utf-8'))
