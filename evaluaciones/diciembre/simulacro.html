@@ -85,68 +85,253 @@
 <li><strong>Velocidad vertical:</strong> para saber qué tan rápido cambia la altura en un instante, usamos su <strong>derivada</strong>. Escribimos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>h</mi><mn>1</mn><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_1&#39;(t)</annotation></semantics></math> y la medimos en metros por minuto (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><annotation encoding="application/x-tex">\mathrm{m/min}</annotation></semantics></math>). Si es positiva, el helicóptero sube; si es negativa, baja.</li>
 <li><strong>Distancia recorrida:</strong> contamos todos los metros de subida y todos los de bajada, aunque al final el helicóptero vuelva al punto de partida.</li>
 </ul>
+<p><strong>Intento autónomo.</strong> Leé cada consigna e intentá resolverla antes de abrir las ayudas. Si te trabás, abrí primero la pista conceptual y después la orientación del planteo. En el solucionario podés abrir directamente la resolución y, dentro de ella, la interpretación y comprobación.</p>
+<p>Los enlaces de teoría se abren en esta misma pestaña. Usá <strong>Atrás del navegador</strong> para retomar el inciso; si la ayuda se cerró, volvé a abrirla.</p>
 <h2 id="comparar-dos-alturas">1. Comparar dos alturas</h2>
 <blockquote>
 <p>El altímetro registró dos medidas: una al minuto de ascender y otra dos minutos después de la primera. ¿Cuál de las dos indica mayor altura? (0,5 puntos).</p>
 </blockquote>
-<p><strong>Pista.</strong> El segundo registro no es en el minuto 2: pasan dos minutos <strong>desde el primero</strong>.</p>
-<p><strong>Resolución.</strong> El primero se tomó en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math> y el segundo en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t = 1 + 2 = 3</annotation></semantics></math>.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · comparar dos alturas
+</summary>
+<p>¿Desde qué momento se cuentan los dos minutos que separan los registros?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · comparar dos alturas
+</summary>
+<p><strong>Se conoce.</strong> Tenemos la función de altura <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_1(t)</annotation></semantics></math> y cómo se ubican los dos registros en el tiempo.</p>
+<p><strong>Se busca.</strong> Las dos alturas en metros, para decidir cuál es mayor o si son iguales.</p>
+<p><strong>Herramienta.</strong> Usá la <strong>evaluación directa</strong>: una vez ubicados los dos tiempos, cada uno es una entrada de la función y su altura es la salida. No hay que despejar el tiempo. Repasá <a href="../../teoria/index.html#funciones-evaluar-buscar-preim%C3%A1genes-y-encontrar-ra%C3%ADces">evaluar, buscar preimágenes y encontrar raíces</a>.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · comparar dos alturas
+</summary>
+<ol type="1">
+<li>El primer registro se tomó en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>. El segundo fue dos minutos más tarde: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t = 1 + 2 = 3</annotation></semantics></math>.</li>
+<li>Sustituimos cada tiempo en la misma función:
 <ul>
 <li>Primer registro: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>75</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(1) = 25 \cdot 1 \cdot (4 - 1) = 75\,\mathrm{m}</annotation></semantics></math>.</li>
 <li>Segundo registro: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>75</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(3) = 25 \cdot 3 \cdot (4 - 3) = 75\,\mathrm{m}</annotation></semantics></math>.</li>
-</ul>
-<p><strong>Respuesta y comprobación.</strong> Ninguna medida es mayor: las dos indican <strong>75 m</strong>. Los factores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> aparecen en orden inverso, pero su producto es el mismo.</p>
+</ul></li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · comparar dos alturas
+</summary>
+<p><strong>Interpretación.</strong> Ninguna medida es mayor: las dos indican <strong>75 m</strong>.</p>
+<p><strong>Comprobación.</strong> Los factores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> aparecen en orden inverso, así que su producto es el mismo. Los dos tiempos quedan a un minuto de cada lado del eje de simetría de la parábola.</p>
+</details>
+</details>
 <h2 id="alerta-al-tocar-el-suelo">2. Alerta al tocar el suelo</h2>
 <blockquote>
 <p>Una bocina de alerta suena en la cabina cuando el helicóptero toca el suelo. Determinar cuándo suena la alerta.</p>
 </blockquote>
-<p><strong>Pista.</strong> Buscá cuándo la altura vale cero y distinguí el despegue del regreso al suelo.</p>
-<p><strong>Resolución.</strong> Planteamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>t</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">25t \cdot (4 - t) = 0</annotation></semantics></math>. Para que un producto sea cero, al menos uno de sus factores debe ser cero. Como <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math> no es cero, quedan dos posibilidades:</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · alerta al tocar el suelo
+</summary>
+<p>¿Cómo distinguís el aterrizaje del momento en que el helicóptero aún no despegó?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · alerta al tocar el suelo
+</summary>
+<p><strong>Se conoce.</strong> Tenemos la función de altura <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_1(t)</annotation></semantics></math> y la alerta corresponde al contacto con el suelo, a altura cero.</p>
+<p><strong>Se busca.</strong> El instante de regreso al suelo, en minutos desde el despegue.</p>
+<p><strong>Herramienta.</strong> <strong>Resolvé una ecuación</strong>: la salida de la función está dada y falta la entrada. Buscá las raíces de la altura y elegí la que corresponde a un regreso. Repasá <a href="../../teoria/index.html#funciones-evaluar-buscar-preim%C3%A1genes-y-encontrar-ra%C3%ADces">la diferencia entre evaluar y encontrar raíces</a> y <a href="../../teoria/index.html#funciones-dominio-codominio-e-imagen">cómo interpretar el dominio</a>.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · alerta al tocar el suelo
+</summary>
+<ol type="1">
+<li>Igualamos la altura a cero: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>t</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">25t \cdot (4 - t) = 0</annotation></semantics></math>. Un producto es cero si algún factor es cero. Como <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math> no es cero, quedan dos posibilidades:
 <ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>: es el comienzo del vuelo, cuando el helicóptero todavía está en el suelo.</li>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4 - t = 0</annotation></semantics></math>, es decir, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">t = 4</annotation></semantics></math>: es el regreso al suelo después de volar.</li>
-</ul>
-<p><strong>Respuesta y comprobación.</strong> La alerta de aterrizaje suena a los <strong>4 min</strong>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(4) = 25 \cdot 4 \cdot 0 = 0\,\mathrm{m}</annotation></semantics></math>. Entre los minutos 0 y 4, tanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> como <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">4 - t</annotation></semantics></math> son positivos, así que no toca el suelo antes.</p>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>: corresponde al comienzo, cuando el helicóptero todavía está en el suelo.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4 - t = 0</annotation></semantics></math>, de donde <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">t = 4</annotation></semantics></math>: corresponde al contacto posterior al despegue.</li>
+</ul></li>
+<li>Elegimos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = 4\,\mathrm{min}</annotation></semantics></math> porque la alerta se interpreta como señal de aterrizaje.</li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · alerta al tocar el suelo
+</summary>
+<p><strong>Interpretación.</strong> La alerta suena a los <strong>4 min</strong>.</p>
+<p><strong>Comprobación.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(4) = 25 \cdot 4 \cdot 0 = 0\,\mathrm{m}</annotation></semantics></math>. Entre los minutos 0 y 4, los factores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">4 - t</annotation></semantics></math> son positivos, así que no toca el suelo antes.</p>
+</details>
+</details>
 <h2 id="comparar-velocidades-a-los-60-y-a-los-90-segundos">3. Comparar velocidades a los 60 y a los 90 segundos</h2>
 <blockquote>
 <p>¿Cuándo asciende más rápido: a los 60 segundos o a los 90 segundos de iniciado el vuelo?</p>
 </blockquote>
-<p><strong>Pista.</strong> Pasá los segundos a minutos dividiendo por 60. Compará velocidades, no alturas.</p>
-<p><strong>Resolución.</strong> Los 60 segundos son <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>60</mn><mn>60</mn></mfrac><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">\frac{60}{60} = 1\,\mathrm{min}</annotation></semantics></math> y los 90 segundos son <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>90</mn><mn>60</mn></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">\frac{90}{60} = 1{,}5\,\mathrm{min}</annotation></semantics></math>. Al desarrollar el producto, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h_1(t) = 100t - 25t^2</annotation></semantics></math>. Para derivar, el término <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">100t</annotation></semantics></math> aporta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-25t^2</annotation></semantics></math> aporta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>25</mn><mo>⋅</mo><mn>2</mn><mi>t</mi><mo>=</mo><mi>−</mi><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-25 \cdot 2t = -50t</annotation></semantics></math>. Por tanto, la velocidad vertical del primer helicóptero es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>h</mi><mn>1</mn><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V_1(t) = h_1&#39;(t) = 100 - 50t</annotation></semantics></math>.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · comparar velocidades a los 60 y a los 90 segundos
+</summary>
+<p>¿Estar más alto en un instante significa estar subiendo más rápido?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · comparar velocidades a los 60 y a los 90 segundos
+</summary>
+<p><strong>Se conoce.</strong> Tenemos la altura <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_1(t)</annotation></semantics></math> con el tiempo en minutos y dos instantes expresados en segundos.</p>
+<p><strong>Se busca.</strong> Las velocidades verticales instantáneas, en m/min, para comparar los ritmos de ascenso.</p>
+<p><strong>Herramienta.</strong> <strong>Derivá la altura</strong>, porque buscamos su tasa de cambio en un instante, no la altura ni su cambio promedio. Luego evaluá la derivada con los tiempos en minutos. Repasá <a href="../../derivadas/index.html#cambio-instantaneo">del promedio al instante</a> y <a href="../../derivadas/index.html#reglas">las reglas de derivación</a>.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · comparar velocidades a los 60 y a los 90 segundos
+</summary>
+<ol type="1">
+<li>Convertimos los tiempos a la unidad del modelo: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>60</mn><mn>60</mn></mfrac><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">\frac{60}{60} = 1\,\mathrm{min}</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>90</mn><mn>60</mn></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">\frac{90}{60} = 1{,}5\,\mathrm{min}</annotation></semantics></math>.</li>
+<li>Desarrollamos el producto: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h_1(t) = 100t - 25t^2</annotation></semantics></math>. Al derivar, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">100t</annotation></semantics></math> aporta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-25t^2</annotation></semantics></math> aporta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>25</mn><mo>⋅</mo><mn>2</mn><mi>t</mi><mo>=</mo><mi>−</mi><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-25 \cdot 2t = -50t</annotation></semantics></math>. Por tanto, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>h</mi><mn>1</mn><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V_1(t) = h_1&#39;(t) = 100 - 50t</annotation></semantics></math>.</li>
+<li>Evaluamos la velocidad en cada instante:
 <ul>
 <li>A los 60 s: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>50</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">V_1(1) = 100 - 50 \cdot 1 = 50\,\mathrm{m/min}</annotation></semantics></math>.</li>
 <li>A los 90 s: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mo>⋅</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>=</mo><mn>25</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">V_1(1{,}5) = 100 - 50 \cdot 1{,}5 = 25\,\mathrm{m/min}</annotation></semantics></math>.</li>
-</ul>
-<p><strong>Respuesta y comprobación.</strong> Asciende más rápido a los <strong>60 s</strong>. Ambas velocidades son positivas (en ambos instantes sube) y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">50\,\mathrm{m/min}</annotation></semantics></math> es el doble de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">25\,\mathrm{m/min}</annotation></semantics></math>.</p>
+</ul></li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · comparar velocidades a los 60 y a los 90 segundos
+</summary>
+<p><strong>Interpretación.</strong> Asciende más rápido a los <strong>60 s</strong>: <strong>50 m/min</strong> frente a <strong>25 m/min</strong>.</p>
+<p><strong>Comprobación.</strong> Ambas velocidades son positivas, así que en ambos instantes sube. La primera velocidad es el doble de la segunda.</p>
+</details>
+</details>
 <h2 id="instante-de-altura-máxima">4. Instante de altura máxima</h2>
 <blockquote>
 <p>Según la función, el helicóptero asciende y desciende. Determinar cuándo alcanza la altura máxima.</p>
 </blockquote>
-<p><strong>Pista.</strong> Buscá el instante en que la velocidad cambia de positiva a negativa. Que sea cero no basta por sí solo para asegurar un máximo.</p>
-<p><strong>Resolución.</strong> Igualamos la velocidad a cero: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">100 - 50t = 0</annotation></semantics></math>, por lo que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>t</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">50t = 100</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = 2\,\mathrm{min}</annotation></semantics></math>.</p>
-<p><strong>Respuesta y comprobación.</strong> Llega a la altura máxima a los <strong>2 min</strong>. Antes de ese instante <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">100 - 50t &gt; 0</annotation></semantics></math> y sube; después <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">100 - 50t &lt; 0</annotation></semantics></math> y baja. El cambio ocurre dentro del vuelo, entre los minutos 0 y 4.</p>
-<p>También podés hallar ese instante sin derivar: corresponde al vértice de la parábola. Repasá <a href="../../teoria/index.html#funciones-leer-una-par%C3%A1bola-sin-derivadas">cómo leer una parábola sin derivadas</a>.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · instante de altura máxima
+</summary>
+<p>¿Qué le pasa al movimiento vertical al pasar de la subida a la bajada?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · instante de altura máxima
+</summary>
+<p><strong>Se conoce.</strong> Tenemos la velocidad vertical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V_1(t) = 100 - 50t</annotation></semantics></math> y el intervalo de vuelo del primer modelo, de 0 a 4 minutos.</p>
+<p><strong>Se busca.</strong> El tiempo de la cima en minutos, no la altura en metros.</p>
+<p><strong>Herramienta.</strong> <strong>Resolvé la ecuación</strong> que hace cero la velocidad y revisá el signo a ambos lados. La derivada mide la inclinación de la altura: pasar de positiva a negativa confirma un máximo; anularse no basta. Repasá <a href="../../derivadas/index.html#interpretar">interpretar tasas y signos</a> o <a href="../../teoria/index.html#funciones-leer-una-par%C3%A1bola-sin-derivadas">leer el vértice sin derivadas</a>.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · instante de altura máxima
+</summary>
+<ol type="1">
+<li>Planteamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">100 - 50t = 0</annotation></semantics></math>. Al sumar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">50t</annotation></semantics></math> a ambos lados queda <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>t</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">50t = 100</annotation></semantics></math>; al dividir por 50 resulta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>100</mn><mn>50</mn></mfrac><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = \frac{100}{50} = 2\,\mathrm{min}</annotation></semantics></math>.</li>
+<li>En el intervalo de vuelo, antes de ese instante <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">100 - 50t &gt; 0</annotation></semantics></math> y la altura crece. Después <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">100 - 50t &lt; 0</annotation></semantics></math> y la altura decrece. Por eso el candidato es la cima.</li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · instante de altura máxima
+</summary>
+<p><strong>Interpretación.</strong> Llega a la altura máxima a los <strong>2 min</strong>.</p>
+<p><strong>Comprobación.</strong> Las raíces de la parábola de altura son 0 y 4, y el eje de simetría pasa por su punto medio: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(0 + 4)/2 = 2</annotation></semantics></math>. Da el mismo instante sin usar la derivada.</p>
+</details>
+</details>
 <h2 id="altura-máxima">5. Altura máxima</h2>
 <blockquote>
 <p>Determinar cuántos metros como máximo ascendió el helicóptero.</p>
 </blockquote>
-<p><strong>Pista.</strong> Ya sabés <strong>cuándo</strong> llega más alto. Usá ese tiempo en la función de altura para hallar <strong>cuánto</strong> ascendió.</p>
-<p><strong>Resolución.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(2) = 25 \cdot 2 \cdot (4 - 2) = 100\,\mathrm{m}</annotation></semantics></math>. Como <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(0) = 0\,\mathrm{m}</annotation></semantics></math>, la subida desde el punto de partida es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mo>−</mo><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">100\,\mathrm{m} - 0\,\mathrm{m} = 100\,\mathrm{m}</annotation></semantics></math>.</p>
-<p><strong>Respuesta y comprobación.</strong> Ascendió <strong>100 m</strong>. El resultado supera los <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">75\,\mathrm{m}</annotation></semantics></math> medidos tanto antes de la cima (minuto 1) como después (minuto 3). Todavía no contamos la bajada.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · altura máxima
+</summary>
+<p>¿Te piden el instante de la cima o cuántos metros hay desde el punto de partida hasta ella?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · altura máxima
+</summary>
+<p><strong>Se conoce.</strong> Tenemos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_1(t)</annotation></semantics></math> y el instante de altura máxima del inciso anterior.</p>
+<p><strong>Se busca.</strong> La subida en metros desde el despegue hasta la cima.</p>
+<p><strong>Herramienta.</strong> <strong>Evaluá la altura</strong> en el instante de la cima y en el del despegue. La diferencia da cuánto ascendió: no hay que resolver otra ecuación ni contar la bajada. Repasá <a href="../../teoria/index.html#funciones-evaluar-buscar-preim%C3%A1genes-y-encontrar-ra%C3%ADces">cómo evaluar una función</a>.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · altura máxima
+</summary>
+<ol type="1">
+<li>A los 2 minutos la altura es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(2) = 25 \cdot 2 \cdot (4 - 2) = 100\,\mathrm{m}</annotation></semantics></math>.</li>
+<li>Al despegar, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>0</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_1(0) = 25 \cdot 0 \cdot (4 - 0) = 0\,\mathrm{m}</annotation></semantics></math>. Restamos la altura inicial: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">100 - 0 = 100\,\mathrm{m}</annotation></semantics></math>.</li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · altura máxima
+</summary>
+<p><strong>Interpretación.</strong> Ascendió <strong>100 m</strong>. Como salió del suelo, la subida coincide con la altura máxima.</p>
+<p><strong>Comprobación.</strong> Los registros de los minutos 1 y 3 marcan 75 m, por debajo de la cima. Los 100 m cuentan solo la subida.</p>
+</details>
+</details>
 <h2 id="función-de-altura-del-v2">6. Función de altura del V2</h2>
 <blockquote>
 <p>El fabricante creó un nuevo modelo de helicóptero, el V2. Su velocidad de ascenso está dada por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V_2(t) = 125 - 50t</annotation></semantics></math>. Determinar la función que modela su altura.</p>
 </blockquote>
-<p><strong>Pista.</strong> Buscá una función cuya derivada sea <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">125 - 50t</annotation></semantics></math>. Este procedimiento se llama <strong>integrar</strong>. La velocidad dice cómo cambia la altura, no desde qué altura empieza.</p>
-<p><strong>Resolución.</strong> Llamamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_2(t)</annotation></semantics></math> a la altura del V2. Una función que al derivar da <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>125</mn><annotation encoding="application/x-tex">125</annotation></semantics></math> es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">125t</annotation></semantics></math>; otra que al derivar da <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-50t</annotation></semantics></math> es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-25t^2</annotation></semantics></math>. Podemos sumar una constante <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> (una altura fija en metros) sin alterar la velocidad, porque la derivada de una constante es cero. Así, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">h_2(t) = 125t - 25t^2 + C</annotation></semantics></math>, con <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C = h_2(0)</annotation></semantics></math>.</p>
-<p><strong>Supuesto de altura inicial.</strong> El enunciado no da la altura inicial del V2. Para comparar alturas absolutas, suponemos que también despega desde <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">0\,\mathrm{m}</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_2(0) = 0\,\mathrm{m}</annotation></semantics></math>. Con ese supuesto, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C = 0</annotation></semantics></math>.</p>
-<p><strong>Respuesta y comprobación.</strong> Con ese punto de partida, <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>25</mn><mi>t</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_2(t) = 125t - 25t^2 = 25t \cdot (5 - t)</annotation></semantics></math></strong>, en metros. En <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> vale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">0\,\mathrm{m}</annotation></semantics></math>, y al derivarla recuperamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">125 - 50t</annotation></semantics></math> en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><annotation encoding="application/x-tex">\mathrm{m/min}</annotation></semantics></math>. Sin el supuesto, la respuesta es la familia de funciones con <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> sin determinar.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · función de altura del V2
+</summary>
+<p>¿La velocidad te dice desde qué altura empezó el vuelo o solo cómo cambia la altura?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · función de altura del V2
+</summary>
+<p><strong>Se conoce.</strong> Tenemos la velocidad vertical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(t)</annotation></semantics></math> en m/min.</p>
+<p><strong>Se busca.</strong> Una función <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_2(t)</annotation></semantics></math> que dé la altura en metros para cada tiempo de vuelo.</p>
+<p><strong>Herramienta.</strong> <strong>Integrá la velocidad con signo</strong> para hallar las primitivas: su derivada tiene que devolver <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(t)</annotation></semantics></math>. Acá buscamos una función, no una distancia total. Repasá <a href="../../integrales/index.html#reconstruir">reconstruir una cantidad a partir de su tasa</a> y <a href="../../integrales/index.html#reglas">las reglas de integración</a>.</p>
+<p><strong>Supuesto de altura inicial.</strong> El enunciado no da la altura inicial del V2. Para comparar alturas absolutas con el primer modelo, suponemos que el V2 también despega desde <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">0\,\mathrm{m}</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C = 0</annotation></semantics></math>. Este supuesto no es necesario para hallar la familia de alturas.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · función de altura del V2
+</summary>
+<ol type="1">
+<li>Integramos término a término: una primitiva de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>125</mn><annotation encoding="application/x-tex">125</annotation></semantics></math> es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">125t</annotation></semantics></math>, y una de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-50t</annotation></semantics></math> es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>50</mn><mo>⋅</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>=</mo><mi>−</mi><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-50 \cdot \frac{t^2}{2} = -25t^2</annotation></semantics></math>.</li>
+<li>Sumamos los términos y una sola constante de integración: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">h_2(t) = 125t - 25t^2 + C</annotation></semantics></math>. La constante, medida en metros, no cambia la derivada. Al evaluar en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>, los dos términos con <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> se anulan y queda <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">h_2(0) = C</annotation></semantics></math>.</li>
+<li>Si suponemos que despega desde <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">0\,\mathrm{m}</annotation></semantics></math>, tomamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C = 0</annotation></semantics></math> y podemos escribir <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>25</mn><mi>t</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_2(t) = 125t - 25t^2 = 25t \cdot (5 - t)</annotation></semantics></math>.</li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · función de altura del V2
+</summary>
+<p><strong>Interpretación.</strong> Sin la altura inicial, la respuesta es una familia de funciones. Todas predicen los mismos cambios de altura, pero parten de niveles distintos.</p>
+<p><strong>Comprobación.</strong> Al derivar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mi>t</mi><mo>−</mo><mn>25</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">125t - 25t^2 + C</annotation></semantics></math> recuperamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">125 - 50t</annotation></semantics></math> en m/min. Al evaluar en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> queda <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>: vale 0 m solamente bajo el supuesto indicado.</p>
+</details>
+</details>
 <h2 id="combustible-hasta-el-primer-minuto">7. Combustible hasta el primer minuto</h2>
 <blockquote>
 <p>Por cada metro que se mueve, el helicóptero gasta 7 litros de combustible. ¿Cuál de los dos modelos gastó más combustible hasta cumplir el minuto de vuelo?</p>
 </blockquote>
-<p><strong>Pista.</strong> Primero calculá cuántos metros recorrió cada modelo. Entre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>, ambas velocidades son positivas: toda la distancia recorrida en este tramo es subida.</p>
-<p><strong>Resolución.</strong> Restamos la altura inicial a la altura al minuto de vuelo y multiplicamos el resultado por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">7\,\mathrm{L/m}</annotation></semantics></math> (litros por metro).</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · combustible hasta el primer minuto
+</summary>
+<p>¿En el primer minuto hay algún tramo de bajada que también gaste combustible?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · combustible hasta el primer minuto
+</summary>
+<p><strong>Se conoce.</strong> Tenemos las funciones de altura y velocidad de ambos modelos, el intervalo del primer minuto y el consumo de 7 litros por metro.</p>
+<p><strong>Se busca.</strong> El combustible total en litros de cada modelo en ese intervalo.</p>
+<p><strong>Herramienta.</strong> Revisá el signo de la velocidad. La distancia acumula <strong>rapidez</strong> (valor absoluto de la velocidad); si todo el tramo es de subida, coincide con el desplazamiento que da la diferencia de alturas. Multiplicá esos metros por el consumo por metro. Repasá <a href="../../integrales/index.html#tasa-a-cantidad">pasar de tasa a cantidad</a> y <a href="../../integrales/index.html#signos">qué cambia cuando hay signos opuestos</a>.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · combustible hasta el primer minuto
+</summary>
+<ol type="1">
+<li>Entre los minutos 0 y 1, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V_1(t) = 100 - 50t</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V_2(t) = 125 - 50t</annotation></semantics></math> son decrecientes. Al minuto aún valen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">50\,\mathrm{m/min}</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">75\,\mathrm{m/min}</annotation></semantics></math>, respectivamente. Por eso son positivas en todo el tramo y no hay bajada.</li>
+<li>Calculamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(1) - h(0)</annotation></semantics></math> para cada modelo y multiplicamos por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">7\,\mathrm{L/m}</annotation></semantics></math>:</li>
+</ol>
 <div class="notebook-scroll" tabindex="0" role="region" aria-label="Combustible hasta el primer minuto">
 <table>
 <colgroup>
@@ -169,34 +354,122 @@
 </tr>
 <tr>
 <td>V2</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>125</mn><mo>−</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_2(1) - h_2(0) = (125 - 25) - 0 = 100\,\mathrm{m}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>125</mn><mo>−</mo><mn>25</mn><mo>+</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>C</mi><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">h_2(1) - h_2(0) = (125 - 25 + C) - C = 100\,\mathrm{m}</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>700</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">L</mi></mrow><annotation encoding="application/x-tex">100 \cdot 7 = 700\,\mathrm{L}</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Respuesta y comprobación.</strong> El <strong>V2</strong> gasta más: <strong>700 L</strong> frente a <strong>525 L</strong>. Los <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">25\,\mathrm{m}</annotation></semantics></math> adicionales explican la diferencia de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>175</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">L</mi></mrow><annotation encoding="application/x-tex">25 \cdot 7 = 175\,\mathrm{L}</annotation></semantics></math>. Si cambiara su altura inicial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, se sumaría a ambas alturas del V2 y se cancelaría al restarlas.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · combustible hasta el primer minuto
+</summary>
+<p><strong>Interpretación.</strong> El V2 gasta más: <strong>700 L</strong> frente a <strong>525 L</strong>. El resultado no requiere fijar su altura inicial: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> se cancela.</p>
+<p><strong>Comprobación.</strong> Los <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>75</mn><mo>=</mo><mn>25</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">100 - 75 = 25\,\mathrm{m}</annotation></semantics></math> adicionales explican la diferencia: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>175</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">L</mi></mrow><annotation encoding="application/x-tex">25 \cdot 7 = 175\,\mathrm{L}</annotation></semantics></math>, igual a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>700</mn><mo>−</mo><mn>525</mn></mrow><annotation encoding="application/x-tex">700 - 525</annotation></semantics></math>.</p>
+</details>
+</details>
 <h2 id="comparar-velocidades-iniciales">8. Comparar velocidades iniciales</h2>
 <blockquote>
 <p>¿Cuál de los dos modelos inicia su vuelo más rápido?</p>
 </blockquote>
-<p><strong>Pista.</strong> «Inicia» significa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>. Usá las funciones de velocidad en ese instante.</p>
-<p><strong>Resolución.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">V_1(0) = 100 - 50 \cdot 0 = 100\,\mathrm{m/min}</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mo>−</mo><mn>50</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>125</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">V_2(0) = 125 - 50 \cdot 0 = 125\,\mathrm{m/min}</annotation></semantics></math>.</p>
-<p><strong>Respuesta y comprobación.</strong> El <strong>V2</strong> inicia más rápido, por <strong>25 m/min</strong>. Las dos velocidades iniciales son positivas, así que la diferencia compara ritmos de ascenso, no direcciones opuestas.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · comparar velocidades iniciales
+</summary>
+<p>¿«Más rápido al inicio» compara un solo instante o lo que pasa durante todo un tramo?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · comparar velocidades iniciales
+</summary>
+<p><strong>Se conoce.</strong> Tenemos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_1(t)</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(t)</annotation></semantics></math>; el despegue corresponde a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>.</p>
+<p><strong>Se busca.</strong> La velocidad inicial de cada modelo en m/min.</p>
+<p><strong>Herramienta.</strong> <strong>Evaluá las funciones de velocidad</strong> en el instante inicial. Ya tenemos las tasas instantáneas: no hay que derivarlas otra vez (eso daría aceleración) ni promediar el primer minuto. Para interpretar la tasa al comienzo, <a href="../../derivadas/index.html#cambio-instantaneo">del promedio al instante</a> explica el significado de la derivada; en el despegue, los tiempos físicos posteriores se acercan por la derecha.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · comparar velocidades iniciales
+</summary>
+<ol type="1">
+<li>Para el primer modelo, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><mo>−</mo><mn>50</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">V_1(0) = 100 - 50 \cdot 0 = 100\,\mathrm{m/min}</annotation></semantics></math>.</li>
+<li>Para el V2, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>125</mn><mo>−</mo><mn>50</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>125</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">V_2(0) = 125 - 50 \cdot 0 = 125\,\mathrm{m/min}</annotation></semantics></math>.</li>
+<li>La diferencia inicial es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mo>−</mo><mn>100</mn><mo>=</mo><mn>25</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">125 - 100 = 25\,\mathrm{m/min}</annotation></semantics></math>.</li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · comparar velocidades iniciales
+</summary>
+<p><strong>Interpretación.</strong> El V2 inicia más rápido: <strong>125 m/min</strong> frente a <strong>100 m/min</strong>, una diferencia de <strong>25 m/min</strong>.</p>
+<p><strong>Comprobación.</strong> Las dos tasas son positivas, así que las dos describen ascensos, no movimientos en direcciones opuestas. Al restar las funciones de velocidad, sus términos con el tiempo se cancelan y queda la misma diferencia.</p>
+</details>
+</details>
 <h2 id="comparar-alturas-máximas">9. Comparar alturas máximas</h2>
 <blockquote>
 <p>¿Cuál de los dos modelos alcanza mayor altura de vuelo?</p>
 </blockquote>
-<p><strong>Pista.</strong> No tienen por qué llegar a su propia cima al mismo tiempo. Para el V2, buscá primero cuándo se anula <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(t)</annotation></semantics></math>.</p>
-<p><strong>Resolución.</strong> El primer modelo alcanza <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">100\,\mathrm{m}</annotation></semantics></math> a los <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">2\,\mathrm{min}</annotation></semantics></math> (incisos 4 y 5). Para el V2, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">125 - 50t = 0</annotation></semantics></math> da <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>125</mn><mn>50</mn></mfrac><mo>=</mo><mn>2</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = \frac{125}{50} = 2{,}5\,\mathrm{min}</annotation></semantics></math>, que equivale exactamente a 2 min y 30 s. Su velocidad es positiva antes y negativa después, así que ahí está su cima. Con <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2(0) = 0</annotation></semantics></math>, su altura en ese instante es:</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · comparar alturas máximas
+</summary>
+<p>¿Saber cuánto subió cada modelo alcanza para comparar sus alturas si parten de niveles distintos?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · comparar alturas máximas
+</summary>
+<p><strong>Se conoce.</strong> Tenemos las funciones de velocidad y altura, y la altura máxima del primer modelo.</p>
+<p><strong>Se busca.</strong> Comparar las alturas máximas en metros respecto del mismo nivel de referencia.</p>
+<p><strong>Herramienta.</strong> <strong>Resolvé</strong> cuándo se anula la velocidad del V2 y verificá el paso de subida a bajada. Después <strong>evaluá</strong> su función de altura en ese instante. Son dos preguntas distintas: cuándo ocurre la cima y qué altura tiene. Repasá <a href="../../derivadas/index.html#interpretar">interpretar tasas y signos</a> y <a href="../../teoria/index.html#funciones-evaluar-buscar-preim%C3%A1genes-y-encontrar-ra%C3%ADces">evaluar o buscar una entrada</a>.</p>
+<p><strong>Supuesto de altura inicial.</strong> El enunciado no da la altura inicial del V2. Para comparar alturas absolutas a partir del mismo nivel, suponemos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C = 0</annotation></semantics></math>, como en el inciso 6.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · comparar alturas máximas
+</summary>
+<ol type="1">
+<li><p>El primer modelo alcanza <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">100\,\mathrm{m}</annotation></semantics></math> a los <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">2\,\mathrm{min}</annotation></semantics></math> (incisos 4 y 5).</p></li>
+<li><p>Para el V2, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125</mn><mo>−</mo><mn>50</mn><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">125 - 50t = 0</annotation></semantics></math> da <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>t</mi><mo>=</mo><mn>125</mn></mrow><annotation encoding="application/x-tex">50t = 125</annotation></semantics></math> y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>125</mn><mn>50</mn></mfrac><mo>=</mo><mn>2</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = \frac{125}{50} = 2{,}5\,\mathrm{min}</annotation></semantics></math>, exactamente 2 min y 30 s. La velocidad es positiva antes y negativa después, así que ese instante es su cima.</p></li>
+<li><p>Con el mismo nivel de partida, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2(0) = 0</annotation></semantics></math>. Evaluamos:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25</mn><mo>⋅</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>⋅</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>=</mo><mn>156</mn><mo>,</mo><mn>25</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">h_2(2{,}5) = 25 \cdot 2{,}5 \cdot (5 - 2{,}5) = 25 \cdot 2{,}5 \cdot 2{,}5 = 156{,}25\,\mathrm{m}.</annotation></semantics></math></p>
-<p><strong>Respuesta y comprobación.</strong> Si ambos despegan del mismo nivel, el <strong>V2</strong> alcanza mayor altura: <strong>156,25 m</strong> frente a <strong>100 m</strong>, una diferencia de <strong>56,25 m</strong>. Sin fijar la altura inicial del V2, podemos afirmar que sube <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>56</mn><mo>,</mo><mn>25</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">56{,}25\,\mathrm{m}</annotation></semantics></math> más desde su propio punto de partida, pero no comparar las alturas absolutas sin ese dato. Los decimales usados aquí son exactos, no aproximaciones.</p>
+<p>La diferencia es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>156</mn><mo>,</mo><mn>25</mn><mo>−</mo><mn>100</mn><mo>=</mo><mn>56</mn><mo>,</mo><mn>25</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">156{,}25 - 100 = 56{,}25\,\mathrm{m}</annotation></semantics></math>.</p></li>
+</ol>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · comparar alturas máximas
+</summary>
+<p><strong>Interpretación.</strong> Si despegan al mismo nivel, el V2 alcanza <strong>156,25 m</strong>, frente a <strong>100 m</strong> del primer modelo. Si el nivel inicial del V2 no se fija, sabemos que sube <strong>56,25 m</strong> más desde su propio punto de partida; no podemos concluir cuál llega más alto.</p>
+<p><strong>Comprobación.</strong> Con altura inicial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, la cima está a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>156</mn><mo>,</mo><mn>25</mn><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">156{,}25 + C</annotation></semantics></math> metros. Al restar la altura de despegue queda <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>156</mn><mo>,</mo><mn>25</mn><mo>+</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>C</mi><mo>=</mo><mn>156</mn><mo>,</mo><mn>25</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(156{,}25 + C) - C = 156{,}25\,\mathrm{m}</annotation></semantics></math>. Los decimales son exactos.</p>
+</details>
+</details>
 <h2 id="costo-de-cada-vuelo-completo">10. Costo de cada vuelo completo</h2>
 <blockquote>
 <p>Si el combustible cuesta $ 1750 por litro, ¿cuál es el costo de vuelo de cada modelo? Ayuda: calcular los metros desplazados para cada modelo y luego determinar el combustible consumido.</p>
 </blockquote>
-<p><strong>Pista.</strong> El <strong>desplazamiento con signo</strong> es altura final menos altura inicial: la subida suma y la bajada resta. El combustible depende de la <strong>distancia total</strong>: los metros de la bajada se suman a los de la subida.</p>
-<p><strong>Resolución.</strong> Para calcular el vuelo completo, tomamos como final el <strong>regreso al nivel de despegue</strong>. Para el primer modelo ese regreso al suelo ya se encontró en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = 4\,\mathrm{min}</annotation></semantics></math>. Para el V2, con <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2(0) = 0</annotation></semantics></math>, resolvemos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>t</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">25t \cdot (5 - t) = 0</annotation></semantics></math>: descartamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> (el despegue) y obtenemos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = 5\,\mathrm{min}</annotation></semantics></math>. El supuesto sobre dónde termina el vuelo es distinto del supuesto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2(0) = 0</annotation></semantics></math>: si el V2 empezara a una altura <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> y regresara a ese mismo nivel, la ecuación sería <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">h_2(t) = C</annotation></semantics></math> y también volvería a los 5 min. Si aterrizara a otro nivel, habría que determinar otro final.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Pista conceptual · costo de cada vuelo completo
+</summary>
+<p>¿La bajada deja de contar para el combustible si el helicóptero vuelve al punto de partida?</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Orientación del planteo · costo de cada vuelo completo
+</summary>
+<p><strong>Se conoce.</strong> Tenemos las funciones de altura y velocidad, el consumo por metro y el precio por litro.</p>
+<p><strong>Se busca.</strong> El costo en pesos de cada vuelo completo, a partir de la distancia en metros y el combustible en litros.</p>
+<p><strong>Herramienta.</strong> <strong>Resolvé</strong> primero la ecuación de regreso para fijar el intervalo. Integrar la <strong>velocidad con signo</strong> acumula desplazamiento; integrar la <strong>rapidez</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|V(t)|</annotation></semantics></math>, acumula distancia. Como el vuelo tiene una sola subida y una sola bajada, podemos obtener esa distancia con las diferencias de altura de cada tramo, tomadas como positivas. El combustible depende de la distancia. Repasá <a href="../../integrales/index.html#signos">signos, desplazamiento y distancia</a> y <a href="../../integrales/index.html#elegir-herramienta">elegir la herramienta</a>.</p>
+<p><strong>Supuesto de final del vuelo.</strong> Tomamos como final el primer <strong>regreso al nivel de despegue</strong>, no el instante de altura máxima.</p>
+<p><strong>Supuesto de altura inicial.</strong> El enunciado no da la altura inicial del V2. Usamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C = 0</annotation></semantics></math> para las alturas absolutas, pero la duración y la distancia no dependen de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> si regresa a su propio nivel de despegue.</p>
+</details>
+<details>
+<summary class="notebook-disclosure-accent">
+Resolución completa · costo de cada vuelo completo
+</summary>
+<ol type="1">
+<li>Para el primer modelo, el regreso ocurre en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = 4\,\mathrm{min}</annotation></semantics></math> (inciso 2). Para el V2, la condición de regreso es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">h_2(t) = C</annotation></semantics></math>. Restamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> y obtenemos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>t</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">25t \cdot (5 - t) = 0</annotation></semantics></math>. Descartamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> (el despegue) y queda <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><annotation encoding="application/x-tex">t = 5\,\mathrm{min}</annotation></semantics></math>. Si aterrizara a otro nivel, habría que resolver una ecuación distinta.</li>
+<li>En cada vuelo, restamos la altura inicial a la de la cima para obtener la subida. La bajada cubre la misma cantidad de metros, pues termina al nivel de partida.</li>
+<li>Sumamos subida y bajada. Multiplicamos la distancia por 7 litros por metro y luego los litros por 1750 pesos por litro:</li>
+</ol>
 <div class="notebook-scroll" tabindex="0" role="region" aria-label="Costo de cada vuelo completo">
 <table>
 <colgroup>
@@ -229,7 +502,14 @@
 </tbody>
 </table>
 </div>
-<p><strong>Respuesta y comprobación.</strong> El primer vuelo cuesta <strong>$ 2.450.000</strong> y el del <strong>V2 cuesta $ 3.828.125</strong>, sin redondear. Ambos terminan donde empezaron en altura: el desplazamiento con signo es <strong>0 m</strong> en cada caso, pero la distancia recorrida es el doble de la subida. Como el V2 sube y baja más metros, consume más litros y cuesta más.</p>
+<details>
+<summary class="notebook-disclosure-accent">
+Interpretación y comprobación · costo de cada vuelo completo
+</summary>
+<p><strong>Interpretación.</strong> El primer vuelo cuesta <strong>$ 2.450.000</strong> y el del V2 <strong>$ 3.828.125</strong>, sin redondear. El V2 consume más porque recorre más metros. Ambos tienen un desplazamiento vertical de <strong>0 m</strong>: la bajada cancela la subida en el desplazamiento, pero se suma a ella en la distancia.</p>
+<p><strong>Comprobación.</strong> Al restar altura final menos inicial, el primer modelo da <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0 - 0 = 0</annotation></semantics></math> y el V2 da <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>−</mo><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C - C = 0</annotation></semantics></math>, en metros. En cambio, al multiplicar distancia por litros por metro y por pesos por litro se cancelan metros y litros: el resultado queda en pesos, como pide la consigna.</p>
+</details>
+</details>
     </div>
   </main>
 </div>
