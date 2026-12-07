@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrales: reconstruir y acumular · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <link rel="stylesheet" href="cuaderno.css">
+  <script type="module" src="../assets/shared/notebook.mjs"></script>
+  <script type="module" src="interactivo.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Análisis matemático · Cuaderno de continuidad</p>
+      <h1>Integrales: reconstruir y acumular</h1>
+      <p class="notebook-subtitle">De conocer una tasa de cambio a descubrir cuánto cambió una magnitud.</p>
+      <p>Aprendé a reconstruir una función a partir de su derivada y a calcular cuánto se acumuló cuando la tasa cambia, eligiendo la herramienta con criterio.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <!-- Tasa v(t) = 4 + 2t en 0 ≤ t ≤ 5 con cinco rectángulos por defecto. Escala: x = 50 + 40t, y = 168 − 10·v. -->
+      <path d="M34 168H288 M42 176V26" fill="none" stroke="var(--muted)"/>
+      <path d="M50 168L50 128L90 128L90 168" fill="none" stroke="var(--muted)"/>
+      <path d="M90 168L90 108L130 108L130 168" fill="none" stroke="var(--muted)"/>
+      <path d="M130 168L130 88L170 88L170 168" fill="none" stroke="var(--muted)"/>
+      <path d="M170 168L170 68L210 68L210 168" fill="none" stroke="var(--muted)"/>
+      <path d="M210 168L210 48L250 48L250 168" fill="none" stroke="var(--muted)"/>
+      <path d="M50 128L250 28" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición 01 · Teoría y práctica</span><span>Clases de Apoyo · Análisis matemático</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <nav class="notebook-index" aria-label="Índice">
+    <p class="notebook-label">Índice</p>
+    <ol>
+      <li><a href="#tasa-a-cantidad">De una tasa a una cantidad</a></li>
+      <li><a href="#reconstruir">Reconstruir una función</a></li>
+      <li><a href="#reglas">Elegir una regla de integración</a></li>
+      <li><a href="#rectangulo-a-integral">Del rectángulo a la integral</a></li>
+      <li><a href="#signos">Interpretar acumulaciones y signos</a></li>
+      <li><a href="#instante">Encontrar un instante desconocido</a></li>
+      <li><a href="#elegir-herramienta">Elegir la herramienta y pasar a diciembre</a></li>
+      <li><a href="#fuentes">Fuentes y alcance</a></li>
+    </ol>
+    <p>Primera vuelta: apartados 1–2. Segunda vuelta: 3–4. Tercera vuelta: 5–6. Cierre: 7 y fuentes.</p>
+  </nav>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+      <article id="tasa-a-cantidad">
+        <h2>1. De una tasa a una cantidad</h2>
+        <p>En <a href="../derivadas/index.html">Derivadas</a> aprendiste a medir cómo cambia una magnitud en cada instante. Acá la pregunta se da vuelta: si conocés esa tasa, ¿podés saber cuánto cambió la magnitud en total?</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo podemos calcular cuánto se acumuló cuando conocemos una tasa que cambia?</p>
+        </section>
+        <details id="repaso-tasa">
+          <summary class="notebook-disclosure-accent">Qué necesitás recordar de Derivadas</summary>
+          <p>Una <strong>tasa media</strong> compara cuánto cambió una magnitud con el tiempo transcurrido. La <strong>derivada</strong> es la tasa instantánea: el límite de las tasas medias cuando el intervalo se achica alrededor del instante que te interesa.</p>
+        </details>
+
+        <h3 id="ejemplo-tasa-constante">Si la tasa se mantiene</h3>
+        <p>Cuando descargás un archivo, podés medir el tiempo en segundos y la cantidad descargada en megabytes (MB). Son dos magnitudes: cada una tiene un valor y una unidad. La velocidad de descarga, en megabytes por segundo (MB/s), indica a qué ritmo crece la segunda a medida que pasa el tiempo.</p>
+        <p>Imaginá que durante tres segundos la tasa se mantiene en 4 MB/s. En cada segundo se descargan 4 MB, así que podés sumar tres aportes iguales. Multiplicar abrevia esa suma:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Cantidad transmitida a tasa constante">
+          <math display="block" data-speech="Cuatro megabytes por segundo por tres segundos da doce megabytes"><mrow><mn>4</mn><mtext> MB/s</mtext><mo>×</mo><mn>3</mn><mtext> s</mtext><mo>=</mo><mn>12</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p>Los segundos se cancelan: una tasa por un tiempo da una <strong>cantidad</strong>. Esa multiplicación directa sirve si la tasa elegida se mantiene durante todo el tramo.</p>
+
+        <h3 id="ejemplo-tp4-tasa-variable">Si la tasa cambia: el servidor del TP4</h3>
+        <p>En el <a href="../material/pdf/tp4%20integrales.pdf">TP4, ejercicio 4</a>, la velocidad de transmisión de un servidor se modela en MB/s por
+          <math data-speech="La tasa de transmisión en el instante te es cuatro más dos por el tiempo"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math>,
+          con <var>t</var> en segundos y <math data-speech="Desde cero hasta cinco segundos, incluidos los dos extremos"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>.
+          Al reemplazar el tiempo por cero, el segundo término se anula: la tasa inicial es <strong>4 MB/s</strong>, no 4 MB transmitidos. Y durante los primeros cinco segundos la tasa aumenta: cuando pasa un segundo más, el término que depende del tiempo crece en 2, así que la tasa sube 2 MB/s.</p>
+        <p id="prediccion-servidor"><strong>Antes de calcular:</strong> ¿entre el inicio y los 3 s se transmiten más o menos que los 12 MB del ejemplo a tasa constante? Justificá tu pronóstico sin hacer la cuenta del total.</p>
+        <p>Desde que arranca el reloj, la tasa supera los 4 MB/s; por eso usar la tasa inicial para los tres segundos daría una cantidad demasiado baja. En el otro extremo, a los 3 s la tasa es de 10 MB/s: al sustituir el tiempo, al 4 inicial le sumás dos veces 3. Usar solo esa tasa para los tres segundos daría demasiado, porque antes la transmisión era más lenta.</p>
+
+        <h3 id="aproximar-con-rectangulos">Sumá aportes de tramos cortos</h3>
+        <p>Dividí los primeros 3 s en tres tramos de 1 s. En cada tramo, usá la tasa del comienzo como si se mantuviera hasta el final. En el gráfico, cada aporte estimado es un rectángulo: su altura es una tasa en MB/s y su base es una duración en segundos. No estamos suponiendo que el servidor cambia a saltos: los escalones son nuestra aproximación.</p>
+        <figure id="figura-servidor">
+          <svg viewBox="0 0 360 224" width="100%" role="img" aria-labelledby="servidor-titulo servidor-descripcion" focusable="false">
+            <title id="servidor-titulo">Tasa de transmisión durante los primeros tres segundos</title>
+            <desc id="servidor-descripcion">El tiempo va de cero a tres segundos en el eje horizontal. La recta sube de cuatro a diez megabytes por segundo. Debajo hay tres rectángulos de un segundo de ancho y alturas cuatro, seis y ocho. La zona bajo la recta hasta el eje horizontal forma un trapecio.</desc>
+            <!-- x = 52 + 84t; y = 176 − 13·v. -->
+            <path d="M52 176V124L304 46V176Z" fill="var(--accent)" fill-opacity=".13"/>
+            <path d="M52 176V124H136V176Z M136 176V98H220V176Z M220 176V72H304V176Z" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M52 124L304 46" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M46 176H324 M52 183V32 M47 124H52 M47 98H52 M47 72H52 M47 46H52 M136 176V182 M220 176V182 M304 176V182" fill="none" stroke="currentColor"/>
+            <g fill="currentColor" font-size="14">
+              <text x="9" y="22">Tasa (MB/s)</text>
+              <text x="41" y="129" text-anchor="end">4</text>
+              <text x="41" y="103" text-anchor="end">6</text>
+              <text x="41" y="77" text-anchor="end">8</text>
+              <text x="41" y="51" text-anchor="end">10</text>
+              <text x="52" y="198" text-anchor="middle">0</text>
+              <text x="136" y="198" text-anchor="middle">1</text>
+              <text x="220" y="198" text-anchor="middle">2</text>
+              <text x="304" y="198" text-anchor="middle">3</text>
+              <text x="324" y="217" text-anchor="end">Tiempo (s)</text>
+            </g>
+          </svg>
+          <figcaption>La recta muestra la tasa real: pasa de 4 a 10 MB/s. Cada rectángulo mide 1 s de ancho y toma la tasa de su extremo izquierdo (4, 6 y 8 MB/s). Los tres quedan debajo de la recta: al sumarlos falta la parte que va de los escalones a la recta.</figcaption>
+        </figure>
+        <p>Los aportes estimados son 4, 6 y 8 MB porque cada tramo dura 1 s: suman 18 MB. Si usás las tasas de los extremos derechos (6, 8 y 10 MB/s), en cambio, los rectángulos quedan por encima y suman 24 MB. Como la tasa crece, en cada tramo la tasa real está entre esas dos alturas. Así, el total verdadero queda entre 18 y 24 MB.</p>
+
+        <h3 id="actividad-medio-segundo">Probá con tramos de medio segundo</h3>
+        <p>Partí en dos cada uno de los tramos anteriores. En el primer par, las alturas de los extremos izquierdos son 4 y 5 MB/s. Multiplicá cada una por medio segundo y repetí con los otros dos pares. ¿La suma por la izquierda queda más cerca del total? Pensá también qué pasa con la estimación por la derecha antes de recalcularla.</p>
+        <details id="pista-medio-segundo">
+          <summary class="notebook-disclosure-accent">Ver una pista para completar las alturas</summary>
+          <p>De un extremo al siguiente pasan 0,5 s. La tasa sube 1 MB/s en ese tiempo: duplicá medio para verlo en el modelo. Para la estimación por la derecha, empezá con 5 MB/s y terminá con 10 MB/s.</p>
+        </details>
+        <details id="solucion-medio-segundo">
+          <summary class="notebook-disclosure-accent">Comprobar las dos estimaciones</summary>
+          <p>Por la izquierda, sumá las tasas de 4 a 9 MB/s: dan 39 MB/s. Por la derecha, las de 5 a 10 MB/s suman 45 MB/s. Como cada rectángulo dura 0,5 s, los totales son 19,5 MB y 22,5 MB, respectivamente. El total real sigue encerrado, pero ahora las dos estimaciones difieren en 3 MB, no en 6 MB.</p>
+        </details>
+        <p>Al achicar los tramos, la tasa de este modelo cambia menos dentro de cada uno. Así los rectángulos inferiores dejan menos espacio vacío y los superiores agregan menos de más. Si volvés a partir por la mitad, la diferencia de alturas se reduce a la mitad en cada pedacito, mientras que el ancho total sigue siendo el mismo. Por eso la diferencia entre las dos estimaciones vuelve a reducirse a la mitad.</p>
+
+        <h3 id="ejemplo-trapecio">El valor exacto, sin sumar más rectángulos</h3>
+        <p>Como el borde superior es una recta, la región bajo ella es un <strong>trapecio</strong>. Los lados paralelos son verticales: miden 4 y 10 MB/s y están separados por 3 s. Para entender la fórmula, imaginá dos trapecios iguales: girá uno media vuelta y encajalo con el otro por el lado inclinado. Juntos forman un rectángulo de 3 s de ancho con los dos lados verticales apilados. Entonces el trapecio solo tiene la mitad de ese producto:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Acumulación exacta como área de un trapecio">
+          <math display="block" data-speech="Cuatro más diez megabytes por segundo, dividido por dos, por tres segundos, da veintiún megabytes"><mrow><mfrac><mrow><mn>4</mn><mtext> MB/s</mtext><mo>+</mo><mn>10</mn><mtext> MB/s</mtext></mrow><mn>2</mn></mfrac><mo>×</mo><mn>3</mn><mtext> s</mtext><mo>=</mo><mn>21</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p><strong>Entre el inicio y los 3 s se transmiten 21 MB.</strong> Es un total para todo el intervalo, no una velocidad que se mida al final. La cuenta equivale a usar 7 MB/s como tasa media de esos tres segundos; tomar el promedio de las dos tasas de los extremos da el valor exacto acá porque el gráfico es recto, no para cualquier tasa variable.</p>
+        <p>Lo que acabás de calcular se llama <strong>integral definida</strong>: un valor de acumulación neta entre dos instantes. En este caso, como la tasa es positiva, todos los aportes suman y la acumulación coincide con el área geométrica. Se escribe así:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Notación de la integral definida de la tasa">
+          <math display="block" data-speech="La integral desde el segundo cero hasta el segundo tres de la tasa de transmisión, respecto del tiempo, da veintiún megabytes"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>21</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p>El 0 y el 3 indican dónde empieza y termina la acumulación; el diferencial de tiempo indica que los anchos se miden en segundos. Más adelante, en <a href="#rectangulo-a-integral">Del rectángulo a la integral</a>, vas a volver sobre esta notación y qué hacer si el borde no es recto.</p>
+        <section class="notebook-note">
+          <h3>Chequeá la unidad antes de responder</h3>
+          <p>En este ejercicio del TP4, MB/s son <strong>megabytes por segundo</strong>. En EVA2 se usan Mbps, <strong>megabits por segundo</strong>. Un byte contiene ocho bits: con prefijos decimales equivalentes, 1 MB/s equivale a 8 Mbps. Si multiplicás una tasa en Mbps por segundos, obtenés megabits, no megabytes. La unidad también te ayuda a descubrir si respondiste por una tasa, por un tiempo o por una cantidad.</p>
+        </section>
+      </article>
+      <article id="reconstruir">
+        <h2>2. Reconstruir una función</h2>
+        <p>Ya sabés cuánto transmitió el servidor en un intervalo. Ahora cambiá la pregunta: ¿qué función mostraría, en cualquier instante, la cantidad de datos que registra un contador?</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Qué función pudo haber producido esta derivada?</p>
+        </section>
+
+        <h3 id="familia-de-primitivas">Mismas pendientes, distintos valores</h3>
+        <p>Imaginá dos contadores que registran la misma transmisión. Uno parte de cero; el otro ya tenía un valor guardado. Ambos aumentan lo mismo en cualquier intervalo, pero el segundo siempre queda por encima del primero por esa cantidad inicial. Si dibujás los dos gráficos, uno es el otro desplazado verticalmente: a cada instante las tangentes tienen la misma pendiente, aunque los valores del contador sean distintos.</p>
+        <p>Si una función es continua en el intervalo y su derivada coincide con la tasa que te dieron en cada punto interior, esa función es una <strong>primitiva</strong> o <strong>antiderivada</strong> de la tasa en ese tramo. Buscar primitivas es integrar en el sentido inverso a derivar: ya no partís del contador para leer su ritmo de cambio; partís del ritmo para reconstruir el contador.</p>
+        <p>A una primitiva le podés sumar cualquier constante: esa suma cambia todos sus valores por igual pero, al derivar, la constante aporta cero. Y en un mismo intervalo no hay otra forma de que dos funciones tengan la misma derivada: al restarlas, la diferencia tiene derivada cero en todas partes del interior y por eso es constante en el intervalo. La derivada conserva las pendientes, pero no te dice a qué altura estaba el gráfico.</p>
+
+        <section id="familia-y-condicion-inicial">
+          <h3>Mové la constante y mirá qué cambia</h3>
+          <p>El gráfico muestra el contador <math data-speech="La lectura del contador es cuatro te más te al cuadrado más una constante ce"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math> entre 0 y 5 s. Al cambiar la constante, la curva entera sube o baja: la lectura inicial del contador pasa a ser exactamente <var>C</var>, pero la pendiente en cada instante sigue siendo <math data-speech="Cuatro más dos te megabytes por segundo"><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math>. La recta punteada es la tangente en el segundo 2: se desplaza con la curva y conserva su inclinación.</p>
+          <figure id="figura-familia-interactiva">
+            <svg viewBox="0 0 360 220" width="100%" role="img" aria-labelledby="familia-titulo familia-desc" focusable="false">
+              <title id="familia-titulo">Familia de primitivas del contador del servidor</title>
+              <desc id="familia-desc">El tiempo va de cero a cinco segundos en el eje horizontal y la lectura del contador, en megabytes, en el vertical. La curva arranca en la lectura inicial y llega 45 megabytes más arriba a los cinco segundos. Una recta punteada toca la curva en el segundo dos y mantiene su inclinación cuando la curva se desplaza.</desc>
+              <!-- x = 48 + 56t; y = 165 − 3·D. -->
+              <path d="M42 165H330 M48 171V16 M42 105H48 M42 45H48 M48 165V170 M104 165V171 M160 165V170 M216 165V171 M272 165V170 M328 165V171" fill="none" stroke="currentColor"/>
+              <g id="primitivas-objetivo">
+                <path d="M40 165H62" fill="none" stroke="var(--accent)" stroke-width="3"/>
+              </g>
+              <g id="primitivas-grafico">
+                <path d="M48 165L62 161.81L76 158.25L90 154.31L104 150L118 145.31L132 140.25L146 134.81L160 129L174 122.81L188 116.25L202 109.31L216 102L230 94.31L244 86.25L258 77.81L272 69L286 59.81L300 50.25L314 40.31L328 30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M104 153L216 105" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <circle cx="160" cy="129" r="3.5" fill="currentColor"/>
+              </g>
+              <g fill="currentColor" font-size="14">
+                <text x="9" y="20">Contador (MB)</text>
+                <text x="37" y="170" text-anchor="end">0</text>
+                <text x="37" y="110" text-anchor="end">20</text>
+                <text x="37" y="50" text-anchor="end">40</text>
+                <text x="48" y="196" text-anchor="middle">0</text>
+                <text x="160" y="196" text-anchor="middle">2</text>
+                <text x="272" y="196" text-anchor="middle">4</text>
+                <text x="328" y="196" text-anchor="middle">5</text>
+                <text x="330" y="214" text-anchor="end">Tiempo (s)</text>
+              </g>
+            </svg>
+            <figcaption>La curva arranca en la lectura inicial y a los 5 s marca 45 MB más. La marca gruesa de la izquierda señala la lectura inicial pedida: cuando coincide con el arranque de la curva, la condición se cumple.</figcaption>
+          </figure>
+          <div id="primitivas-controles" class="notebook-actions" hidden>
+            <label for="primitivas-constante">Constante C, en megabytes <input type="range" id="primitivas-constante" min="-8" max="8" step="1" value="0"></label>
+            <label for="primitivas-condicion">Lectura inicial pedida <select id="primitivas-condicion"><option value="0">0 MB</option><option value="8">8 MB</option></select></label>
+          </div>
+          <p id="primitivas-estado" class="notebook-status" role="status">Sin el control interactivo, la figura muestra la familia con C igual a cero: el contador arranca en 0 MB y a los 5 s marca 45 MB.</p>
+        </section>
+
+        <h3 id="ejemplo-reconstruir-servidor">Reconstruí el contador del servidor</h3>
+        <p><strong>Elaboración sobre el modelo del TP4.</strong> Llamemos <var>D</var> a la cantidad que muestra el contador, en MB. Queremos que su derivada sea la tasa del ejercicio y que el contador mida lo transmitido <em>desde el inicio</em>.</p>
+        <ol>
+          <li><strong>Buscá términos que den la tasa al derivar.</strong> La tasa tiene un 4 fijo y un término que es el doble del tiempo. Para conseguir el 4, usá cuatro veces el tiempo: su pendiente es 4. Para conseguir el doble del tiempo, usá el tiempo al cuadrado: al derivar, el exponente 2 pasa a multiplicar y queda una sola potencia del tiempo. Juntá ambos aportes porque la derivada de una suma es la suma de las derivadas.</li>
+          <li><strong>Escribí la familia completa.</strong> En la siguiente <strong>integral indefinida</strong> no hay extremos: no estamos calculando un número para un tramo. La letra <var>C</var> es la <strong>constante de integración</strong> y acá se mide en MB.
+            <div class="notebook-scroll" tabindex="0" role="region" aria-label="Familia de primitivas para la tasa del servidor">
+              <math display="block" data-speech="La familia de primitivas de la tasa, cuatro más dos te, es cuatro te más te al cuadrado más una constante ce"><mrow><mo>∫</mo><mo>(</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math>
+            </div>
+          </li>
+          <li><strong>Elegí una función con el dato inicial.</strong> Como queremos contar solo lo que se transmite desde el arranque, <math data-speech="El contador marca cero megabytes al inicio"><mrow><mi>D</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mtext> MB</mtext></mrow></math>. Al reemplazar el tiempo por cero, los dos términos que dependen del tiempo se anulan y solo queda <var>C</var>. Para que el contador arranque en cero, elegí <var>C</var> igual a cero. Así queda <math data-speech="La cantidad transmitida desde el inicio es cuatro te más te al cuadrado, en megabytes"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>, dentro de los primeros 5 s del modelo.</li>
+          <li><strong>Comprobá las dos cosas.</strong> Al derivar, el primer término da 4 y el cuadrado da el doble del tiempo: recuperás la tasa dada. Y al evaluar al inicio obtenés cero, tal como pedía el significado del contador. A los 3 s, el primer término aporta 12 MB y el segundo 9 MB: vuelven a dar los 21 MB que encontraste con el trapecio.</li>
+        </ol>
+
+        <h3 id="actividad-contador-inicial">Probá con un contador que ya marcaba 8 MB</h3>
+        <p>Esta es una variante para practicar, no un inciso del TP4. Usá la misma familia y cambiá solo la condición inicial. ¿Cuánto marca el contador en el segundo 3? ¿Cuántos megabytes <em>nuevos</em> fueron transmitidos? Anotá por separado el valor final y el cambio; verificá que la nueva función todavía tenga la misma derivada.</p>
+        <details id="pista-contador-inicial">
+          <summary class="notebook-disclosure-accent">Ver cómo usar el dato inicial</summary>
+          <p>En el instante cero solo sobrevive el término constante. Elegilo para que la lectura inicial sea 8 MB. Para obtener el cambio, preguntate qué parte del valor final ya estaba antes de la transmisión.</p>
+        </details>
+        <details id="solucion-contador-inicial">
+          <summary class="notebook-disclosure-accent">Comprobar la función y las dos cantidades</summary>
+          <p><math data-speech="La lectura del contador es cuatro te más te al cuadrado más ocho, en megabytes"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn></mrow></math>. Al derivar, el 8 desaparece y queda la tasa original. El contador marca 29 MB a los 3 s porque a los 21 MB nuevos se suman los 8 MB iniciales. Si restás esos 8 MB de la lectura final, recuperás la misma acumulación: 21 MB.</p>
+        </details>
+
+        <h3 id="puente-diciembre">Antes de llevar esta idea a diciembre</h3>
+        <p>Si seguís la planificación, este capítulo desarrolla el encuentro 10 (Primitivas) y el anterior adelanta el 11 (Acumulación). Los encuentros 2 al 12 son esquemas de planificación, no clases ya desarrolladas.</p>
+        <ul>
+          <li><a href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">Frenado de una moto</a>: si te dan aceleración, primero identificá qué magnitud tiene esa derivada. ¿Qué dato te permite fijar su valor al inicio?</li>
+          <li><a href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">Crecimiento de una colonia bacterial</a>: separá la tasa en bacterias por hora, el aumento durante un intervalo y la población al final. ¿Cuál de esos resultados depende de cuántas bacterias había al comienzo?</li>
+          <li><a href="../material/texto/examen-simulacro.html#helicoptero">Comparación de helicópteros</a>: un modelo da la altura y el otro da la velocidad de ascenso. Antes de comparar alturas, preguntate qué te falta para pasar de la velocidad a una altura concreta.</li>
+        </ul>
+      </article>
+      <article id="reglas">
+        <h2>3. Elegir una regla de integración</h2>
+        <p>Las primitivas no se adivinan: se proponen y se comprueban derivando. Acá vas a construir, a partir de las reglas de derivación que ya conocés, las reglas que pide el trabajo práctico.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo encontramos una primitiva según la estructura de la función?</p>
+        </section>
+
+        <p>Este capítulo desarrolla el encuentro 10 (Primitivas); el siguiente, el encuentro 11 (Acumulación). Los encuentros 2 a 12 son esquemas de planificación, no clases ya desarrolladas.</p>
+        <h3 id="potencias-y-constantes">Empezá por una pendiente conocida</h3>
+        <p>Una tasa te dice cómo cambia una función, pero no dónde empieza. Como viste en la <a href="#familia-de-primitivas">familia de primitivas</a>, primero buscá <em>una</em> función cuya derivada dé la tasa. Después sumale una constante <var>C</var>: desplaza la función sin cambiar sus pendientes.</p>
+        <p><strong>Si la tasa es constante</strong>, buscá una recta. Si por cada unidad que avanza <var>x</var> el valor cambia <var>k</var> unidades, la pendiente es <var>k</var>. Comprobalo: al derivar <math data-speech="Ka por equis"><mrow><mi>k</mi><mi>x</mi></mrow></math> queda <var>k</var> y al derivar la constante de integración da cero.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Integral de una constante">
+          <math display="block" data-speech="La familia de primitivas de la constante ka es ka por equis más ce"><mrow><mrow><mo>∫</mo><mi>k</mi><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>
+        </div>
+        <p><strong>Si la tasa es una potencia</strong>, usá al revés la regla de Derivadas: al derivar, el exponente baja en uno y el exponente original aparece como factor. Para recuperar un cuadrado, probá con un cubo: su derivada da tres veces el cuadrado. Si querés el cuadrado solo, dividí el cubo por tres; al derivar, los dos tres se cancelan. Para un exponente <var>n</var>, aumentalo en uno y compensá el factor dividiendo por el exponente nuevo:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla de la potencia">
+          <math display="block" data-speech="La familia de primitivas de equis elevado a ene es equis elevado a ene más uno, dividido por ene más uno, más ce; ene no puede ser menos uno"><mrow><mrow><mo>∫</mo><msup><mi>x</mi><mi>n</mi></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mo>,</mo><mi>n</mi><mo>≠</mo><mo>−</mo><mn>1</mn></mrow></math>
+        </div>
+        <p>Comprobá: al derivar baja el factor <math data-speech="Ene más uno"><mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mrow></math>, queda el exponente <var>n</var> y el denominador cancela ese factor. Usá la regla en un intervalo donde las potencias y la derivada tengan sentido.</p>
+
+        <h3 id="linealidad-de-primitivas">Si hay varios términos, separalos</h3>
+        <p>La derivada de una suma o resta se calcula término a término, y un factor constante se conserva al derivar. Al revés, buscá una primitiva de cada término y combinalas con los mismos signos y factores. Eso es la <strong>linealidad</strong>. Las constantes que pudieras sumar por separado se reúnen en un solo <var>C</var>.</p>
+        <p><strong>Ejemplo elaborado sobre el TP4, ej. 1.1.</strong> Para tres veces el cuadrado, elegí el cubo, que al derivarlo ya trae ese tres. Para restar dos veces la entrada, usá el opuesto del cuadrado: al derivarlo baja el dos, queda la potencia uno y se conserva el signo menos.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Primitivas del polinomio del TP4">
+          <math display="block" data-speech="La familia de primitivas de tres equis al cuadrado menos dos equis es equis al cubo menos equis al cuadrado, más ce"><mrow><mrow><mo>∫</mo><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math>
+        </div>
+        <p>Volvé a derivar la expresión completa y comparala término a término con lo que está bajo el signo de integral: <var>C</var> no agrega nada. En los ejercicios 1 y 2 del TP4 primero te piden encontrar las primitivas y después escribirlas con la notación de integral, como arriba.</p>
+
+        <h3 id="reciproco-y-dominio">Cuando la potencia no alcanza: el recíproco y el dominio</h3>
+        <p>El exponente de <math data-speech="Uno dividido por equis"><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow></math> es menos uno. Aumentarlo en uno da cero: no podés dividir por cero y derivar una constante tampoco te devuelve el recíproco. Usá otra regla: para entradas positivas, la derivada del logaritmo natural es el recíproco. Para entradas negativas, aplicá el logaritmo a la entrada cambiada de signo, que ahora es positiva. Al derivar por la regla de la cadena aparece menos uno por el recíproco de esa entrada cambiada de signo: los dos signos menos se cancelan.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Integral del recíproco">
+          <math display="block" data-speech="La familia de primitivas de uno sobre equis es el logaritmo natural del valor absoluto de equis más ce, en cada intervalo que no cruza cero"><mrow><mrow><mo>∫</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mi>ln</mi><mo>⁡</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>+</mo><mi>C</mi><mo>,</mo><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>
+        </div>
+        <p>El valor absoluto reúne los dos casos, pero no habilita el cero. Podés elegir la constante por separado a cada lado de cero. Compará tres estructuras del TP4:</p>
+        <ul>
+          <li><strong>Ej. 1.3:</strong> <math data-speech="Uno sobre equis al cubo, o equis a la menos tres"><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo>=</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math> excluye cero. Probá <math data-speech="Menos un medio por equis a la menos dos"><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math> en un intervalo que no cruce cero. Al derivar, menos dos por menos un medio da uno y queda la potencia menos tres.</li>
+          <li><strong>Ej. 1.5:</strong> <math data-speech="Equis elevado a menos un medio, el recíproco de la raíz cuadrada de equis"><mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msup><mo>=</mo><mfrac><mn>1</mn><msqrt><mi>x</mi></msqrt></mfrac></mrow></math> exige que la entrada sea estrictamente positiva: la raíz está en el denominador. Sumale uno al exponente y probá <math data-speech="Dos veces la raíz de equis"><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></math>. Al derivar, el medio cancela el dos y queda la potencia menos un medio.</li>
+          <li><strong>Ej. 2.3:</strong> <math data-speech="Raíz cuadrada de equis"><mrow><msqrt><mi>x</mi></msqrt></mrow></math> admite cero y entradas positivas. El exponente es un medio, así que probá <math data-speech="Dos tercios por equis a la tres medios"><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><msup><mi>x</mi><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow></math>. Al derivar en el interior, baja el factor tres medios, se cancela con dos tercios y queda la potencia un medio. La expresión también vale en cero; ahí solo podés acercarte por la derecha.</li>
+        </ul>
+        <p>En cada caso se mostró una primitiva. Para escribir la integral indefinida, agregá <var>C</var> a la expresión que comprobaste, en el intervalo que corresponda.</p>
+
+        <h3 id="exponenciales-y-trigonometricas">Elegí la función que devuelve la tasa</h3>
+        <p><strong>Exponencial.</strong> La exponencial de base <var>e</var> se deriva en sí misma. Si la entrada es <var>x</var>, proponé <math data-speech="E elevado a equis"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>: su derivada es exactamente la que buscabas y sumar <var>C</var> no la cambia. En el ej. 1.2 del TP4, usá esta regla para el término exponencial y la de potencias para el cuadrado.</p>
+        <p><strong>Seno y coseno.</strong> En radianes, la derivada del seno es el coseno. La derivada del coseno es el seno con signo menos. Por eso, para recuperar un coseno proponé un seno; para recuperar un seno proponé <em>menos</em> coseno: al derivarlo, los dos signos menos se cancelan. Si hay un signo delante de todo el término, como en el ej. 1.4, conservalo al combinar las primitivas. Derivá tu propuesta para comprobar el signo.</p>
+
+        <h3 id="compensar-factor-interno">Si cambia la entrada, compensá el factor</h3>
+        <p><strong>Ejemplo elaborado sobre el TP4, ej. 2.1.</strong> Buscá una primitiva de <math data-speech="Tres veces el seno de cuatro equis"><mrow><mn>3</mn><mi>sen</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></math>. Recuperá la <a href="../derivadas/index.html#cadena">regla de la cadena en Derivadas</a>: al derivar una composición, la derivada de la entrada interna multiplica a la de afuera.</p>
+        <ol>
+          <li><strong>Reconocé la estructura.</strong> Afuera hay un seno multiplicado por tres; adentro, cuatro veces la entrada.</li>
+          <li><strong>Proponé una primitiva.</strong> Empezá por el opuesto del coseno con la misma entrada interna.</li>
+          <li><strong>Derivala.</strong> Los signos menos se cancelan, pero derivar la entrada interna agrega un factor cuatro: <div class="notebook-scroll" tabindex="0" role="region" aria-label="Derivada de menos coseno de cuatro equis">
+                <math data-speech="Al derivar menos coseno de cuatro equis resulta cuatro veces el seno de cuatro equis"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mn>4</mn><mi>sen</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></math>
+              </div></li>
+          <li><strong>Identificá qué compensar.</strong> Apareció un cuatro y necesitás un tres. Dividí por cuatro para quedarte con un seno solo.</li>
+          <li><strong>Ajustá.</strong> Multiplicá por tres y sumá la constante de integración.</li>
+          <li><strong>Verificá.</strong> Al derivar la expresión ajustada, el factor tres cuartos multiplica al cuatro que viene de adentro: queda exactamente tres veces el seno de cuatro equis.</li>
+        </ol>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Primitivas del seno con entrada cuatro equis">
+          <math display="block" data-speech="La integral indefinida de tres veces el seno de cuatro equis es menos tres cuartos por el coseno de cuatro equis, más ce"><mrow><mrow><mo>∫</mo><mrow><mn>3</mn><mi>sen</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>+</mo><mi>C</mi></mrow></math>
+        </div>
+        <p>Si la entrada interna es <math data-speech="A por equis más be"><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math>, su derivada es la constante <var>a</var>. Proponé la primitiva de la función de afuera con la <em>misma</em> entrada y dividí por <var>a</var> si no es cero: al derivar reaparece ese factor y se cancela. Si <var>a</var> es cero y la expresión está definida, toda la tasa es constante. En el ej. 5 del TP4 vas a usar este razonamiento con un coseno cuya entrada multiplica el tiempo por pi sobre cuatro. En los ejs. 3 y 6 vas a compensar factores negativos en entradas exponenciales.</p>
+
+        <h3 id="actividad-compensar-exponencial">Probá con una exponencial: anticipá el factor</h3>
+        <p><strong>Ayuda para el TP4, ej. 2.2.</strong> Para <math data-speech="E elevado a seis equis"><mrow><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup></mrow></math>, dejá intacto el exponente y proponé la misma exponencial. Derivala y anotá el factor que aparece. ¿Por qué número tenés que dividir para que desaparezca? Escribí la integral con <var>C</var> y derivá tu respuesta. Repetí con la exponencial del ej. 2.5: ¿qué cambia cuando la entrada interna es el opuesto de <var>x</var>?</p>
+        <details id="pista-compensar-exponencial">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre el factor</summary>
+          <p>Derivá primero lo de afuera: la exponencial se conserva. Ahora multiplicá por la derivada de la entrada interna. Para la primera es seis; para la segunda es menos uno.</p>
+        </details>
+        <details id="solucion-compensar-exponencial">
+          <summary class="notebook-disclosure-accent">Comprobar las dos primitivas</summary>
+          <p>Para la primera, <math data-speech="La integral indefinida de e a la seis equis es un sexto por e a la seis equis, más ce"><mrow><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><msup><mi>e</mi><mrow><mn>6</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>: al derivar, un sexto por seis da uno. Para la segunda, <math data-speech="La integral indefinida de e a la menos equis es menos e a la menos equis, más ce"><mrow><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mo>=</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>: el menos de afuera multiplica al menos uno que viene de adentro y queda signo positivo.</p>
+        </details>
+        <p id="practica-combinar-reglas"><strong>Probá sin un camino dado.</strong> En el ej. 2.4 del TP4 hay un seno y un coseno con entradas distintas. Antes de escribir la integral, decidí qué signo y qué factor necesita cada término. Derivá término a término: si uno no coincide con el original, revisá por separado el signo de la derivada de afuera y el factor que llega de adentro.</p>
+      </article>
+      <article id="rectangulo-a-integral">
+        <h2>4. Del rectángulo a la integral</h2>
+        <p>Cuando la tasa cambia, sumar rectángulos cada vez más finos se acerca a la acumulación exacta. Ese límite es la integral definida, y el teorema fundamental explica por qué una primitiva permite calcularla.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo podemos sumar una cantidad de aportes cada vez más pequeños?</p>
+        </section>
+
+        <h3 id="particion-y-rectangulos">Partí el tiempo y calculá aportes</h3>
+        <p>Volvé al <a href="#ejemplo-tp4-tasa-variable">servidor del ej. 4 del TP4</a>. La tasa es <math data-speech="La tasa del servidor es cuatro más dos te, en megabytes por segundo"><mrow><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></mrow></math> en MB/s. El modelo vale desde cero hasta cinco segundos, pero queremos saber cuánto se transmitió en los primeros tres.</p>
+        <p>Una <strong>partición</strong> es una lista ordenada de cortes que empieza y termina en los extremos del intervalo. Si llamás <math data-speech="Te sub cero, te sub uno, y así hasta te sub ene"><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub></mrow></math> a los cortes, hay <var>n</var> tramos. El ancho <math data-speech="Delta te sub i: duración del tramo i, de te sub i menos uno a te sub i"><mrow><msub><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>i</mi></msub><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math> es la diferencia entre dos cortes consecutivos. Los anchos no tienen por qué ser iguales; usar tramos iguales facilita las cuentas.</p>
+        <p>En cada tramo elegí un instante y usá su tasa como altura del rectángulo. Multiplicá por el ancho: es el aporte que habría si esa tasa no cambiara durante el tramo. Las unidades muestran qué estás estimando: <strong>MB/s por segundos da MB</strong>, no MB/s. Con el mismo razonamiento, en el ej. 5 del TP4, W por segundos da J; en el ej. 6, kB/s por segundos da kB.</p>
+        <p>En <a href="#aproximar-con-rectangulos">la primera estimación</a> usaste tramos de un segundo. Para esta tasa creciente, la izquierda de cada tramo da la altura más baja y la derecha, la más alta. Así obtenés una estimación <strong>por defecto</strong> y otra <strong>por exceso</strong>. Si una tasa baja, los extremos intercambian su papel; si sube y baja dentro de un tramo, buscá el mínimo y máximo en todo el tramo, no solo en sus extremos.</p>
+        <figure id="figura-brecha-rectangulos">
+          <svg viewBox="0 0 360 208" width="100%" role="img" aria-labelledby="brecha-rectangulos-titulo brecha-rectangulos-desc" focusable="false">
+            <title id="brecha-rectangulos-titulo">Estimaciones por defecto y por exceso con tramos de medio segundo</title>
+            <desc id="brecha-rectangulos-desc">La recta sube de cuatro a diez megabytes por segundo entre cero y tres segundos. Hay seis tramos de medio segundo. En cada tramo un escalón continuo toma la tasa de la izquierda y queda debajo de la recta; un escalón discontinuo toma la de la derecha y queda encima. La franja entre escalones atraviesa la recta.</desc>
+            <!-- x = 48 + 84t; y = 160 − 11·v. -->
+            <path d="M48 116H90V105H132V94H174V83H216V72H258V61H300V50H258V61H216V72H174V83H132V94H90V105H48Z" fill="var(--accent)" fill-opacity=".25"/>
+            <path d="M90 160V116 M132 160V105 M174 160V94 M216 160V83 M258 160V72 M300 160V61" fill="none" stroke="var(--accent)" stroke-width="1"/>
+            <path d="M48 116H90V105H132V94H174V83H216V72H258V61H300" fill="none" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M48 105H90V94H132V83H174V72H216V61H258V50H300" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M48 116L300 50" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M42 160H322 M48 166V34 M42 116H48 M42 50H48 M90 160V165 M132 160V166 M174 160V165 M216 160V166 M258 160V165 M300 160V166" fill="none" stroke="currentColor"/>
+            <g fill="currentColor" font-size="14">
+              <text x="9" y="22">Tasa (MB/s)</text>
+              <text x="37" y="121" text-anchor="end">4</text>
+              <text x="37" y="55" text-anchor="end">10</text>
+              <text x="48" y="183" text-anchor="middle">0</text>
+              <text x="132" y="183" text-anchor="middle">1</text>
+              <text x="216" y="183" text-anchor="middle">2</text>
+              <text x="300" y="183" text-anchor="middle">3</text>
+              <text x="324" y="202" text-anchor="end">Tiempo (s)</text>
+            </g>
+          </svg>
+          <figcaption>En cada medio segundo, el escalón continuo usa la tasa de la izquierda y el discontinuo la de la derecha. La recta queda entre los dos. El escalón de abajo da 19,5 MB en total y el de arriba da 22,5 MB. La franja sombreada entre ambos representa la diferencia de 3 MB, no toda la cantidad transmitida.</figcaption>
+        </figure>
+
+        <section id="aproximaciones-con-rectangulos">
+          <h3>Cambiá la cantidad de tramos</h3>
+          <p>Con este control modificás cuántas subdivisiones usás entre 0 y 3 s. La escalera continua toma la tasa del extremo izquierdo de cada tramo (estimación por defecto) y la punteada toma la del extremo derecho (por exceso). Con 3 tramos obtenés 18 MB y 24 MB; con 6 tramos, 19,5 MB y 22,5 MB; con 30 tramos, 20,7 MB y 21,3 MB. La brecha entre las dos estimaciones es <math data-speech="Dieciocho megabytes dividido por la cantidad de tramos"><mrow><mfrac><mn>18</mn><mi>n</mi></mfrac><mtext> MB</mtext></mrow></math>: se reduce a la mitad cada vez que duplicás los tramos, y el valor exacto de 21 MB queda siempre en el medio.</p>
+          <figure id="figura-rectangulos-interactiva">
+            <svg viewBox="0 0 360 208" width="100%" role="img" aria-labelledby="rectangulos-titulo rectangulos-desc" focusable="false">
+              <title id="rectangulos-titulo">Aproximaciones por defecto y por exceso con una cantidad variable de tramos</title>
+              <desc id="rectangulos-desc">La recta de la tasa sube de cuatro a diez megabytes por segundo entre cero y tres segundos. Debajo, una escalera continua usa la tasa del extremo izquierdo de cada tramo; encima, una escalera punteada usa la del extremo derecho. La cantidad de tramos cambia con el control.</desc>
+              <!-- x = 48 + 84t; y = 160 − 11·v. -->
+              <path d="M42 160H322 M48 166V34 M42 116H48 M42 50H48 M48 160V165 M132 160V166 M216 160V165 M300 160V166" fill="none" stroke="currentColor"/>
+              <path id="rectangulos-cortes" d="M132 160V116 M216 160V94 M300 160V72" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path id="rectangulos-defecto" d="M48 116H132 M132 94H216 M216 72H300" fill="none" stroke="var(--accent)" stroke-width="2"/>
+              <path id="rectangulos-exceso" d="M48 94H132 M132 72H216 M216 50H300" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
+              <path d="M48 116L300 50" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <g fill="currentColor" font-size="14">
+                <text x="9" y="22">Tasa (MB/s)</text>
+                <text x="37" y="121" text-anchor="end">4</text>
+                <text x="37" y="55" text-anchor="end">10</text>
+                <text x="48" y="183" text-anchor="middle">0</text>
+                <text x="132" y="183" text-anchor="middle">1</text>
+                <text x="216" y="183" text-anchor="middle">2</text>
+                <text x="300" y="183" text-anchor="middle">3</text>
+                <text x="324" y="202" text-anchor="end">Tiempo (s)</text>
+              </g>
+            </svg>
+            <figcaption>La escalera continua queda debajo de la recta y la punteada encima: el valor exacto está entre ambas. Al aumentar los tramos, las dos escaleras se pegan a la recta.</figcaption>
+          </figure>
+          <div id="rectangulos-controles" class="notebook-actions" hidden>
+            <label for="rectangulos-subdivisiones">Cantidad de tramos <input type="range" id="rectangulos-subdivisiones" min="1" max="30" step="1" value="3"></label>
+          </div>
+          <p id="rectangulos-estado" class="notebook-status" role="status">Sin el control interactivo, la figura muestra 3 tramos: por defecto 18 megabytes, por exceso 24 megabytes y 21 megabytes exactos.</p>
+        </section>
+
+        <h3 id="sumas-de-riemann">¿Qué pasa si seguís afinando los tramos?</h3>
+        <p>Sumar los productos de tasa por duración da una <strong>suma de Riemann</strong>. Cada tramo aporta un producto. No tenés obligación de muestrear en un extremo: podés elegir cualquier instante dentro del tramo. Si llamás <math data-speech="Te estrella sub i: instante elegido en el tramo i"><mrow><msub><msup><mi>t</mi><mo>*</mo></msup><mi>i</mi></msub></mrow></math> a ese instante y <var>f</var> a la tasa, el aporte es <math data-speech="Tasa en el instante elegido, multiplicada por la duración del tramo"><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msub><msup><mi>t</mi><mo>*</mo></msup><mi>i</mi></msub><mo>)</mo></mrow></mrow><mo>⋅</mo><msub><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>i</mi></msub></mrow></math>. La letra sigma indica que repetís el producto desde el primer tramo hasta el último:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Suma de aportes por tramos">
+          <math display="block" data-speech="Sumá, desde el tramo uno hasta el tramo ene, la tasa elegida en cada tramo por la duración de ese tramo"><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi>f</mi><mrow><mo>(</mo><msub><msup><mi>t</mi><mo>*</mo></msup><mi>i</mi></msub><mo>)</mo></mrow></mrow><mo>⋅</mo><msub><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>i</mi></msub></mrow></math>
+        </div>
+        <p>Para el servidor, la brecha entre estimaciones con tres tramos era de 6 MB; con seis tramos bajó a 3 MB. Al partir cada tramo por la mitad, la diferencia entre la tasa más alta y la más baja en cada nuevo tramo también se parte por la mitad, porque la tasa crece a ritmo constante. Como la suma de los anchos sigue siendo de tres segundos, la brecha total se reduce a la mitad. Y una suma con instantes elegidos en medio de los tramos queda entre las mismas dos estimaciones.</p>
+        <p>El paso importante no es solo tener más cortes: es hacer que <strong>hasta el tramo más ancho</strong> se vuelva pequeño. Para una tasa continua en un intervalo cerrado, la tasa varía cada vez menos dentro de esos tramos. Las sumas por defecto y por exceso se acercan al mismo número y encierran a las demás. Ese valor al que se acercan es el <strong>límite</strong> de las sumas, no una nueva estimación con un número fijo de rectángulos.</p>
+
+        <h3 id="leer-integral-definida">Leé la integral como una suma que llega a un límite</h3>
+        <p>Ese límite se escribe como una <strong>integral definida</strong>. En el eje del tiempo, se lee así:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Notación de la integral definida">
+          <math display="block" data-speech="Integral desde a hasta be de la tasa efe de te, respecto del tiempo te"><mrow><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <ul>
+          <li><var>a</var> y <var>b</var> son los límites de integración: acá, de qué instante a qué instante sumás.</li>
+          <li>El signo de integral indica la suma llevada al límite; la función que aparece a su derecha es el <strong>integrando</strong>, la tasa que aporta las alturas.</li>
+          <li><math data-speech="Diferencial de te: la variable que se divide en tramos es el tiempo"><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></math> indica respecto de qué variable integrás. En las sumas, a cada altura la multiplicabas por un ancho de tiempo.</li>
+        </ul>
+        <p>Con extremos fijos, el resultado es un <strong>número</strong> con la unidad de la acumulación. Es una acumulación <em>neta</em>: las tasas positivas suman y las negativas restan. La del servidor es positiva en todo el intervalo, por eso coincide con la cantidad de datos transmitida y con el <a href="#ejemplo-trapecio">área del trapecio</a> que ya calculaste.</p>
+
+        <h3 id="teorema-fundamental">Si movés el extremo, la integral se vuelve una función</h3>
+        <p>Ahora no fijes el final en tres segundos. Llamá <var>A</var> a la cantidad transmitida desde el inicio hasta el instante <var>t</var>. En la fórmula, <var>u</var> nombra los instantes que recorrés al sumar; <var>t</var> dice dónde parás:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Función de acumulación del servidor">
+          <math display="block" data-speech="A de te acumula la tasa desde cero hasta el instante te, con te entre cero y cinco segundos"><mrow><mrow><mi>A</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mi>v</mi><mrow><mo>(</mo><mi>u</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>u</mi></mrow><mo>,</mo><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>
+        </div>
+        <p>Al mover un poquito el extremo superior, el cambio de <var>A</var> es lo acumulado en ese pedacito extra. Dividilo por la duración del pedacito: da la <em>tasa media</em> en ese tramo. Esa tasa queda entre la mínima y la máxima del tramo. Como la tasa es continua, ambas se acercan a la tasa en el instante <var>t</var> cuando el ancho tiende a cero. Desde la izquierda pasa lo mismo si comparás lo acumulado en el tramo anterior con su duración. Entonces la derivada de <var>A</var> en un instante interior es precisamente la tasa original. Esa es la idea del <strong>teorema fundamental del cálculo</strong>: acumular una tasa continua desde un inicio fijo produce una primitiva de esa tasa.</p>
+        <p>Esto conecta con <a href="#ejemplo-reconstruir-servidor">la reconstrucción del contador</a>. Si <var>F</var> es cualquier primitiva, <var>A</var> y <var>F</var> tienen la misma derivada. Su diferencia tiene pendiente cero, así que es constante. Como al inicio todavía no se acumuló nada en <var>A</var>, esa constante se ajusta restándole a <var>F</var> su valor inicial.</p>
+
+        <h3 id="regla-de-barrow">Regla de Barrow: final menos inicial</h3>
+        <p>Para una tasa continua entre <var>a</var> y <var>b</var>, elegí cualquier primitiva <var>F</var> de la tasa. La acumulación desde <var>a</var> hasta <var>b</var> es cuánto cambia esa primitiva entre ambos extremos:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla de Barrow">
+          <math display="block" data-speech="Integral de la tasa efe entre a y be: primitiva evaluada en be menos primitiva evaluada en a"><mrow><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow></mrow></math>
+        </div>
+        <p><strong>Ejemplo elaborado sobre el TP4, ej. 4.3.</strong> Elegí <math data-speech="Efe de te es cuatro te más te al cuadrado"><mrow><mrow><mi>F</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mrow></math>, con valores en MB. Al derivar, el primer término da cuatro y el segundo da dos veces el tiempo: obtenés la tasa en MB/s. Evaluá la primitiva en el final y en el inicio, no la tasa.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Datos transferidos en los primeros tres segundos">
+          <math display="block" data-speech="Integral de la tasa desde cero hasta tres segundos: efe de tres menos efe de cero; doce más nueve menos cero da veintiún megabytes"><mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mrow><mo>(</mo><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow><mo>)</mo></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mo>(</mo><mn>12</mn><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mo>−</mo><mn>0</mn><mo>)</mo></mrow><mtext> MB</mtext><mo>=</mo><mn>21</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p>Los 21 MB coinciden con el trapecio y caen entre las dos aproximaciones de medio segundo. Si usás otra primitiva, la misma constante se suma en los dos extremos y se cancela al restar. Por eso el resultado definido no lleva <var>C</var>. Si restás al revés, cambia el signo: para contar los datos nuevos, hacé final menos inicial.</p>
+        <ul id="distinguir-tres-objetos">
+          <li><strong>Integral definida:</strong> con final en el segundo tres, da 21 MB. Es un número.</li>
+          <li><strong>Función de acumulación:</strong> el final <var>t</var> va cambiando. Desde cero, <math data-speech="A de te, datos nuevos acumulados, es cuatro te más te al cuadrado"><mrow><mrow><mi>A</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mrow></math>; al inicio vale cero.</li>
+          <li><strong>Familia de primitivas:</strong> <math data-speech="Cuatro te más te al cuadrado, más una constante inicial ce"><mrow><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mo>+</mo><mi>C</mi></mrow></math> tiene la misma derivada para cualquier <var>C</var>. En la <a href="#actividad-contador-inicial">actividad del contador con una lectura inicial</a>, ese valor inicial elige una función concreta, pero no cambia lo transmitido entre dos instantes.</li>
+        </ul>
+
+        <h3 id="actividad-acumular-entre-instantes">Probá cambiar los dos extremos</h3>
+        <p><strong>Actividad del cuaderno.</strong> ¿Cuántos datos nuevos se transmiten entre el segundo uno y el segundo tres? Antes de calcularlo, decidí si el resultado será mayor o menor que 21 MB. Usá Barrow y explicá por qué no alcanza con mirar la tasa del final.</p>
+        <details id="pista-acumular-entre-instantes">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre los extremos</summary>
+          <p>No estás empezando en cero: a lo acumulado hasta el segundo tres, quitale lo que ya se había acumulado hasta el segundo uno.</p>
+        </details>
+        <details id="solucion-acumular-entre-instantes">
+          <summary class="notebook-disclosure-accent">Comprobar el cálculo y la predicción</summary>
+          <p>Al evaluar la primitiva en uno queda cuatro más uno: 5 MB. La diferencia es <span class="notebook-scroll" tabindex="0" role="region" aria-label="Diferencia entre veintiún y cinco megabytes"><math data-speech="Veintiún megabytes menos cinco megabytes da dieciséis megabytes"><mrow><mn>21</mn><mtext> MB</mtext><mo>−</mo><mn>5</mn><mtext> MB</mtext><mo>=</mo><mn>16</mn><mtext> MB</mtext></mrow></math>.</span> Es menor que antes porque quitaste el primer segundo, en el que también se transmitieron datos. La tasa del final es una cantidad <em>por segundo</em> en un instante, no el total del tramo.</p>
+        </details>
+      </article>
+      <article id="signos">
+        <h2>5. Interpretar acumulaciones y signos</h2>
+        <p>Una integral no es siempre un área positiva: donde la tasa es negativa, el aporte resta. Acá vas a distinguir acumulación neta, área geométrica total, desplazamiento y distancia recorrida.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Qué significa realmente el resultado de una integral?</p>
+        </section>
+
+        <h3 id="areas-con-signo">Cuando un aporte suma y otro resta</h3>
+        <p>Si a un tanque le entra agua, el nivel sube; si sale más de la que entra, baja. Si la tasa mide el cambio de la cantidad de agua, el signo te dice qué pasa: una tasa positiva agrega agua y una negativa la quita. La <strong>acumulación neta</strong> es el saldo entre lo que se agregó y lo que se quitó. Un saldo negativo dice que al final hay menos que al principio, no que haya una cantidad negativa de agua.</p>
+        <p>Volvé a <a href="#aproximar-con-rectangulos">los rectángulos</a>: cada ancho es una duración positiva, pero la altura se toma con el signo de la tasa. Por eso los rectángulos de arriba del eje del tiempo suman y los de abajo restan. Al afinar los tramos, la integral conserva esa diferencia. En el <a href="#ejemplo-trapecio">trapecio del servidor</a> no había aportes negativos, por eso la integral coincidía con el área geométrica.</p>
+
+        <h3 id="ejemplo-carro-riel">El carro vuelve al mismo lugar: ¿estuvo quieto?</h3>
+        <p>Retomá el <a href="../derivadas/index.html#practica">problema del carro sobre un riel de Derivadas</a>. En los primeros 5 s, su posición es <math data-speech="La posición a los te segundos es veinte más seis te menos te al cuadrado"><mrow><mi>p</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>20</mn><mo>+</mo><mn>6</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>, en metros, con la derecha como sentido positivo. Al derivar obtenés <math data-speech="La velocidad con signo es seis menos dos te"><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></math>, en m/s. A los 3 s la velocidad se hace cero; antes es positiva y después es negativa. El carro va hacia la derecha y luego cambia de sentido. Que la velocidad sea negativa no quiere decir que la posición esté a la izquierda del origen.</p>
+        <figure id="figura-areas-con-signo">
+          <svg viewBox="0 0 360 222" width="100%" role="img" aria-labelledby="areas-carro-titulo areas-carro-desc" focusable="false">
+            <title id="areas-carro-titulo">Velocidad del carro entre los segundos dos y cuatro</title>
+            <desc id="areas-carro-desc">La recta baja desde dos metros por segundo en el segundo dos hasta menos dos metros por segundo en el segundo cuatro, y pasa por cero en el segundo tres. Arriba del eje, el triángulo liso con un más representa un metro hacia la derecha. Abajo, el triángulo rayado con un menos representa un metro hacia la izquierda.</desc>
+            <!-- x = 60 + 120(t − 2); y = 100 − 26·v; t en s y v en m/s. -->
+            <defs>
+              <pattern id="trama-velocidad-negativa" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0V7" stroke="currentColor" stroke-width="2" opacity=".55"/>
+              </pattern>
+            </defs>
+            <path d="M60 100V48L180 100Z" fill="var(--accent)" fill-opacity=".20"/>
+            <path d="M180 100H300V152Z" fill="url(#trama-velocidad-negativa)"/>
+            <path d="M60 48V100 M300 100V152" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+            <path d="M60 48L300 152" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M54 100H327 M60 171V29 M54 48H60 M54 152H60 M180 100V107 M300 100V107" fill="none" stroke="currentColor"/>
+            <g fill="currentColor" font-size="14">
+              <text x="9" y="21">Velocidad (m/s)</text>
+              <text x="48" y="53" text-anchor="end">2</text>
+              <text x="48" y="105" text-anchor="end">0</text>
+              <text x="48" y="157" text-anchor="end">−2</text>
+              <text x="60" y="191" text-anchor="middle">2</text>
+              <text x="180" y="191" text-anchor="middle">3</text>
+              <text x="300" y="191" text-anchor="middle">4</text>
+              <text x="327" y="211" text-anchor="end">Tiempo (s)</text>
+            </g>
+            <g fill="currentColor" font-size="19" font-weight="bold" text-anchor="middle">
+              <text x="105" y="92">+</text>
+              <text x="272" y="124">−</text>
+            </g>
+          </svg>
+          <figcaption>Entre los segundos 2 y 3, la velocidad es positiva y el triángulo liso aporta 1 m hacia la derecha. Entre los segundos 3 y 4, la velocidad es negativa y el triángulo rayado aporta −1 m de desplazamiento. Cada triángulo tiene 1 s de base y una altura de magnitud 2 m/s: la mitad del producto es 1 m.</figcaption>
+        </figure>
+        <p>La integral de la velocidad en todo el tramo da <strong>0 m de desplazamiento</strong>: los dos aportes se cancelan. Podés comprobarlo por otra vía: la posición es 28 m en ambos extremos y 29 m en el instante del giro. El carro <strong>recorrió 2 m</strong>, uno de ida y uno de vuelta. Sumar las áreas de los triángulos sin signo da la distancia; restarlas da el desplazamiento. Tomar el valor absoluto al final no recupera lo que ya se canceló.</p>
+        <p>En un riel, la <strong>rapidez</strong> es el valor absoluto de la velocidad: le quitás el signo en cada instante <em>antes</em> de integrar. En el gráfico eso refleja sobre el eje la parte que estaba abajo. Con <var>p</var> como posición y <var>a</var> anterior a <var>b</var>:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Desplazamiento entre dos instantes">
+          <math display="block" data-speech="El desplazamiento es la posición final menos la inicial, igual a la integral de la velocidad con signo desde a hasta be"><mrow><mi>p</mi><mrow><mo>(</mo><mrow><mi>b</mi></mrow><mo>)</mo></mrow><mo>−</mo><mi>p</mi><mrow><mo>(</mo><mrow><mi>a</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Distancia recorrida entre dos instantes">
+          <math display="block" data-speech="La distancia recorrida es la integral desde a hasta be del valor absoluto de la velocidad"><mrow><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mrow><mo>|</mo><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>|</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <p>En general, para un gráfico de tasa <var>f</var>, el área geométrica total entre la curva y el eje se calcula integrando su valor absoluto en ese intervalo. Si el carro no cambia de sentido, la distancia coincide con la <em>magnitud</em> del desplazamiento; si cambia de sentido, no podés deducir la distancia con solo mirar la posición inicial y la final.</p>
+
+        <h3 id="partir-e-invertir-limites">Cortá el intervalo sin cambiar el saldo</h3>
+        <p>Podés sumar el cambio del primer tramo y el del segundo. En el riel convino cortar donde cambia el signo, pero podés usar cualquier corte <var>c</var> entre <var>a</var> y <var>b</var>. Con la <a href="#regla-de-barrow">regla de Barrow</a> se ve por qué: la primitiva en el corte se suma al cerrar el primer tramo y se resta al empezar el segundo.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Suma de integrales por tramos">
+          <math display="block" data-speech="La acumulación desde a hasta be es la suma de la acumulación desde a hasta ce y la acumulación desde ce hasta be"><mrow><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>c</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>+</mo><mrow><msubsup><mo>∫</mo><mrow><mi>c</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <p>Si intercambiás inicio y final, comparás las mismas lecturas al revés. En lugar de restar inicial a final, restás final a inicial; por eso el saldo cambia de signo. No estás describiendo otro movimiento ni haciendo negativa una distancia.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Inversión de los límites de una integral">
+          <math display="block" data-speech="La integral desde be hasta a es el opuesto de la integral desde a hasta be"><mrow><mrow><msubsup><mo>∫</mo><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mo>−</mo><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+
+        <h3 id="actividad-otro-tramo-carro">Probá con un tramo en el que no se cancela todo</h3>
+        <p><strong>Actividad del cuaderno.</strong> Con el mismo modelo, mirá ahora todo el movimiento desde el inicio hasta el segundo 4. Antes de calcular, anticipá si el desplazamiento será positivo o negativo. Calculá el desplazamiento y la distancia recorrida e indicá qué le pasa a la integral de la velocidad si invertís los límites.</p>
+        <details id="pista-otro-tramo-carro">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre el corte</summary>
+          <p>Buscá la posición al inicio, en el giro y al final. Para la distancia, calculá cuánto se movió en cada tramo sin importar el sentido. Para el desplazamiento, conservá el sentido.</p>
+        </details>
+        <details id="solucion-otro-tramo-carro">
+          <summary class="notebook-disclosure-accent">Comprobar el saldo y la distancia</summary>
+          <p>Parte de 20 m, llega a 29 m en el giro y termina a 28 m del origen. Los aportes son 9 m y −1 m: el desplazamiento es 8 m hacia la derecha. La distancia es 10 m porque suma 9 m de ida y 1 m de vuelta. Al invertir los límites, la integral de la velocidad da −8 m: invertiste la comparación entre posiciones, no el recorrido.</p>
+        </details>
+
+        <h3 id="unidades-de-la-acumulacion">Usá las unidades para leer el resultado</h3>
+        <p>Cada aporte combina una tasa con una duración. Escribí ambas unidades antes de calcular y mirá qué queda:</p>
+        <ul>
+          <li>MB/s por segundos da MB: cantidad de información transferida, no tasa de transferencia.</li>
+          <li>W por segundos da J: energía transferida, no potencia.</li>
+          <li>m/s por segundos da m: desplazamiento si partís de la velocidad con signo, distancia si partís de la rapidez.</li>
+          <li>m/s² por segundos da m/s: cambio de velocidad, no velocidad final a menos que haya partido de cero.</li>
+          <li>Bacterias por hora por horas da bacterias: cambio de población. Para hallar la población final, sumale la inicial.</li>
+        </ul>
+        <p><strong>Ejemplo de interpretación sobre el TP4, ej. 5.</strong> La potencia instantánea se modela por <span class="notebook-scroll" tabindex="0" role="region" aria-label="Potencia instantánea del procesador"><math data-speech="La potencia es cincuenta más diez veces el coseno de pi por te dividido por cuatro"><mrow><mi>P</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mo>+</mo><mn>10</mn><mi mathvariant="normal">cos</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></math></span>, en W, durante los primeros 8 s. La energía que se transfiere en ese tramo se obtiene integrando la potencia. Una primitiva es:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Primitiva de la potencia">
+          <math display="block" data-speech="Efe de te es cincuenta te más cuarenta sobre pi por el seno de pi por te dividido por cuatro"><mrow><mi>F</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mi>t</mi><mo>+</mo><mfrac><mrow><mn>40</mn></mrow><mrow><mi>π</mi></mrow></mfrac><mi mathvariant="normal">sen</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Al derivar el seno, el factor pi sobre cuatro convierte cuarenta sobre pi en diez. Al evaluar por Barrow, el seno se anula en ambos extremos: sus argumentos son cero y dos pi. Queda el aporte de 50 W durante 8 s: 400 J. Lo que se cancela es la oscilación respecto de 50 W, no la energía de una parte del tramo: la potencia completa es positiva.</p>
+        <p><strong>Que las unidades cierren es necesario, pero no alcanza.</strong> La distancia del carro y su desplazamiento se miden ambos en metros, aunque responden preguntas distintas. Además de la unidad, comprobá el signo, el intervalo y qué representa el valor obtenido.</p>
+      </article>
+      <article id="instante">
+        <h2>6. Encontrar un instante desconocido</h2>
+        <p>Muchas veces no se pide cuánto se acumuló, sino cuándo se alcanza una cantidad. Eso se resuelve planteando una ecuación sobre la función de acumulación y verificando la solución en el dominio del problema.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cuándo se alcanza una cantidad acumulada determinada?</p>
+        </section>
+
+        <h3 id="plantear-cantidad-objetivo">De «cuánto» a «cuándo»</h3>
+        <p>Si sabés cuánto tiempo pasó, podés evaluar cuánto se acumuló. Si sabés cuánto querés acumular, todavía te falta el tiempo: lo buscás como incógnita. Imaginá un contador de datos que empieza en cero. Cada vez que elegís un posible instante final, el contador te devuelve una cantidad. Buscá la lectura que coincide con la meta.</p>
+        <p>Como al armar la <a href="#teorema-fundamental">función de acumulación del servidor</a>, fijá el inicio en cero y llamá <var>t</var> al final que vas a mover. La letra <var>u</var> recorre los instantes entre esos límites. Si <var>F</var> es una primitiva de la tasa <var>f</var>, por Barrow:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Acumulación desde el inicio y cálculo con una primitiva">
+          <math display="block" data-speech="La cantidad nueva acumulada hasta te es la integral de la tasa desde cero hasta te, igual a la primitiva en te menos su valor al inicio"><mrow><mi>A</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>u</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>u</mi></mrow><mo>=</mo><mi>F</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo>(</mo><mrow><mn>0</mn></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Restar el valor inicial hace que el contador de <em>lo nuevo</em> arranque en cero. Si en cambio te dan un contador con datos previos, sumale esa lectura inicial a la acumulación. Revisá la <a href="#distinguir-tres-objetos">diferencia entre integral definida, función de acumulación y familia de primitivas</a> antes de escribir la ecuación.</p>
+        <ol>
+          <li>Escribí qué cantidad mide la función, en qué unidad y para qué tiempos vale el modelo.</li>
+          <li>Igualá la función de cantidad a la meta, en las mismas unidades. Si la tasa es positiva, el acumulado crece: con un final conocido, compará la meta con lo que se puede alcanzar hasta ahí. Si la tasa cambia de signo, una misma cantidad puede aparecer más de una vez.</li>
+          <li>Despejá si podés. Si no, buscá una aproximación evaluando distintos tiempos. Volvé a la ecuación original, descartá los tiempos fuera del dominio y explicá qué significa el resultado.</li>
+        </ol>
+
+        <h3 id="descarga-tp4">Descarga: cuando hace falta aproximar (TP4, ej. 3)</h3>
+        <p>Una conexión de internet por cable de red tiene una velocidad de descarga modelada por <span class="notebook-scroll" tabindex="0" role="region" aria-label="Velocidad de descarga del ejercicio 3"><math data-speech="La velocidad de descarga es cincuenta por uno menos la exponencial de menos cero coma tres te"><mrow><mi>V</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,3</mn><mi>t</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>.</span> La unidad es [MB/s] donde <var>t</var> es el tiempo en segundos desde que inicia la descarga. El ejercicio pide el tamaño descargado después de exactamente 7 s, después de exactamente un minuto, y el tiempo necesario para descargar un archivo de 550 MB.</p>
+        <p>Integrá los dos términos por separado. El término constante 50 aporta cincuenta por el tiempo. Para el término exponencial, dividí su coeficiente por el factor del exponente: al derivar, la cadena devuelve ese factor.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Coeficiente de la primitiva del término exponencial de descarga">
+          <math display="block" data-speech="Dividir menos cincuenta por menos cero coma tres da quinientos tercios"><mrow><mfrac><mrow><mo>−</mo><mn>50</mn></mrow><mrow><mo>−</mo><mn>0,3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>500</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
+        </div>
+        <p>En el inicio la exponencial vale uno: al restar la primitiva evaluada en cero queda este contador de datos nuevos, en MB:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Cantidad descargada desde el inicio">
+          <math display="block" data-speech="Los megabytes descargados hasta te son cincuenta te más quinientos tercios por la diferencia entre la exponencial de menos cero coma tres te y uno"><mrow><mi>D</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mi>t</mi><mo>+</mo><mfrac><mrow><mn>500</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mrow><mo>(</mo><mrow><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,3</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Comprobá que da cero al inicio y que al derivarlo recuperás la tasa. En los primeros dos incisos el tiempo está dado: reemplazá <var>t</var> por 7 o por 60, porque un minuto son 60 s. Obtenés aproximadamente 203,74 MB y 2833,33 MB, respectivamente.</p>
+        <p>Para el tercer inciso, en cambio, buscás el tiempo que cumple <math data-speech="El total descargado en megabytes debe ser quinientos cincuenta"><mrow><mi>D</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>550</mn></mrow></math>. No dividas 550 MB por una velocidad instantánea: esa división da segundos, pero sería válida si la velocidad elegida se mantuviera constante durante toda la descarga. Acá cambia. Tampoco alcanza con tomar logaritmos: <var>t</var> está tanto en el término lineal como en el exponente y no hay un despeje con las funciones elementales que usamos.</p>
+        <p>En el modelo, desde el inicio la tasa es positiva para todo tiempo posterior a cero, así que el total descargado crece. Para aproximar, probá dos instantes: uno cuyo total quede por debajo de 550 MB y otro cuyo total quede por encima. Probá luego valores intermedios para achicar el intervalo:</p>
+        <table>
+          <caption>Cantidad descargada al probar distintos tiempos</caption>
+          <thead>
+            <tr><th scope="col">Tiempo (s)</th><th scope="col">Descarga aprox. (MB)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">14</th><td>535,83</td></tr>
+            <tr><th scope="row">15</th><td>585,18</td></tr>
+            <tr><th scope="row">14,287</th><td>549,98</td></tr>
+            <tr><th scope="row">14,288</th><td>550,03</td></tr>
+          </tbody>
+        </table>
+        <p>Como el acumulado es continuo y crece, cruza la meta una sola vez, entre 14,287 y 14,288 s. Los dos extremos redondean a 14,29 s: podés decir que el archivo tarda <strong>aproximadamente 14,29 s</strong>. No es un instante exacto: si volvés a evaluar con el valor redondeado, da 550,12 MB aproximadamente, un poco más que la meta. Si dibujaras la curva del acumulado y una recta horizontal a 550 MB, buscarías el mismo cruce.</p>
+        <p><strong>No confundas unidades ni fuentes.</strong> Acá el tiempo está en segundos, la cantidad en MB (megabytes) y la tasa en MB/s (megabytes por segundo). La <a href="../conocimiento/05-integracion.md">ficha de EVA2</a> trabaja con otro modelo y usa Mbps (megabits por segundo). Un byte contiene ocho bits: con prefijos equivalentes, <strong>1 MB/s equivale a 8 Mbps</strong>. Acumular Mbps durante segundos da megabits, no megabytes.</p>
+
+        <h3 id="contador-cuadratico">Contador del servidor: una meta que da una cuadrática</h3>
+        <p><strong>Elaboración del cuaderno sobre el TP4, ej. 4; no es un inciso del práctico.</strong> Volvé a <a href="#ejemplo-reconstruir-servidor">reconstruir el contador</a>. La tasa es <math data-speech="La tasa del servidor es cuatro más dos te"><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math> en MB/s, para <math data-speech="El modelo vale entre cero y cinco segundos, incluidos"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>. De la <a href="#familia-de-primitivas">familia de primitivas</a> <math data-speech="El contador es cuatro te más te al cuadrado más una constante inicial"><mrow><mi>D</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math>, elegí la que empieza en cero. Entonces <var>C</var> vale cero. ¿Cuándo marca 32 MB?</p>
+        <p>Igualá el contador a 32:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Ecuación de la meta del servidor y factorización">
+          <math display="block" data-speech="Cuatro te más te al cuadrado tiene que dar treinta y dos"><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>32</mn></mrow></math>
+        </div>
+        <p>Restá 32 de ambos lados. Para escribir el polinomio que queda a la izquierda como producto, buscá dos números que sumen cuatro y den menos treinta y dos al multiplicarlos: ocho y menos cuatro.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Producto igual a cero">
+          <math display="block" data-speech="Te menos cuatro multiplicado por te más ocho debe dar cero"><mrow><mrow><mo>(</mo><mrow><mi>t</mi><mo>−</mo><mn>4</mn></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>t</mi><mo>+</mo><mn>8</mn></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
+        </div>
+        <p>Para que el producto sea cero, por lo menos uno de los factores tiene que anularse. Así aparecen dos raíces: <math data-speech="Te igual a cuatro"><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow></math> y <math data-speech="Te igual a menos ocho"><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mn>8</mn></mrow></math>. Descartá −8 s: aunque satisface la ecuación, queda fuera del intervalo del modelo y es anterior al inicio. A los 4 s, el contador da 16 MB del término lineal más 16 MB del cuadrático, justo 32 MB. Como la tasa es positiva en el intervalo, esa lectura ocurre una sola vez.</p>
+
+        <h3 id="ram-tp4">Memoria RAM: cuándo sí sirve un logaritmo (TP4, ej. 6)</h3>
+        <p>La velocidad de escritura de datos en una memoria RAM (en kB por segundo) se aproxima por <math data-speech="La tasa de escritura es doscientos por la exponencial de menos cero coma dos te"><mrow><mi>r</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>200</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow></math> para <math data-speech="El modelo vale desde cero hasta diez segundos, incluidos"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>10</mn></mrow></math>. El ejercicio pregunta cuántos Bytes maneja la RAM en los primeros 4 segundos y cuánto tiempo necesita para un proceso que requiere 130 kB.</p>
+        <p>Una primitiva de esa tasa es <math data-speech="Menos mil por la exponencial de menos cero coma dos te"><mrow><mo>−</mo><mn>1000</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow></math>, porque al derivar, la cadena aporta el factor menos cero coma dos y el coeficiente pasa a ser doscientos. Al inicio la primitiva vale −1000 kB. Restá ese valor para obtener la cantidad escrita desde el inicio, en kB:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Cantidad escrita desde el inicio">
+          <math display="block" data-speech="La memoria escribe hasta el instante te mil por uno menos la exponencial de menos cero coma dos te, en kilobytes"><mrow><mi>R</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>1000</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Al evaluar a los 4 s, da aproximadamente 550,67 kB. <strong>Aclaración del cuaderno:</strong> usamos la convención decimal, 1 kB equivale a 1000 B. KiB significa kibibyte: es una unidad binaria distinta y equivale a 1024 B. Convertí antes de redondear: se escriben aproximadamente <strong>550 671 B</strong>.</p>
+        <p>Para la meta de 130 kB, primero comprobá que se pueda alcanzar: a los 10 s el modelo da aproximadamente 864,66 kB y la tasa es positiva durante todo el intervalo. La cantidad, que empieza en cero, alcanza 130 kB una sola vez. Dividí la ecuación por mil, que deja cero coma trece a la derecha; después aislá la exponencial restando ese valor de uno:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Meta de escritura en memoria">
+          <math display="block" data-speech="La cantidad escrita hasta te, en kilobytes, debe ser ciento treinta"><mrow><mn>1000</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow><mo>)</mo></mrow><mo>=</mo><mn>130</mn></mrow></math>
+        </div>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Exponencial aislada en la ecuación de RAM">
+          <math display="block" data-speech="La exponencial de menos cero coma dos te debe valer cero coma ochenta y siete"><mrow><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup><mo>=</mo><mn>0,87</mn></mrow></math>
+        </div>
+        <p>Ahora sí: el tiempo quedó solo en un exponente. Aplicá el logaritmo natural de ambos lados. Lo podés hacer porque 0,87 es positivo. El logaritmo natural deshace la exponencial de base <var>e</var>: a la izquierda queda su exponente. Dividí por el coeficiente del tiempo:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Despeje del tiempo de escritura">
+          <math display="block" data-speech="Menos cero coma dos te es el logaritmo natural de cero coma ochenta y siete; entonces el tiempo es el opuesto de ese logaritmo dividido por cero coma dos, aproximadamente cero coma seiscientos noventa y seis segundos"><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi><mo>=</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mn>0,87</mn></mrow><mo>)</mo></mrow><mo>⇒</mo><mi>t</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mn>0,87</mn></mrow><mo>)</mo></mrow></mrow><mrow><mn>0,2</mn></mrow></mfrac><mo>≈</mo><mn>0,696</mn></mrow></math>
+        </div>
+        <p>El tiempo está dentro del intervalo del modelo. Para comprobar la ecuación sin errores de redondeo, volvé con el valor exacto: la exponencial queda en 0,87, y mil veces uno menos 0,87 da exactamente 130 kB. En el contexto, el proceso tarda aproximadamente <strong>0,696 s</strong>.</p>
+
+        <h3 id="actividad-umbral-ram">Elegí cómo responder sin salir del modelo</h3>
+        <p><strong>Actividad del cuaderno.</strong> Otra tarea requiere 900 kB. Con el mismo modelo de la RAM, ¿podés garantizar que la tarea termine en los primeros diez segundos? Indicá qué cantidad y qué unidad necesitás comparar, justificá tu procedimiento y explicá qué no te permite afirmar el modelo.</p>
+        <details id="pista-umbral-ram">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre la mayor lectura posible</summary>
+          <p>Fijate en el signo de la tasa y en qué instante termina el intervalo de validez del modelo.</p>
+        </details>
+        <details id="solucion-umbral-ram">
+          <summary class="notebook-disclosure-accent">Comprobar el alcance de la respuesta</summary>
+          <p>No: según el modelo, la cantidad escrita siempre crece y a los 10 s alcanza aproximadamente 864,66 kB, menos que los 900 kB pedidos. No hay un instante válido que cumpla la meta. Esto no dice que la RAM nunca pueda terminar: el modelo no te dice qué pasa después del segundo diez.</p>
+        </details>
+      </article>
+      <article id="elegir-herramienta">
+        <h2>7. Elegir la herramienta y pasar a diciembre</h2>
+        <p>Si te dan un gráfico de velocidad, podés leer la velocidad en un instante, averiguar cuánto cambió entre dos mediciones o calcular cuánto se recorrió. El gráfico es el mismo; la cuenta cambia porque cambia lo que te piden. Antes de hacer cuentas, nombrá qué buscás y en qué unidad debería quedar.</p>
+        <section class="notebook-note">
+          <h3>Pregunta orientadora</h3>
+          <p>¿Cómo sabemos qué herramienta matemática corresponde utilizar en cada situación?</p>
+        </section>
+        <p>La <a href="../planificacion/secuencia.md">planificación</a> pasa del encuentro 10 (Primitivas) al 11 (Acumulación) y al 12 (Integración EVA2). Los encuentros 2 al 12 son esquemas de planificación, no clases completamente desarrolladas. Este cierre desarrolla el encuentro 12: «integrar» los conocimientos quiere decir combinar herramientas, no usar una integral en todos los problemas.</p>
+
+        <h3 id="protocolo-eleccion">Seis pasos antes de dar una respuesta</h3>
+        <ol>
+          <li><strong>Identificá las magnitudes.</strong> Anotá qué representa cada función, sus unidades y los tiempos para los que vale.</li>
+          <li><strong>Interpretá el pedido.</strong> Decí con tus palabras qué tiene que entregar tu respuesta: ¿una lectura, un cambio, una tasa, un tiempo o una función entera?</li>
+          <li><strong>Elegí la herramienta.</strong> Compará lo que ya tenés con lo que buscás. Si te falta construir una función para después buscar un instante, vas a necesitar más de un paso.</li>
+          <li><strong>Justificá la elección.</strong> Escribí por qué esa operación conecta el dato con el pedido. «Porque aparece una velocidad» no alcanza: una velocidad puede ser el dato o el resultado.</li>
+          <li><strong>Desarrollá la resolución.</strong> Mostrá las sustituciones, los extremos que usás o la condición que planteás. Conservá la precisión hasta el final.</li>
+          <li><strong>Comprobá e interpretá.</strong> Revisá unidad, signo y dominio; volvé al dato original si podés. Cerrá con una oración que conteste el pedido en la situación concreta.</li>
+        </ol>
+
+        <h3 id="mapa-decisiones">La herramienta depende de lo que falta</h3>
+        <dl>
+          <dt><strong>Una lectura en un instante conocido</strong></dt>
+          <dd>Evaluá la función: reemplazá el tiempo por el instante dado. En el gráfico, partís del eje del tiempo y leés la altura del punto de la curva.</dd>
+          <dt><strong>Cuánto cambió una magnitud entre dos momentos</strong></dt>
+          <dd>Si tenés la función de esa magnitud, restá su valor inicial al final. El incremento queda en la misma unidad que la función y puede ser negativo.</dd>
+          <dt><strong>A qué ritmo promedio cambió en un tramo</strong></dt>
+          <dd>Dividí ese incremento por el tiempo transcurrido. Es la pendiente de la recta que une los dos puntos del gráfico, no una lectura en uno de los extremos.</dd>
+          <dt><strong>A qué ritmo está cambiando justo ahora</strong></dt>
+          <dd>Derivá y evaluá en el instante pedido: buscás la pendiente de la tangente. Si el modelo arranca ahí, solo podés acercarte desde tiempos posteriores.</dd>
+          <dt><strong>A qué valor se acerca una magnitud</strong></dt>
+          <dd>Calculá un límite. Por ejemplo, para saber hacia qué temperatura se acerca un sistema al pasar mucho tiempo, mirá la tendencia, no una lectura en un tiempo grande elegida al azar. Acercarse no implica llegar.</dd>
+          <dt><strong>Cuánto cambió una cantidad cuando solo conocés su tasa</strong></dt>
+          <dd>Usá una integral definida para sumar los aportes de la tasa en el intervalo, como en <a href="#tasa-a-cantidad">De una tasa a una cantidad</a>. Cada aporte tiene unidades de tasa por tiempo. Si la tasa cambia de signo, revisá si te piden el saldo o la distancia, como en <a href="#signos">Acumulaciones y signos</a>.</dd>
+          <dt><strong>La función que da la cantidad en cualquier instante</strong></dt>
+          <dd>Si partís de su derivada, <a href="#reglas">buscá las primitivas</a> y usá el valor inicial para elegir una. Sin ese dato u otro equivalente, solo tenés una familia. No es lo mismo pedir una función que un total para un tramo: <a href="#distinguir-tres-objetos">compará los tres objetos</a>.</dd>
+          <dt><strong>El instante en que se cumple una condición</strong></dt>
+          <dd>Planteá una ecuación si te piden cuándo se iguala una meta, o una desigualdad si te piden cuándo se supera. Elegí la función de la magnitud que se compara: si la meta es una cantidad y solo te dieron la tasa, primero construí el acumulado. Revisá qué soluciones quedan dentro del dominio en <a href="#instante">Encontrar un instante desconocido</a>.</dd>
+        </dl>
+
+        <h3 id="ejemplo-lecturas-nivel">Ejemplo: una lectura no es un cambio</h3>
+        <p>Un sensor mide la altura del agua en centímetros durante los primeros 4 s. Su lectura está dada por <math data-speech="El nivel del agua en centímetros es diez más el tiempo al cuadrado"><mrow><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>10</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>. Mirá qué cambia cuando cambiás la pregunta:</p>
+        <ul>
+          <li><strong>¿Qué marca a los 2 s?</strong> Evaluá: al 10 le sumás el cuadrado de 2 y obtenés 14 cm.</li>
+          <li><strong>¿Cuánto subió del segundo 1 al segundo 2?</strong> La primera lectura era de 11 cm y la segunda de 14 cm: el incremento fue de 3 cm.</li>
+          <li><strong>¿A qué ritmo medio subió en ese tramo?</strong> Dividí esos 3 cm por la duración de 1 s: 3 cm/s. Aunque acá se repite el número, la unidad y el significado cambiaron.</li>
+          <li><strong>¿A qué ritmo subía justo a los 2 s?</strong> La derivada del nivel es el doble del tiempo. A los 2 s da 4 cm/s, no 3 cm/s: la subida al final era más rápida que el promedio de ese tramo.</li>
+        </ul>
+        <p>No hubo que integrar: ya tenías la función de nivel y podías leer sus valores o medir sus cambios. La velocidad con que sube el agua no es el nivel ni el volumen: decir «4 cm/s» describe cómo cambia la altura.</p>
+
+        <h3 id="actividad-aire">Transferencia: una caja que se enfría</h3>
+        <p>Al sacar una caja de una cámara caliente, su temperatura en grados Celsius se modela por <math data-speech="La temperatura es veinte más ocho por la exponencial de menos te"><mrow><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>8</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow></math>, donde <var>t</var> es el tiempo en minutos desde que la sacaste. ¿A qué temperatura se acerca si la dejás afuera mucho tiempo? ¿Cuándo marca 24 °C? Seguí el protocolo y explicá por qué los dos pedidos no buscan la misma magnitud.</p>
+        <details id="pista-aire">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre tendencia y lectura</summary>
+          <p>Cuando pasan muchos minutos, ¿qué le pasa al término exponencial? Para el otro pedido ya conocés la lectura del termómetro: ¿qué dato falta?</p>
+        </details>
+        <details id="solucion-aire">
+          <summary class="notebook-disclosure-accent">Consultar la solución de la caja</summary>
+          <p>Para la tendencia, calculá el límite cuando el tiempo crece sin cota: la exponencial tiende a cero. La temperatura se acerca a 20 °C desde arriba, sin alcanzar ese valor en un tiempo finito según el modelo.</p>
+          <p>Para saber cuándo marca 24 °C, igualá la temperatura a 24. Restá 20 y dividí por 8: la exponencial debe valer un medio. Tomá logaritmo natural y cambiá el signo; el único instante es <math data-speech="El tiempo es el logaritmo natural de dos, aproximadamente cero coma sesenta y nueve"><mrow><mi>t</mi><mo>=</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0,69</mn></mrow></math> minutos. Está después de la salida de la cámara y, al reemplazar el valor exacto, el término exponencial aporta 4 °C sobre los 20 °C de referencia: la lectura es la pedida. Fijate cómo se aísla la exponencial también en <a href="#ram-tp4">el ejemplo de la RAM</a>.</p>
+        </details>
+
+        <h3 id="actividad-energia">Transferencia: el contador de un calentador</h3>
+        <p>Durante una prueba de 5 s, un calentador entrega potencia en watts según <math data-speech="La potencia es dos más el tiempo"><mrow><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mi>t</mi></mrow></math>, con <var>t</var> en segundos. El contador de energía ya marcaba 5 J al iniciar la prueba. ¿Cuánta energía nueva entregó en los primeros 2 s? ¿Cuándo marca 21 J el contador? Antes de calcular, anotá cuál de los pedidos incluye la lectura que ya estaba al inicio.</p>
+        <details id="pista-energia">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre lo nuevo y lo registrado</summary>
+          <p>Un watt es un joule por segundo. Una lectura de potencia no es una lectura del contador. ¿Te hace falta conocer el valor inicial del contador para los dos pedidos?</p>
+        </details>
+        <details id="solucion-energia">
+          <summary class="notebook-disclosure-accent">Consultar la solución del calentador</summary>
+          <p>Para los joules nuevos, acumulá la potencia de 0 a 2 s. Una primitiva es <math data-speech="Dos por el tiempo más el tiempo al cuadrado dividido por dos"><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>. Al evaluarla en 2 y restar su valor en 0, resultan 6 J nuevos. Podés confirmar el total con el área del trapecio: la potencia sube en línea recta de 2 a 4 W en 2 s.</p>
+          <p>Para la lectura del contador, sumale los 5 J iniciales a la primitiva, que valía cero al inicio. Igualá esa lectura a la meta. Restá 21 y multiplicá por dos para obtener la ecuación factorizable:</p>
+          <div class="notebook-scroll" tabindex="0" role="region" aria-label="Ecuación de la meta del contador de energía">
+            <math display="block" data-speech="Cinco más dos te más te al cuadrado sobre dos debe dar veintiuno; equivale a que te menos cuatro por te más ocho sea cero"><mrow><mn>5</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>=</mo><mn>21</mn><mo>⇔</mo><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>t</mi><mo>+</mo><mn>8</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
+          </div>
+          <p>Descartá −8 s, que cae fuera de la prueba. A los 4 s la energía nueva es de 16 J y el contador marca justo 21 J. La potencia es positiva durante la prueba, así que el contador no vuelve a pasar por esa marca.</p>
+        </details>
+
+        <h3 id="mapa-diciembre">Qué preparar para cada problema de diciembre</h3>
+        <p>Leé los enunciados antes de hacer cuentas. La tabla te orienta sobre las decisiones de cada problema; no reemplaza tu planteo ni da sus respuestas.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Correspondencias entre los problemas de diciembre y las herramientas del cuaderno">
+          <table id="tabla-diciembre">
+            <caption>Los siete problemas de diciembre: qué usar y dónde repasarlo</caption>
+            <colgroup><col class="columna-problema"><col></colgroup>
+            <thead>
+              <tr><th scope="col">Problema</th><th scope="col">Qué pide, con qué herramienta y dónde repasarlo</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#dron">1. Dron</a></th>
+                <td><p>Derivada por derecha al despegar, gráfico de altura y tangente; ecuación cuadrática de altura para el techo de 20 m; evaluación en 5 s para el vuelo sin techo. <strong>No pide integrar.</strong></p><p><strong>Repaso:</strong> <a href="#mapa-decisiones">Valor, pendiente y ecuación</a>; <a href="#instante">instante y dominio</a>.</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#temperatura-de-un-reactor-químico">2. Reactor químico</a></th>
+                <td><p>Derivada: leé el signo inicial y compará las tasas instantáneas. Límite a largo plazo: identificá la temperatura de estabilización. <strong>No pide integrar.</strong></p><p><strong>Repaso:</strong> <a href="#mapa-decisiones">Tasa instantánea y tendencia</a>; <a href="#actividad-aire">modelo exponencial de la caja</a>.</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#consumo-total-de-combustible">3. Combustible</a></th>
+                <td><p>Convertí distancia y velocidad del viaje en duración (1,5 h). Integrá la tasa en L/h para los litros de los primeros 2 h y del viaje; planteá una ecuación sobre el acumulado para el tanque de 45 L. El inciso que dice «consumo instantáneo» pide una tasa, que ya está dada, no el total acumulado.</p><p><strong>Repaso:</strong> <a href="#tasa-a-cantidad">De tasa a cantidad</a>; <a href="#regla-de-barrow">integrar en un intervalo</a>; <a href="#instante">alcanzar una meta</a>.</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">4. Moto</a></th>
+                <td><p>Integrá la aceleración y usá la velocidad inicial; resolvé cuándo la velocidad se hace cero. Integrá la velocidad hasta esa primera detención para la distancia: antes de detenerse sigue avanzando.</p><p><strong>Repaso:</strong> <a href="#reconstruir">Reconstruir con un valor inicial</a>; <a href="#instante">buscar el instante</a>; <a href="#ejemplo-carro-riel">distancia y desplazamiento</a>.</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">5. Colonia bacterial</a></th>
+                <td><p>Integrá la tasa exponencial, fijá la constante con la población inicial y evaluá a las 5 h. La población final no es solo el incremento.</p><p><strong>Repaso:</strong> <a href="#reglas">Primitiva de una exponencial</a>; <a href="#reconstruir">condición inicial</a>.</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/examen-simulacro.html#helicoptero">6. Helicópteros</a></th>
+                <td><p>Con la altura dada, evaluá y compará lecturas; usá ecuaciones para el contacto con el suelo y derivadas para comparar velocidades y ubicar el máximo. Con la velocidad del V2, integrá para buscar la función de altura: el original no da su altura inicial, así que dejá la constante o explicitá el supuesto que uses al comparar alturas absolutas. Para combustible y costo importa la distancia recorrida, no la diferencia de altura si hay ida y vuelta.</p><p><strong>Repaso:</strong> <a href="#mapa-decisiones">Lecturas y pendientes</a>; <a href="#distinguir-tres-objetos">primitiva y acumulación</a>; <a href="#signos">distancia con cambios de sentido</a>.</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/mesa-diciembre-cohete.html#consignas">7. Cohete (mesa)</a></th>
+                <td><p>Armá el modelo lineal con los datos exactos. Acumulá la velocidad para obtener la altura y sus incrementos; usá ecuaciones para los umbrales de altura y una desigualdad para el aviso que exige superar una velocidad. Respetá el intervalo anotado en el enunciado. La pendiente de la velocidad permite identificar el modelo; para el combustible y su costo, usá la distancia obtenida al integrar la velocidad.</p><p><strong>Repaso:</strong> <a href="#reconstruir">Altura desde una tasa y una condición inicial</a>; <a href="#regla-de-barrow">acumular por tramos</a>; <a href="#instante">umbrales dentro del dominio</a>.</p></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="actividad-integradora-eva2">Actividad integradora: volver a la descarga de EVA2</h3>
+        <p><strong>Práctica basada en <a href="../material/pdf/eva2.pdf">EVA2</a> y en la <a href="../conocimiento/05-integracion.md">ficha de integración</a>.</strong> Una instalación se conecta con otra a 78 km. La prueba arranca en el segundo cero y <var>t</var> mide segundos desde ese instante. La tasa de descarga está dada por:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Modelo y dominio de la tasa de descarga en EVA2">
+          <math display="block" data-speech="La tasa en megabits por segundo es cien por uno menos la exponencial de menos cero coma cinco te, para tiempos desde cero en adelante"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>100</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup><mo>)</mo></mrow><mo>,</mo><mspace width="0.6em"/><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>
+        </div>
+        <p><strong>No mezcles el modelo ni las unidades.</strong> EVA2 usa 100 y 0,5, en Mbps (megabits por segundo). El <a href="#descarga-tp4">ejercicio de descarga del TP4</a> usa 50 y 0,3, en MB/s (megabytes por segundo). Un byte contiene ocho bits. Con prefijos decimales equivalentes, <math data-speech="Un megabyte por segundo equivale a ocho megabits por segundo"><mrow><mn>1</mn><mtext> MB/s</mtext><mo>=</mo><mn>8</mn><mtext> Mbps</mtext></mrow></math>. La cantidad transferida se mide aquí en megabits (Mbits), la tasa en Mbps y el tiempo en segundos. Los 78 km describen el enlace: no son un tiempo ni un extremo del intervalo de descarga.</p>
+        <p>Seguí los <a href="#protocolo-eleccion">seis pasos</a> en cada pedido. Antes de hacer cuentas, anotá la magnitud buscada, el intervalo o instante que te interesa y la unidad de la respuesta.</p>
+        <ol>
+          <li>El inspector anota una primera lectura a los 4 s. ¿Qué marca el medidor? Dos segundos después anota otra: ¿cuánto aumentó la lectura?</li>
+          <li>¿A qué ritmo empieza a aumentar la tasa de descarga? ¿Cómo se ve esa respuesta en el gráfico de la tasa?</li>
+          <li>¿Cuántos datos se descargaron en los primeros 2 s? Describí qué zona del gráfico representa el resultado.</li>
+          <li>Entre 10 y 15 s, el gráfico de la tasa es creciente pero casi horizontal, cerca de 100 Mbps. A partir de esa información, da una estimación sencilla de los datos descargados en ese tramo. ¿Queda por arriba o por abajo de la cantidad real?</li>
+          <li>Distintos contadores podrían traer datos de antes de la prueba. ¿Qué funciones describirían sus lecturas con esta tasa? ¿Cuál mostraría solo los datos descargados desde el inicio?</li>
+        </ol>
+        <details id="pista-eva2-magnitudes">
+          <summary class="notebook-disclosure-accent">Ver una pista para distinguir los pedidos</summary>
+          <p>En el primer pedido comparás lecturas del medidor; en el segundo, querés saber a qué ritmo se mueve una lectura justo al arrancar. En los pedidos de datos, combiná las unidades del eje vertical y del horizontal. Para el último, preguntate cuánto debería marcar al inicio un contador que solo registra lo nuevo.</p>
+        </details>
+        <details id="pista-eva2-grafico">
+          <summary class="notebook-disclosure-accent">Ver una pista sobre el tramo casi horizontal</summary>
+          <p>Para estimar, dibujá un rectángulo de base igual a la duración del tramo. Su altura es la tasa a la que se acerca la curva. Compará el borde superior con la curva sobre todo el tramo, como en <a href="#rectangulo-a-integral">Del rectángulo a la integral</a>.</p>
+        </details>
+        <details id="solucion-eva2">
+          <summary class="notebook-disclosure-accent">Consultar la resolución y sus comprobaciones</summary>
+          <ol>
+            <li><strong>Lectura y aumento.</strong> Evaluá a los 4 s: la primera lectura es aproximadamente 86,47 Mbps. La segunda medición es a los 6 s. Restá la primera tasa a la segunda, sin redondear antes de restar: <div class="notebook-scroll" tabindex="0" role="region" aria-label="Incremento de la tasa entre los segundos cuatro y seis">
+                <math data-speech="La tasa a los seis segundos menos la tasa a los cuatro es cien por la diferencia entre la exponencial de menos dos y la de menos tres"><mrow><mi>v</mi><mo>(</mo><mn>6</mn><mo>)</mo><mo>−</mo><mi>v</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>100</mn><mrow><mo>(</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow></mrow></math>
+              </div>. La lectura aumentó aproximadamente 8,55 Mbps. No dividas por 2 s: eso daría el ritmo medio de cambio de la tasa, en Mbps/s, no su incremento.</li>
+            <li><strong>Ritmo al inicio.</strong> Derivá la tasa, no el contador de datos. El término constante desaparece y la cadena multiplica el coeficiente de la exponencial por −0,5: <math data-speech="La derivada de la tasa es cincuenta por la exponencial de menos cero coma cinco te"><mrow><msup><mi>v</mi><mo>′</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>50</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup></mrow></math>. Al inicio la exponencial vale uno: da 50 Mbps/s. Es la pendiente de la tangente al gráfico de la tasa, vista desde los tiempos posteriores al inicio. No significa que se descarguen 50 Mbits en el primer segundo.</li>
+            <li><strong>Datos de 0 a 2 s.</strong> Integrá la tasa sobre ese intervalo. Para aplicar <a href="#regla-de-barrow">Barrow</a>, una primitiva es <math data-speech="Cien por el tiempo más doscientos por la exponencial de menos cero coma cinco te"><mrow><mn>100</mn><mi>t</mi><mo>+</mo><mn>200</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup></mrow></math>: al derivarla, el factor −0,5 transforma el 200 en −100. Evaluá la primitiva en 2 y restale su valor en 0:
+              <div class="notebook-scroll" tabindex="0" role="region" aria-label="Acumulación exacta en los primeros dos segundos de EVA2">
+                <math display="block" data-speech="La integral de la tasa desde cero hasta dos segundos da doscientos más doscientos sobre e menos doscientos; es decir, doscientos sobre e, aproximadamente setenta y tres coma cincuenta y ocho megabits"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>200</mn><mo>+</mo><mfrac><mn>200</mn><mi mathvariant="normal">e</mi></mfrac><mo>−</mo><mn>200</mn><mo>=</mo><mfrac><mn>200</mn><mi mathvariant="normal">e</mi></mfrac><mo>≈</mo><mn>73,58</mn><mtext> Mbits</mtext></mrow></math>
+              </div>
+              Es el área entre la curva de la tasa y el eje del tiempo de 0 a 2 s: como la tasa no es negativa, todos los aportes cuentan a favor. La unidad es cantidad transferida, no Mbps.</li>
+            <li><strong>Estimación de 10 a 15 s.</strong> Sin integrar, usá un rectángulo de base 5 s y altura 100 Mbps. Da cerca de 500 Mbits. El borde superior queda por encima de la curva: el modelo se acerca a 100 Mbps pero no llega, así que es una estimación por exceso, no un total exacto.</li>
+            <li><strong>Familia y contador desde el inicio.</strong> A la primitiva que usaste para el área, sumale una constante <var>C</var> en Mbits: distintas lecturas iniciales no cambian la tasa. Si llamás <var>D</var> a los datos nuevos, al comenzar todavía no se descargó nada. La primitiva sin constante vale 200 Mbits en cero, así que elegí <var>C</var> igual a −200 Mbits:
+              <div class="notebook-scroll" tabindex="0" role="region" aria-label="Función de datos descargados desde el inicio de EVA2">
+                <math display="block" data-speech="Los megabits descargados hasta te son cien por te más doscientos por la exponencial de menos cero coma cinco te, menos doscientos"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>100</mn><mi>t</mi><mo>+</mo><mn>200</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>200</mn></mrow></math>
+              </div>
+              Comprobá que los dos términos de 200 se cancelan al inicio y que al derivar recuperás la tasa. Al evaluar a los 2 s, recuperás la cantidad del tercer pedido. La tasa inicial y la cantidad inicial valen cero en este modelo, pero miden cosas distintas.</li>
+          </ol>
+        </details>
+        <p>Para seguir con diciembre, elegí un enunciado de la tabla y escribí tu planteo antes de volver a la columna de herramientas. Si tu cuenta da litros por hora cuando el pedido era litros, o metros cuando te pedían un instante, volvé al paso de interpretar el pedido.</p>
+      </article>
+      <article id="fuentes">
+        <h2>8. Fuentes y alcance</h2>
+        <p>Este cuaderno se apoya en el trabajo práctico de Integrales, en las fichas de conocimiento y en la planificación de la secuencia. Los encuentros 10, 11 y 12 de la planificación —Primitivas, Acumulación e Integración EVA2— son esquemas para preparar, no clases terminadas: este cuaderno desarrolla material para ellos sin presentar como existente lo que todavía no está elaborado.</p>
+        <p>El hilo conductor es la tasa de transmisión del ejercicio 4 del trabajo práctico: <math data-speech="La velocidad de transmisión es cuatro más dos te, en megabytes por segundo"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math>, con <var>t</var> en segundos y <var>v</var> en megabytes por segundo.</p>
+        <ul>
+          <li><a href="../conocimiento/04-integrales.md">Ficha de conocimiento: Integrales, primitivas y acumulación</a>.</li>
+          <li><a href="../conocimiento/05-integracion.md">Ficha de conocimiento: Integración de conceptos y revisión EVA2</a>.</li>
+          <li><a href="../material/pdf/tp4%20integrales.pdf">Trabajo práctico N.º 4 de Integrales (PDF original)</a>.</li>
+          <li><a href="../planificacion/secuencia.md">Planificación y secuencia didáctica</a>.</li>
+          <li><a href="../evaluaciones/diciembre/README.md">Materiales de preparación para diciembre</a>.</li>
+          <li><a href="../evaluaciones/analisis-matematico/index.html">Práctica y evaluaciones de Análisis Matemático</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Análisis matemático</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>

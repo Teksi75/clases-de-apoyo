@@ -10,6 +10,7 @@ Materiales, ejercicios y evaluaciones de clases de apoyo en distintas materias. 
 |---|---|---|
 | Análisis matemático | [Funciones / Límites](teoria/index.html) | [teoria/README.md](teoria/README.md) |
 | Análisis matemático · Derivadas | [Cuaderno de Derivadas](derivadas/index.html) | Edición directa en HTML |
+| Análisis matemático · Integrales | [Cuaderno de Integrales](integrales/index.html) | Edición directa en HTML |
 | Mecánica de fluidos | [Mecánica de los fluidos](fluidos/index.html) | [fluidos/README.md](fluidos/README.md) |
 | Informática · Unidad 2 | [Resoluciones lógicas](resoluciones-logicas/index.html) | Sin fuentes editables: HTML único |
 
@@ -26,6 +27,8 @@ Base de conocimiento y planificación inicial para preparar clases a partir de m
 7. La [resolución del TP2 · Límites](evaluaciones/tp2.html) reúne la lectura de los gráficos originales, cálculo de límites, asíntotas, continuidad y el modelo del peaje. Distingue valores exactos de aproximaciones y señala las limitaciones del PDF. Se puede abrir sin conexión; conserva la estética y la navegación del cuaderno de teoría.
 
 Después de Funciones y Límites, seguí con el [cuaderno de Derivadas](derivadas/index.html): pasá de la tasa media a la instantánea, practicá las reglas y usá las unidades para interpretar qué cambia antes de abordar las evaluaciones.
+
+Cuando tengas las tasas, seguí con el [cuaderno de Integrales](integrales/index.html): reconstruí una función a partir de su derivada y calculá cuánto se acumuló cuando la tasa cambia, sin perder de vista las unidades ni los dominios de cada modelo.
 
 ### Práctica y evaluaciones de Análisis Matemático
 
