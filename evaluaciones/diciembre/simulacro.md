@@ -1,3 +1,6 @@
+---
+published: false
+---
 # Solucionario · Examen simulacro de diciembre: Helicópteros
 
 [Guía para empezar](README.md) · [Enunciado completo del simulacro](../../material/texto/examen-simulacro.md).

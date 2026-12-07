@@ -1,3 +1,6 @@
+---
+published: false
+---
 # Solucionario · Mesa de diciembre: lanzamiento de un cohete
 
 [Guía para empezar](README.md) · [Enunciado, especificaciones y foto del gráfico](../../material/texto/mesa-diciembre-cohete.md).

@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Generado por evaluaciones/analisis-matematico/generar.py. -->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solucionario · Mesa de diciembre: lanzamiento de un cohete · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../../assets/shared/accessibility.css">
+  <style>
+    .notebook-reading pre, .notebook-reading math[display="block"] {
+      max-inline-size: 100%;
+      overflow: auto;
+    }
+    .notebook-reading pre { white-space: pre; }
+    .notebook-index ul { list-style: none; margin: 0; padding-inline-start: 0; }
+    .notebook-index ul ul { padding-inline-start: 1rem; }
+  </style>
+  <script type="module" src="../../evaluaciones/analisis-matematico/tamano.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Matemática · Desarrollo</p>
+      <h1>Solucionario · Mesa de diciembre: lanzamiento de un cohete</h1>
+      <p class="notebook-subtitle">Velocidad y altura durante el lanzamiento</p>
+      <p>Compará tu resolución con el desarrollo y sus comprobaciones.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <path d="M40 24v152h250 m-7-4 7 4-7 4 M36 31l4-7 4 7" fill="none" stroke="var(--muted)"/>
+      <path d="M40 123.5h110v52.5" fill="none" stroke="var(--muted)" stroke-dasharray="3 6"/>
+      <path d="M40 151Q150 151 260 41" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M78 159.5 236 80.5" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <circle cx="150" cy="123.5" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición digital</span><span>Práctica y evaluaciones de Análisis Matemático</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <aside>
+    <nav aria-label="Material de práctica">
+      <ul>
+        <li><a href="../../evaluaciones/analisis-matematico/#cohete">Volver al índice de práctica</a></li>
+        <li><a href="../../material/texto/mesa-diciembre-cohete.html">Volver al enunciado</a></li>
+      </ul>
+    </nav>
+    <nav class="notebook-index" aria-label="Índice de apartados">
+      <p class="notebook-label">En esta página</p>
+<ul>
+<li><a href="#velocidad-en-función-del-tiempo" id="toc-velocidad-en-función-del-tiempo">1. Velocidad en función del tiempo</a></li>
+<li><a href="#altura-y-aumento-entre-las-mediciones" id="toc-altura-y-aumento-entre-las-mediciones">2. Altura y aumento entre las mediciones</a></li>
+<li><a href="#mensaje-de-estado" id="toc-mensaje-de-estado">3. Mensaje de estado</a></li>
+<li><a href="#cierre-de-las-ventanas-herméticas" id="toc-cierre-de-las-ventanas-herméticas">4. Cierre de las ventanas herméticas</a></li>
+<li><a href="#cinta-que-registra-el-aviso-v1" id="toc-cinta-que-registra-el-aviso-v1">5. Cinta que registra el aviso V1</a></li>
+<li><a href="#comparación-del-consumo-de-combustible" id="toc-comparación-del-consumo-de-combustible">6. Comparación del consumo de combustible</a></li>
+<li><a href="#costo-del-lanzamiento" id="toc-costo-del-lanzamiento">7. Costo del lanzamiento</a></li>
+</ul>
+    </nav>
+  </aside>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+<p><a href="./">Guía para empezar</a> · <a href="../../material/texto/mesa-diciembre-cohete.html">Enunciado, especificaciones y foto del gráfico</a>.</p>
+<p><code>t</code> es el tiempo desde el lanzamiento, medido en segundos (s); <code>v(t)</code> es la velocidad vertical en ese instante, medida en metros por segundo (m/s). El modelo solo vale para <code>0 ≤ t ≤ 9</code>. La recta del gráfico ayuda a ver cómo cambia la velocidad; para calcular usamos los datos exactos de las especificaciones, no valores estimados a ojo.</p>
+<h2 id="velocidad-en-función-del-tiempo">1. Velocidad en función del tiempo</h2>
+<blockquote>
+<p><strong>[1 punto]</strong> Determinar la expresión de la velocidad en función del tiempo <code>v(t)</code>. Explicar paso a paso cómo se obtiene.</p>
+</blockquote>
+<p><strong>Pista.</strong> En la expresión <code>v(t) = kt + v₀</code>, ¿qué término queda cuando <code>t = 0</code>?</p>
+<ol type="1">
+<li><code>v₀</code> es la velocidad inicial: <code>v(0) = k · 0 + v₀ = v₀</code>. Como el cohete arranca en reposo, <code>v₀ = 0 m/s</code>.</li>
+<li><code>k</code> es la pendiente: indica cuánto aumenta la velocidad por cada segundo. Con el dato <code>v(2) = 24 m/s</code>, dividimos el cambio de velocidad por el tiempo transcurrido: <code>k = (24 m/s − 0 m/s) / (2 s − 0 s) = 12 m/s²</code>.</li>
+<li>Entonces <strong><code>v(t) = 12t</code></strong>, con <code>t</code> en segundos y el resultado en m/s, para <code>0 ≤ t ≤ 9</code>.</li>
+</ol>
+<p><strong>Comprobación.</strong> La expresión da <code>v(0) = 0 m/s</code> y <code>v(2) = 24 m/s</code>, los dos datos exactos del enunciado.</p>
+<h2 id="altura-y-aumento-entre-las-mediciones">2. Altura y aumento entre las mediciones</h2>
+<blockquote>
+<p><strong>[2 puntos]</strong> Encontrar la función que representa la altura del cohete en función del tiempo, sabiendo que inicialmente está a 0 metros. Un inspector mide la altura a los 5 segundos y, luego, 3 segundos después. ¿Cuánto aumentó la altura entre las mediciones? Explicar cómo se calcula en forma exacta.</p>
+</blockquote>
+<p><strong>Pista.</strong> La altura ganada se acumula a medida que pasa el tiempo. En un gráfico de velocidad contra tiempo, la ganancia de altura es el área bajo la recta: multiplicar segundos por m/s da metros.</p>
+<ol type="1">
+<li>Llamemos <code>h(t)</code> a la altura en metros. Entre <code>0</code> y <code>t</code>, la recta forma un triángulo con el eje horizontal: su base es <code>t</code> segundos y su altura en el gráfico es <code>v(t) = 12t</code> m/s (no es la altura del cohete). El área es <code>t · 12t / 2 = 6t²</code> metros. Como <code>h(0) = 0 m</code>, resulta <strong><code>h(t) = 6t²</code></strong>, para <code>0 ≤ t ≤ 9</code>.</li>
+<li>La integral definida escribe matemáticamente esa misma acumulación: <code>h(t) − h(0) = ∫₀ᵗ v(u) du</code>. Acá <code>u</code> nombra el tiempo que va de <code>0</code> a <code>t</code> dentro de la integral. Integramos <code>12u</code> usando <code>6u²</code>, cuya derivada respecto de <code>u</code> es <code>12u</code>, y restamos los valores en los extremos: <code>6t² − 6 · 0² = 6t²</code> metros.</li>
+<li>La segunda medición se hace en <code>5 s + 3 s = 8 s</code>. Las alturas son <code>h(5) = 6 · 5² = 150 m</code> y <code>h(8) = 6 · 8² = 384 m</code>. El aumento exacto es <strong><code>384 m − 150 m = 234 m</code></strong>. Equivale a restar las dos áreas triangulares acumuladas y quedarse solo con el área entre los segundos 5 y 8.</li>
+</ol>
+<p><strong>Comprobación.</strong> Entre esas mediciones queda un trapecio bajo la recta, con velocidades de <code>60 m/s</code> y <code>96 m/s</code> en los extremos. Su área es <code>(60 m/s + 96 m/s) / 2 · 3 s = 234 m</code>.</p>
+<h2 id="mensaje-de-estado">3. Mensaje de estado</h2>
+<blockquote>
+<p><strong>[1,5 puntos]</strong> ¿Cuándo se recibirá el mensaje de estado desde el cohete? Explicar cómo se plantea el problema.</p>
+</blockquote>
+<p><strong>Pista.</strong> El disparador del mensaje es una <strong>altura</strong>, no una velocidad. Igualá la función de altura a 100 metros.</p>
+<ol type="1">
+<li>Con <code>t</code> en segundos, <code>h(t) = 100 m</code> se traduce en <code>6t² = 100</code>. Al dividir por 6 obtenemos <code>t² = 50/3</code>.</li>
+<li>Tomamos la raíz cuadrada no negativa (<code>√</code>), porque un tiempo negativo queda fuera del modelo. El mensaje se <strong>envía a los <code>√(50/3) s ≈ 4,08 s</code></strong> del lanzamiento.</li>
+<li>El enunciado no da un tiempo de transmisión. Si se considera instantánea la comunicación, como se supone para responder la consigna, se recibe en ese mismo instante. Sin ese supuesto, el modelo solo permite determinar el momento de envío.</li>
+</ol>
+<p><strong>Comprobación.</strong> Al sustituir el valor exacto en la altura, <code>6 · (√(50/3))² = 100 m</code>. Además, el resultado queda entre los 4 y los 5 segundos, cuando las alturas son <code>96 m</code> y <code>150 m</code>, respectivamente.</p>
+<h2 id="cierre-de-las-ventanas-herméticas">4. Cierre de las ventanas herméticas</h2>
+<blockquote>
+<p><strong>[1 punto]</strong> El controlador A dice que las ventanas herméticas se cerraron a los 4 segundos y el controlador B dice que se cerraron a los 3 segundos. El controlador equivocado será despedido. Determinar quién se equivoca y quién tiene razón. ¿Cuál será despedido?</p>
+</blockquote>
+<p><strong>Pista.</strong> Calculá cuándo la altura vale 54 metros y compará ese instante con lo que afirma cada controlador.</p>
+<ol type="1">
+<li>Con <code>t</code> en segundos, <code>h(t) = 54 m</code> da <code>6t² = 54</code>, así que <code>t² = 9</code> y el único tiempo válido es <code>t = 3 s</code>.</li>
+<li><strong>B tiene razón. A se equivoca y será despedido.</strong></li>
+</ol>
+<p><strong>Comprobación.</strong> A los <code>3 s</code>, <code>h(3) = 54 m</code>; a los <code>4 s</code>, <code>h(4) = 96 m</code>, así que para entonces el cohete ya había alcanzado la altura de cierre.</p>
+<h2 id="cinta-que-registra-el-aviso-v1">5. Cinta que registra el aviso V1</h2>
+<blockquote>
+<p><strong>[1 punto]</strong> La grabadora registra los primeros 7 segundos en la cinta primaria y el resto en la secundaria. ¿En qué cinta se grabó el aviso de no retorno V1? Explicar paso a paso cómo se obtiene esa información.</p>
+</blockquote>
+<p><strong>Pista.</strong> «Superar 80 m/s» significa <code>v(t) &gt; 80 m/s</code>, no <code>v(t) = 80 m/s</code>. Primero encontrá dónde se cruza el umbral; después compará con el cambio de cinta.</p>
+<ol type="1">
+<li>Con <code>t</code> en segundos, <code>12t = 80</code> da <code>t = 20/3 s = 6⅔ s</code>. En ese instante la velocidad es <strong>exactamente</strong> <code>80 m/s</code>: todavía no los supera.</li>
+<li>La desigualdad <code>12t &gt; 80</code> da <code>t &gt; 20/3 s</code> dentro del intervalo del modelo. En un modelo continuo no hay un primer instante estrictamente mayor que <code>20/3 s</code>: la velocidad ya es mayor que <code>80 m/s</code> inmediatamente después del cruce.</li>
+<li>Como <code>20/3 s &lt; 7 s</code>, el cohete pasa a estar por encima del umbral antes del cambio de cinta. El margen entre el cruce y el cambio es <code>7 s − 20/3 s = 1/3 s</code>. El aviso, que se emite al superar el umbral, queda en <strong>la cinta primaria</strong>.</li>
+</ol>
+<p><strong>Comprobación.</strong> A los <code>6,75 s</code>, cuando aún graba la primaria, <code>v(6,75) = 81 m/s &gt; 80 m/s</code>.</p>
+<h2 id="comparación-del-consumo-de-combustible">6. Comparación del consumo de combustible</h2>
+<blockquote>
+<p><strong>[1,5 puntos]</strong> ¿En qué intervalo gasta más combustible el cohete: entre 2 y 4 segundos o entre 6 y 8 segundos? Justificar matemáticamente.</p>
+</blockquote>
+<p><strong>Pista.</strong> El consumo es de 75 litros (L) <strong>por metro recorrido</strong>, no por segundo. Como la velocidad no es negativa en el intervalo del modelo, el cohete no baja: los metros recorridos se obtienen restando alturas.</p>
+<ol type="1">
+<li>Entre <code>2 s</code> y <code>4 s</code>: <code>h(4) − h(2) = 96 m − 24 m = 72 m</code>. Consume <code>72 m · 75 L/m = 5.400 L</code>.</li>
+<li>Entre <code>6 s</code> y <code>8 s</code>: <code>h(8) − h(6) = 384 m − 216 m = 168 m</code>. Consume <code>168 m · 75 L/m = 12.600 L</code>.</li>
+<li>Gasta más <strong>entre los 6 y los 8 segundos</strong>, con una diferencia de <code>12.600 L − 5.400 L = 7.200 L</code>.</li>
+</ol>
+<p><strong>Comprobación.</strong> Los intervalos duran lo mismo, pero como la velocidad crece, el área bajo la recta (los metros recorridos) es mayor en el segundo intervalo.</p>
+<h2 id="costo-del-lanzamiento">7. Costo del lanzamiento</h2>
+<blockquote>
+<p><strong>[2 puntos]</strong> ¿Cuál fue el costo del lanzamiento? Explicar el análisis. Incluir el costo del combustible durante los primeros 9 segundos del lanzamiento.</p>
+</blockquote>
+<p><strong>Pista.</strong> Sumá dos importes: el precio del modelo, que se identifica por la aceleración, y el costo de los litros consumidos en los primeros 9 segundos.</p>
+<ol type="1">
+<li>La aceleración mide el cambio de velocidad por segundo. Es la derivada <code>v′(t)</code> de la velocidad respecto del tiempo. Como <code>v(t) = 12t</code>, la aceleración es constante e igual a <code>12 m/s²</code>. Según la lista, corresponde al <strong>modelo intermedio</strong>, que cuesta <strong>70.000.000 de pesos sin combustible</strong>.</li>
+<li>De <code>0 s</code> a <code>9 s</code>, el cohete recorre <code>h(9) − h(0) = 6 · 9² m − 0 m = 486 m</code>. Consume <code>486 m · 75 L/m = 36.450 L</code>.</li>
+<li>A <code>1.780 pesos/L</code>, esos litros cuestan <code>36.450 L · 1.780 pesos/L = 64.881.000 pesos</code>.</li>
+<li>El total, contando el modelo y el combustible de los primeros 9 segundos, es <strong><code>70.000.000 + 64.881.000 = 134.881.000 pesos</code></strong>.</li>
+</ol>
+<p><strong>Comprobación.</strong> Cada metro recorrido cuesta <code>75 L/m · 1.780 pesos/L = 133.500 pesos/m</code> en combustible. Multiplicar esa tarifa por <code>486 m</code> vuelve a dar <code>64.881.000 pesos</code>.</p>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Matemática</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>
