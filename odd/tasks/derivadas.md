@@ -122,4 +122,10 @@ Ante cualquier decisión de diseño, contenido o implementación, utiliza este p
 - T1: comprobación exacta de la tabla de secantes y de la autoevaluación; contrato HTML y pruebas compartidas aprobados.
 - T2: cotejo visual con las cuatro páginas del TP3; contraste numérico de tasas, dominio y unidades revisados. El cuaderno no sustituye el práctico ni el solucionario de diciembre.
 - T3: 138 pruebas de Python y 6 de JavaScript aprobadas. El generador de Teoría espera `/usr/bin/pandoc`; en Windows se verificó con el Pandoc en `PATH` sin modificar el generador. En navegador: navegación por teclado, foco, persistencia y restablecimiento de tamaño, contraste del texto y enlaces y reflujo a 320, 768 y 1280 px al 160 %. La voz real arrancó y terminó; pausa, reanudación y detención se verificaron con síntesis controlada. Queda pendiente la comprobación manual con lector de pantalla y de la audición completa.
-- Los cambios se dividen en tres commits de implementación revisables. No se publicó en GitHub Pages.
+- Los cambios se dividen en tres commits de implementación revisables. En esa etapa no se publicó en GitHub Pages.
+
+### L3 — entrega autorizada
+
+> perfecto publica el en produción para ello haz commit PR, etc
+
+Estrategia elegida: PR encadenados hacia una rama de integración; `main` recibe el cuaderno completo al final. La rama de integración empieza con esta especificación de trabajo; el primer corte entrega el recorrido inicial (`d2a8c4a`) y el segundo completa reglas, transferencia, navegación y corrección geométrica de portada (`48f6ff8`, `a17c8d5` y el commit de la corrección). La captura queda como evidencia local, no como recurso de producción.
