@@ -544,11 +544,170 @@
       </article>
       <article id="elegir-herramienta">
         <h2>7. Elegir la herramienta y pasar a diciembre</h2>
-        <p>Integrar no es la respuesta automática. Acá vas a entrenarte en decidir si corresponde evaluar, resolver una ecuación, derivar, calcular un límite o integrar, usando como referencia los siete problemas de diciembre y la evaluación EVA2.</p>
+        <p>Si te dan un gráfico de velocidad, podés leer la velocidad en un instante, averiguar cuánto cambió entre dos mediciones o calcular cuánto se recorrió. El gráfico es el mismo; la cuenta cambia porque cambia lo que te piden. Antes de hacer cuentas, nombrá qué buscás y en qué unidad debería quedar.</p>
         <section class="notebook-note">
           <h3>Pregunta orientadora</h3>
           <p>¿Cómo sabemos qué herramienta matemática corresponde utilizar en cada situación?</p>
         </section>
+        <p>La <a href="../planificacion/secuencia.md">planificación</a> pasa del encuentro 10 (Primitivas) al 11 (Acumulación) y al 12 (Integración EVA2). Los encuentros 2 al 12 son esquemas de planificación, no clases completamente desarrolladas. Este cierre desarrolla el encuentro 12: «integrar» los conocimientos quiere decir combinar herramientas, no usar una integral en todos los problemas.</p>
+
+        <h3 id="protocolo-eleccion">Seis pasos antes de dar una respuesta</h3>
+        <ol>
+          <li><strong>Identificá las magnitudes.</strong> Anotá qué representa cada función, sus unidades y los tiempos para los que vale.</li>
+          <li><strong>Interpretá el pedido.</strong> Decí con tus palabras qué tiene que entregar tu respuesta: ¿una lectura, un cambio, una tasa, un tiempo o una función entera?</li>
+          <li><strong>Elegí la herramienta.</strong> Compará lo que ya tenés con lo que buscás. Si te falta construir una función para después buscar un instante, vas a necesitar más de un paso.</li>
+          <li><strong>Justificá la elección.</strong> Escribí por qué esa operación conecta el dato con el pedido. «Porque aparece una velocidad» no alcanza: una velocidad puede ser el dato o el resultado.</li>
+          <li><strong>Desarrollá la resolución.</strong> Mostrá las sustituciones, los extremos que usás o la condición que planteás. Conservá la precisión hasta el final.</li>
+          <li><strong>Comprobá e interpretá.</strong> Revisá unidad, signo y dominio; volvé al dato original si podés. Cerrá con una oración que conteste el pedido en la situación concreta.</li>
+        </ol>
+
+        <h3 id="mapa-decisiones">La herramienta depende de lo que falta</h3>
+        <dl>
+          <dt><strong>Una lectura en un instante conocido</strong></dt>
+          <dd>Evaluá la función: reemplazá el tiempo por el instante dado. En el gráfico, partís del eje del tiempo y leés la altura del punto de la curva.</dd>
+          <dt><strong>Cuánto cambió una magnitud entre dos momentos</strong></dt>
+          <dd>Si tenés la función de esa magnitud, restá su valor inicial al final. El incremento queda en la misma unidad que la función y puede ser negativo.</dd>
+          <dt><strong>A qué ritmo promedio cambió en un tramo</strong></dt>
+          <dd>Dividí ese incremento por el tiempo transcurrido. Es la pendiente de la recta que une los dos puntos del gráfico, no una lectura en uno de los extremos.</dd>
+          <dt><strong>A qué ritmo está cambiando justo ahora</strong></dt>
+          <dd>Derivá y evaluá en el instante pedido: buscás la pendiente de la tangente. Si el modelo arranca ahí, solo podés acercarte desde tiempos posteriores.</dd>
+          <dt><strong>A qué valor se acerca una magnitud</strong></dt>
+          <dd>Calculá un límite. Por ejemplo, para saber hacia qué temperatura se acerca un sistema al pasar mucho tiempo, mirá la tendencia, no una lectura en un tiempo grande elegida al azar. Acercarse no implica llegar.</dd>
+          <dt><strong>Cuánto cambió una cantidad cuando solo conocés su tasa</strong></dt>
+          <dd>Usá una integral definida para sumar los aportes de la tasa en el intervalo, como en <a href="#tasa-a-cantidad">De una tasa a una cantidad</a>. Cada aporte tiene unidades de tasa por tiempo. Si la tasa cambia de signo, revisá si te piden el saldo o la distancia, como en <a href="#signos">Acumulaciones y signos</a>.</dd>
+          <dt><strong>La función que da la cantidad en cualquier instante</strong></dt>
+          <dd>Si partís de su derivada, <a href="#reglas">buscá las primitivas</a> y usá el valor inicial para elegir una. Sin ese dato u otro equivalente, solo tenés una familia. No es lo mismo pedir una función que un total para un tramo: <a href="#distinguir-tres-objetos">compará los tres objetos</a>.</dd>
+          <dt><strong>El instante en que se cumple una condición</strong></dt>
+          <dd>Planteá una ecuación si te piden cuándo se iguala una meta, o una desigualdad si te piden cuándo se supera. Elegí la función de la magnitud que se compara: si la meta es una cantidad y solo te dieron la tasa, primero construí el acumulado. Revisá qué soluciones quedan dentro del dominio en <a href="#instante">Encontrar un instante desconocido</a>.</dd>
+        </dl>
+
+        <h3 id="ejemplo-lecturas-nivel">Ejemplo: una lectura no es un cambio</h3>
+        <p>Un sensor mide la altura del agua en centímetros durante los primeros 4 s. Su lectura está dada por <math data-speech="El nivel del agua en centímetros es diez más el tiempo al cuadrado"><mrow><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>10</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>. Mirá qué cambia cuando cambiás la pregunta:</p>
+        <ul>
+          <li><strong>¿Qué marca a los 2 s?</strong> Evaluá: al 10 le sumás el cuadrado de 2 y obtenés 14 cm.</li>
+          <li><strong>¿Cuánto subió del segundo 1 al segundo 2?</strong> La primera lectura era de 11 cm y la segunda de 14 cm: el incremento fue de 3 cm.</li>
+          <li><strong>¿A qué ritmo medio subió en ese tramo?</strong> Dividí esos 3 cm por la duración de 1 s: 3 cm/s. Aunque acá se repite el número, la unidad y el significado cambiaron.</li>
+          <li><strong>¿A qué ritmo subía justo a los 2 s?</strong> La derivada del nivel es el doble del tiempo. A los 2 s da 4 cm/s, no 3 cm/s: la subida al final era más rápida que el promedio de ese tramo.</li>
+        </ul>
+        <p>No hubo que integrar: ya tenías la función de nivel y podías leer sus valores o medir sus cambios. La velocidad con que sube el agua no es el nivel ni el volumen: decir «4 cm/s» describe cómo cambia la altura.</p>
+
+        <h3 id="actividad-aire">Transferencia: una caja que se enfría</h3>
+        <p>Al sacar una caja de una cámara caliente, su temperatura en grados Celsius se modela por <math data-speech="La temperatura es veinte más ocho por la exponencial de menos te"><mrow><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>8</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow></math>, donde <var>t</var> es el tiempo en minutos desde que la sacaste. ¿A qué temperatura se acerca si la dejás afuera mucho tiempo? ¿Cuándo marca 24 °C? Seguí el protocolo y explicá por qué los dos pedidos no buscan la misma magnitud.</p>
+        <details id="pista-aire">
+          <summary>Ver una pista sobre tendencia y lectura</summary>
+          <p>Cuando pasan muchos minutos, ¿qué le pasa al término exponencial? Para el otro pedido ya conocés la lectura del termómetro: ¿qué dato falta?</p>
+        </details>
+        <details id="solucion-aire">
+          <summary>Consultar la solución de la caja</summary>
+          <p>Para la tendencia, calculá el límite cuando el tiempo crece sin cota: la exponencial tiende a cero. La temperatura se acerca a 20 °C desde arriba, sin alcanzar ese valor en un tiempo finito según el modelo.</p>
+          <p>Para saber cuándo marca 24 °C, igualá la temperatura a 24. Restá 20 y dividí por 8: la exponencial debe valer un medio. Tomá logaritmo natural y cambiá el signo; el único instante es <math data-speech="El tiempo es el logaritmo natural de dos, aproximadamente cero coma sesenta y nueve"><mrow><mi>t</mi><mo>=</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0,69</mn></mrow></math> minutos. Está después de la salida de la cámara y, al reemplazar el valor exacto, el término exponencial aporta 4 °C sobre los 20 °C de referencia: la lectura es la pedida. Fijate cómo se aísla la exponencial también en <a href="#ram-tp4">el ejemplo de la RAM</a>.</p>
+        </details>
+
+        <h3 id="actividad-energia">Transferencia: el contador de un calentador</h3>
+        <p>Durante una prueba de 5 s, un calentador entrega potencia en watts según <math data-speech="La potencia es dos más el tiempo"><mrow><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mi>t</mi></mrow></math>, con <var>t</var> en segundos. El contador de energía ya marcaba 5 J al iniciar la prueba. ¿Cuánta energía nueva entregó en los primeros 2 s? ¿Cuándo marca 21 J el contador? Antes de calcular, anotá cuál de los pedidos incluye la lectura que ya estaba al inicio.</p>
+        <details id="pista-energia">
+          <summary>Ver una pista sobre lo nuevo y lo registrado</summary>
+          <p>Un watt es un joule por segundo. Una lectura de potencia no es una lectura del contador. ¿Te hace falta conocer el valor inicial del contador para los dos pedidos?</p>
+        </details>
+        <details id="solucion-energia">
+          <summary>Consultar la solución del calentador</summary>
+          <p>Para los joules nuevos, acumulá la potencia de 0 a 2 s. Una primitiva es <math data-speech="Dos por el tiempo más el tiempo al cuadrado dividido por dos"><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>. Al evaluarla en 2 y restar su valor en 0, resultan 6 J nuevos. Podés confirmar el total con el área del trapecio: la potencia sube en línea recta de 2 a 4 W en 2 s.</p>
+          <p>Para la lectura del contador, sumale los 5 J iniciales a la primitiva, que valía cero al inicio. Igualá esa lectura a la meta. Restá 21 y multiplicá por dos para obtener la ecuación factorizable:</p>
+          <div class="notebook-scroll" tabindex="0" role="region" aria-label="Ecuación de la meta del contador de energía">
+            <math display="block" data-speech="Cinco más dos te más te al cuadrado sobre dos debe dar veintiuno; equivale a que te menos cuatro por te más ocho sea cero"><mrow><mn>5</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>=</mo><mn>21</mn><mo>⇔</mo><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>t</mi><mo>+</mo><mn>8</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
+          </div>
+          <p>Descartá −8 s, que cae fuera de la prueba. A los 4 s la energía nueva es de 16 J y el contador marca justo 21 J. La potencia es positiva durante la prueba, así que el contador no vuelve a pasar por esa marca.</p>
+        </details>
+
+        <h3 id="mapa-diciembre">Qué preparar para cada problema de diciembre</h3>
+        <p>Leé los enunciados antes de hacer cuentas. La tabla te orienta sobre las decisiones de cada problema; no reemplaza tu planteo ni da sus respuestas.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Correspondencias entre los problemas de diciembre y las herramientas del cuaderno">
+          <table id="tabla-diciembre">
+            <caption>Los siete problemas de diciembre: qué usar y dónde repasarlo</caption>
+            <thead>
+              <tr><th scope="col">Enunciado</th><th scope="col">Herramientas que pide</th><th scope="col">Dónde prepararlas</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#dron">1. Dron</a></th>
+                <td>Derivada por derecha al despegar, gráfico de altura y tangente; ecuación cuadrática de altura para el techo de 20 m; evaluación en 5 s para el vuelo sin techo. No pide integrar.</td>
+                <td><a href="#mapa-decisiones">Valor, pendiente y ecuación</a>; <a href="#instante">instante y dominio</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#temperatura-de-un-reactor-químico">2. Temperatura de un reactor químico</a></th>
+                <td>Derivada: leé el signo inicial y compará las tasas instantáneas. Límite a largo plazo: identificá la temperatura de estabilización. No pide integrar.</td>
+                <td><a href="#mapa-decisiones">Tasa instantánea y tendencia</a>; <a href="#actividad-aire">modelo exponencial de la caja</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#consumo-total-de-combustible">3. Consumo total de combustible</a></th>
+                <td>Convertí distancia y velocidad del viaje en duración (1,5 h). Integrá la tasa en L/h para los litros de los primeros 2 h y del viaje; planteá una ecuación sobre el acumulado para el tanque de 45 L. El inciso que dice «consumo instantáneo» pide una tasa, que ya está dada, no el total acumulado.</td>
+                <td><a href="#tasa-a-cantidad">De tasa a cantidad</a>; <a href="#regla-de-barrow">integrar en un intervalo</a>; <a href="#instante">alcanzar una meta</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">4. Frenado de una moto</a></th>
+                <td>Integrá la aceleración y usá la velocidad inicial; resolvé cuándo la velocidad se hace cero. Integrá la velocidad hasta esa primera detención para la distancia: antes de detenerse sigue avanzando.</td>
+                <td><a href="#reconstruir">Reconstruir con un valor inicial</a>; <a href="#instante">buscar el instante</a>; <a href="#ejemplo-carro-riel">distancia y desplazamiento</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">5. Crecimiento de una colonia bacterial</a></th>
+                <td>Integrá la tasa exponencial, fijá la constante con la población inicial y evaluá a las 5 h. La población final no es solo el incremento.</td>
+                <td><a href="#reglas">Primitiva de una exponencial</a>; <a href="#reconstruir">condición inicial</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/examen-simulacro.html#helicoptero">6. Simulacro de helicópteros</a></th>
+                <td>Con la altura dada, evaluá y compará lecturas; usá ecuaciones para el contacto con el suelo y derivadas para comparar velocidades y ubicar el máximo. Con la velocidad del V2, integrá para buscar la función de altura: el original no da su altura inicial, así que dejá la constante o explicitá el supuesto que uses al comparar alturas absolutas. Para combustible y costo importa la distancia recorrida, no la diferencia de altura si hay ida y vuelta.</td>
+                <td><a href="#mapa-decisiones">Lecturas y pendientes</a>; <a href="#distinguir-tres-objetos">primitiva y acumulación</a>; <a href="#signos">distancia con cambios de sentido</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../material/texto/mesa-diciembre-cohete.html#consignas">7. Mesa de diciembre: cohete</a></th>
+                <td>Armá el modelo lineal con los datos exactos. Acumulá la velocidad para obtener la altura y sus incrementos; usá ecuaciones para los umbrales de altura y una desigualdad para el aviso que exige superar una velocidad. Respetá el intervalo anotado en el enunciado. La pendiente de la velocidad permite identificar el modelo; para el combustible y su costo, usá la distancia obtenida al integrar la velocidad.</td>
+                <td><a href="#reconstruir">Altura desde una tasa y una condición inicial</a>; <a href="#regla-de-barrow">acumular por tramos</a>; <a href="#instante">umbrales dentro del dominio</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="actividad-integradora-eva2">Actividad integradora: volver a la descarga de EVA2</h3>
+        <p><strong>Práctica basada en <a href="../material/pdf/eva2.pdf">EVA2</a> y en la <a href="../conocimiento/05-integracion.md">ficha de integración</a>.</strong> Una instalación se conecta con otra a 78 km. La prueba arranca en el segundo cero y <var>t</var> mide segundos desde ese instante. La tasa de descarga está dada por:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Modelo y dominio de la tasa de descarga en EVA2">
+          <math display="block" data-speech="La tasa en megabits por segundo es cien por uno menos la exponencial de menos cero coma cinco te, para tiempos desde cero en adelante"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>100</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup><mo>)</mo></mrow><mo>,</mo><mspace width="0.6em"/><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>
+        </div>
+        <p><strong>No mezcles el modelo ni las unidades.</strong> EVA2 usa 100 y 0,5, en Mbps (megabits por segundo). El <a href="#descarga-tp4">ejercicio de descarga del TP4</a> usa 50 y 0,3, en MB/s (megabytes por segundo). Un byte contiene ocho bits. Con prefijos decimales equivalentes, <math data-speech="Un megabyte por segundo equivale a ocho megabits por segundo"><mrow><mn>1</mn><mtext> MB/s</mtext><mo>=</mo><mn>8</mn><mtext> Mbps</mtext></mrow></math>. La cantidad transferida se mide aquí en megabits (Mbits), la tasa en Mbps y el tiempo en segundos. Los 78 km describen el enlace: no son un tiempo ni un extremo del intervalo de descarga.</p>
+        <p>Seguí los <a href="#protocolo-eleccion">seis pasos</a> en cada pedido. Antes de hacer cuentas, anotá la magnitud buscada, el intervalo o instante que te interesa y la unidad de la respuesta.</p>
+        <ol>
+          <li>El inspector anota una primera lectura a los 4 s. ¿Qué marca el medidor? Dos segundos después anota otra: ¿cuánto aumentó la lectura?</li>
+          <li>¿A qué ritmo empieza a aumentar la tasa de descarga? ¿Cómo se ve esa respuesta en el gráfico de la tasa?</li>
+          <li>¿Cuántos datos se descargaron en los primeros 2 s? Describí qué zona del gráfico representa el resultado.</li>
+          <li>Entre 10 y 15 s, el gráfico de la tasa es creciente pero casi horizontal, cerca de 100 Mbps. A partir de esa información, da una estimación sencilla de los datos descargados en ese tramo. ¿Queda por arriba o por abajo de la cantidad real?</li>
+          <li>Distintos contadores podrían traer datos de antes de la prueba. ¿Qué funciones describirían sus lecturas con esta tasa? ¿Cuál mostraría solo los datos descargados desde el inicio?</li>
+        </ol>
+        <details id="pista-eva2-magnitudes">
+          <summary>Ver una pista para distinguir los pedidos</summary>
+          <p>En el primer pedido comparás lecturas del medidor; en el segundo, querés saber a qué ritmo se mueve una lectura justo al arrancar. En los pedidos de datos, combiná las unidades del eje vertical y del horizontal. Para el último, preguntate cuánto debería marcar al inicio un contador que solo registra lo nuevo.</p>
+        </details>
+        <details id="pista-eva2-grafico">
+          <summary>Ver una pista sobre el tramo casi horizontal</summary>
+          <p>Para estimar, dibujá un rectángulo de base igual a la duración del tramo. Su altura es la tasa a la que se acerca la curva. Compará el borde superior con la curva sobre todo el tramo, como en <a href="#rectangulo-a-integral">Del rectángulo a la integral</a>.</p>
+        </details>
+        <details id="solucion-eva2">
+          <summary>Consultar la resolución y sus comprobaciones</summary>
+          <ol>
+            <li><strong>Lectura y aumento.</strong> Evaluá a los 4 s: la primera lectura es aproximadamente 86,47 Mbps. La segunda medición es a los 6 s. Restá la primera tasa a la segunda, sin redondear antes de restar: <math data-speech="La tasa a los seis segundos menos la tasa a los cuatro es cien por la diferencia entre la exponencial de menos dos y la de menos tres"><mrow><mi>v</mi><mo>(</mo><mn>6</mn><mo>)</mo><mo>−</mo><mi>v</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>100</mn><mrow><mo>(</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow></mrow></math>. La lectura aumentó aproximadamente 8,55 Mbps. No dividas por 2 s: eso daría el ritmo medio de cambio de la tasa, en Mbps/s, no su incremento.</li>
+            <li><strong>Ritmo al inicio.</strong> Derivá la tasa, no el contador de datos. El término constante desaparece y la cadena multiplica el coeficiente de la exponencial por −0,5: <math data-speech="La derivada de la tasa es cincuenta por la exponencial de menos cero coma cinco te"><mrow><msup><mi>v</mi><mo>′</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>50</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup></mrow></math>. Al inicio la exponencial vale uno: da 50 Mbps/s. Es la pendiente de la tangente al gráfico de la tasa, vista desde los tiempos posteriores al inicio. No significa que se descarguen 50 Mbits en el primer segundo.</li>
+            <li><strong>Datos de 0 a 2 s.</strong> Integrá la tasa sobre ese intervalo. Para aplicar <a href="#regla-de-barrow">Barrow</a>, una primitiva es <math data-speech="Cien por el tiempo más doscientos por la exponencial de menos cero coma cinco te"><mrow><mn>100</mn><mi>t</mi><mo>+</mo><mn>200</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup></mrow></math>: al derivarla, el factor −0,5 transforma el 200 en −100. Evaluá la primitiva en 2 y restale su valor en 0:
+              <div class="notebook-scroll" tabindex="0" role="region" aria-label="Acumulación exacta en los primeros dos segundos de EVA2">
+                <math display="block" data-speech="La integral de la tasa desde cero hasta dos segundos da doscientos más doscientos sobre e menos doscientos; es decir, doscientos sobre e, aproximadamente setenta y tres coma cincuenta y ocho megabits"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>200</mn><mo>+</mo><mfrac><mn>200</mn><mi mathvariant="normal">e</mi></mfrac><mo>−</mo><mn>200</mn><mo>=</mo><mfrac><mn>200</mn><mi mathvariant="normal">e</mi></mfrac><mo>≈</mo><mn>73,58</mn><mtext> Mbits</mtext></mrow></math>
+              </div>
+              Es el área entre la curva de la tasa y el eje del tiempo de 0 a 2 s: como la tasa no es negativa, todos los aportes cuentan a favor. La unidad es cantidad transferida, no Mbps.</li>
+            <li><strong>Estimación de 10 a 15 s.</strong> Sin integrar, usá un rectángulo de base 5 s y altura 100 Mbps. Da cerca de 500 Mbits. El borde superior queda por encima de la curva: el modelo se acerca a 100 Mbps pero no llega, así que es una estimación por exceso, no un total exacto.</li>
+            <li><strong>Familia y contador desde el inicio.</strong> A la primitiva que usaste para el área, sumale una constante <var>C</var> en Mbits: distintas lecturas iniciales no cambian la tasa. Si llamás <var>D</var> a los datos nuevos, al comenzar todavía no se descargó nada. La primitiva sin constante vale 200 Mbits en cero, así que elegí <var>C</var> igual a −200 Mbits:
+              <div class="notebook-scroll" tabindex="0" role="region" aria-label="Función de datos descargados desde el inicio de EVA2">
+                <math display="block" data-speech="Los megabits descargados hasta te son cien por te más doscientos por la exponencial de menos cero coma cinco te, menos doscientos"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>100</mn><mi>t</mi><mo>+</mo><mn>200</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,5</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>200</mn></mrow></math>
+              </div>
+              Comprobá que los dos términos de 200 se cancelan al inicio y que al derivar recuperás la tasa. Al evaluar a los 2 s, recuperás la cantidad del tercer pedido. La tasa inicial y la cantidad inicial valen cero en este modelo, pero miden cosas distintas.</li>
+          </ol>
+        </details>
+        <p>Para seguir con diciembre, elegí un enunciado de la tabla y escribí tu planteo antes de volver a la columna de herramientas. Si tu cuenta da litros por hora cuando el pedido era litros, o metros cuando te pedían un instante, volvé al paso de interpretar el pedido.</p>
       </article>
       <article id="fuentes">
         <h2>8. Fuentes y alcance</h2>

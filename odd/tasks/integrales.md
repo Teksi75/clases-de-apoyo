@@ -26,7 +26,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 - T3 · S5, S6, S12 · worker acotado · Verificación del TP4 contra el PDF y capítulos 1–2 (de una tasa a una cantidad; reconstruir una función) · verificado · commit de este corte.
 - T4 · S5, S12 · worker acotado · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · verificado · commit de este corte.
 - T5 · S5, S6, S12 · worker acotado · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · verificado · commit de este corte.
-- T6 · S5, S7, S12 · inline · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · pendiente · commit pendiente.
+- T6 · S5, S7, S12 · worker acotado · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · verificado · commit de este corte.
 - T7 · S8 · inline · Recursos gráficos e interactivos localizados, con explicación textual equivalente · pendiente · commit pendiente.
 - T8 · S9, S11 · inline · Validación integral: pruebas, teclado, reflujo, rutas, ausencia de voz, diciembre intacto · pendiente · commit pendiente.
 - T9 · S10, S11 · inline · Vista previa, matriz de cobertura, informe de validación y propuesta de integración documentada sin ejecutar · pendiente · commit pendiente.
@@ -1296,3 +1296,11 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Elaboración cuadrática sobre el hilo del ejercicio 4: `4t + t² = 32` da raíces 4 y −8 s; solo 4 s pertenece a `0 ≤ t ≤ 5` y reproduce 16 + 16 MB.
 - Ejercicio 5 confirmado en 400 J. Unidades: `1 kB = 1000 B`, `1 KiB = 1024 B`, `1 MB/s = 8 Mbps`.
 - Verificación del padre: 5 pruebas de contrato OK; sin atributos de voz, un solo `<script>` (el módulo compartido), ninguna fórmula sin `data-speech`, ningún `<details>` abierto, ids únicos.
+
+### L8 — capítulo 7 y actividad integradora (T6)
+
+- Capítulo 7 entrena el protocolo de seis pasos (magnitudes, qué se pide, herramienta, justificación, resolución, comprobación e interpretación) y agrega un mapa de decisiones, dos actividades de transferencia sin operación indicada y una actividad integradora construida sobre los objetivos reales de EVA2.
+- Tabla `#tabla-diciembre` con las siete filas de diciembre, `<caption>`, encabezados y contenedor `.notebook-scroll`: distingue con honestidad qué problemas requieren integrar (combustible, moto, colonia, parte del simulacro de helicóptero y parte de la mesa del cohete) y cuáles no (dron, reactor químico), y señala que el original no explicita la altura inicial del V2.
+- EVA2 incorporada como referencia obligatoria con su modelo `v(t) = 100(1 − e^(−0,5t))` en Mbps: `D(t) = 100t + 200e^(−0,5t) − 200` Mbits, `D(2) = 200/e ≈ 73,58` Mbits, incremento ≈ 8,55 Mbps, `v′(0) = 50` Mbps/s y estimación sin integrales de 500 Mbits entre 10 y 15 s. Se mantiene la distinción con el TP4 (`50` y `0,3` en MB/s) y la equivalencia `1 MB/s = 8 Mbps`.
+- Verificación del padre: 5 pruebas de contrato OK; ninguna resolución de diciembre filtrada en el cuaderno (barrido de los resultados de los solucionarios); 86 fórmulas MathML todas con `data-speech`; 20 bloques `<details>` cerrados; ids únicos; un solo `<script>` y ningún atributo de voz.
+- Los enlaces a diciembre apuntan a los enunciados publicados con anclas verificadas (`#dron`, `#temperatura-de-un-reactor-químico`, `#consumo-total-de-combustible`, `#frenado-de-una-moto`, `#crecimiento-de-una-colonia-bacterial`, `#helicoptero`, `#consignas`).
