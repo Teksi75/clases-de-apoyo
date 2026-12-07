@@ -19,7 +19,7 @@ Materiales, ejercicios y evaluaciones de clases de apoyo en distintas materias. 
 Base de conocimiento y planificación inicial para preparar clases a partir de material de Matemática de 5.º año y un libro de consulta de cálculo.
 
 1. Abrir el [cuaderno de teoría en HTML: Funciones / Límites](teoria/index.html), con ambos apuntes completos, fórmulas e índice navegable sin conexión. Se conservan la [guía y fuentes editables](teoria/README.md): [funciones](teoria/01-funciones.md) y [límites, asíntotas y continuidad](teoria/02-limites.md), con conceptos desarrollados, ejemplos y autocontrol. Consultar el [índice de conocimiento](conocimiento/README.md) para ubicar temas y ejercicios.
-2. Recorrer la [secuencia de clases propuesta](planificacion/secuencia.md).
+2. Recorrer la [secuencia de clases propuesta](planificacion/secuencia.html).
 3. Abrir los [diagnósticos en HTML](evaluaciones/diagnosticos/index.html) para leerlos e imprimirlos en el navegador. Las [fuentes editables en Markdown](evaluaciones/diagnosticos/README.md) se conservan. Las pruebas son exclusivamente de Matemática y permiten ajustar el punto de partida.
 4. Usar la [primera clase: funciones y modelos](clases/analisis/clase-01.md) según los resultados del diagnóstico.
 5. Como material de consulta adicional, los [exámenes de diagnóstico de Stewart en HTML](evaluaciones/stewart/index.html) reúnen álgebra, geometría analítica, funciones y trigonometría, con desarrollos y respuestas. También está disponible el [extracto original en PDF](material/pdf/stewart-examenes-diagnostico.pdf). Son las páginas 22 a 26 del [libro completo](material/pdf/JAMES_STEWART_Sexta_edicion_Sexta_edicio.pdf); en el libro están numeradas xx a xxiv.

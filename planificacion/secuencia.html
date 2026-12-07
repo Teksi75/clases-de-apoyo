@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis Matemático · Preparación para el examen de diciembre</title>
+  <link rel="stylesheet" href="../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <link rel="stylesheet" href="secuencia.css">
+  <script type="module" src="../assets/shared/notebook.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<svg class="route-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="icon-graph" viewBox="0 0 24 24"><path d="M3 3v18h18M5 17c3 0 4-11 7-11s4 11 8 11"/></symbol>
+  <symbol id="icon-limit" viewBox="0 0 24 24"><path d="M3 17h18m-4-4 4 4-4 4M4 9h11m-3-3 3 3-3 3"/></symbol>
+  <symbol id="icon-slope" viewBox="0 0 24 24"><path d="M3 20h18M4 20l15-15M9 17l5-8 6 1"/></symbol>
+  <symbol id="icon-area" viewBox="0 0 24 24"><path d="M3 3v18h18M5 19v-5h4v5m2 0v-8h4v8m2 0V7h4v12"/></symbol>
+  <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="icon-exam" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M8 3h8v4H8zM8 14l2 2 5-5"/></symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+  <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5L4 15ZM13 6l5 5"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="icon-extra" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8"/></symbol>
+  <symbol id="icon-map" viewBox="0 0 24 24"><path d="M3 4h6v6H3zm12 0h6v6h-6zM3 14h6v6H3zm12 0h6v6h-6z"/></symbol>
+</svg>
+<div class="notebook-frame">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Guía de estudio</span></div>
+  <main class="notebook-reading route" id="contenido" data-reading-content tabindex="-1">
+    <header class="route-header" id="análisis-matemático--preparación-para-el-examen-de-diciembre">
+      <span class="route-anchor" id="secuencia-propuesta-de-análisis-matemático"></span>
+      <p class="notebook-label">6 encuentros · Diciembre</p>
+      <h1>Análisis Matemático</h1>
+      <p class="notebook-subtitle">Preparación para el examen de diciembre</p>
+      <p>Avanzá encuentro por encuentro. Estudiá, practicá y comprobá tus conocimientos antes de continuar.</p>
+    </header>
+    <nav class="route-map" id="los-seis-encuentros" aria-labelledby="mapa-titulo" tabindex="-1">
+      <span class="route-anchor" id="recorrido-y-evidencias"></span>
+      <h2 id="mapa-titulo">Mapa del recorrido</h2>
+      <ol>
+        <li><a href="#1-funciones-y-modelos"><span class="route-number">01</span><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-graph"/></svg><span>Funciones y modelos</span></a></li>
+        <li><a href="#2-límites-y-continuidad"><span class="route-number">02</span><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-limit"/></svg><span>Límites y continuidad</span></a></li>
+        <li><a href="#3-derivadas-valor-tasa-y-tendencia"><span class="route-number">03</span><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-slope"/></svg><span>Derivadas</span></a></li>
+        <li><a href="#4-integrales-reconstruir-y-acumular"><span class="route-number">04</span><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-area"/></svg><span>Integrales</span></a></li>
+        <li><a href="#5-integración-elegir-la-herramienta"><span class="route-number">05</span><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-layers"/></svg><span>Integración de conocimientos</span></a></li>
+        <li><a href="#6-simulacro-y-devolución"><span class="route-number">06</span><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-exam"/></svg><span>Simulacro de examen</span></a></li>
+      </ol>
+    </nav>
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <section class="route-method" aria-labelledby="cómo-trabajar">
+      <h2 id="cómo-trabajar">Cómo trabajar</h2>
+      <ol type="1">
+<li>Leé la teoría indicada y seguí un ejemplo resuelto del apunte o
+cuaderno.</li>
+<li>Intentá la práctica prioritaria sin abrir las soluciones. Anotá qué
+te piden, qué herramienta elegís y en qué unidades esperás el
+resultado.</li>
+<li>Compará tu procedimiento con la resolución si está disponible. Si
+no, usá la comprobación indicada.</li>
+<li>Guardá el primer intento y anotá las dudas para revisar con tu
+docente.</li>
+</ol>
+    </section>
+    <article class="route-lesson" id="1-funciones-y-modelos" tabindex="-1" aria-labelledby="encuentro-1-titulo">
+      <p class="notebook-label">Encuentro 1 de 6</p>
+      <h2 id="encuentro-1-titulo">Funciones y modelos</h2>
+      <section class="route-stage" data-stage="study">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-book"/></svg> Estudiá</h3>
+        <p>dominio, raíces y vértice en el <a
+href="../teoria/index.html#funciones">apunte de Funciones</a> y en la <a
+href="../clases/analisis/clase-01.html">Clase 1: Funciones y
+modelos</a>.</p>
+      </section>
+      <section class="route-stage" data-stage="practice">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pencil"/></svg> Practicá</h3>
+        <p><a href="../material/pdf/eva1.pdf">EVA1,
+incisos a–d</a>. Modelá el tiro libre con una parábola y explicá qué
+parte del gráfico describe la situación.</p>
+      </section>
+      <section class="route-stage" data-stage="check">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Comprobá</h3>
+        <p>consultá la <a
+href="../evaluaciones/eva1.html">resolución de EVA1</a>. Antes de
+avanzar, explicá qué significan las raíces y el vértice y justificá el
+dominio en el contexto del tiro.</p>
+      </section>
+      <nav class="route-step" aria-label="Navegación del encuentro 1">
+        <a href="#los-seis-encuentros"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-map"/></svg> Mapa del recorrido</a>
+        <a href="#2-límites-y-continuidad">Siguiente<span class="route-sr">: Límites y continuidad</span> →</a>
+      </nav>
+    </article>
+    <article class="route-lesson" id="2-límites-y-continuidad" tabindex="-1" aria-labelledby="encuentro-2-titulo">
+      <p class="notebook-label">Encuentro 2 de 6</p>
+      <h2 id="encuentro-2-titulo">Límites y continuidad</h2>
+      <section class="route-stage" data-stage="study">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-book"/></svg> Estudiá</h3>
+        <p><a
+href="../teoria/index.html#limites">límites, asíntotas y
+continuidad</a>. Repasá valor puntual, límites laterales, factorización
+de <code>0/0</code> y saltos.</p>
+      </section>
+      <section class="route-stage" data-stage="practice">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pencil"/></svg> Practicá</h3>
+        <p>en el <a
+href="../material/pdf/TP2%20LIMITES.pdf">TP2</a>, hacé el
+<strong>ejercicio 1, ítems 2, 3 y 19</strong> (p. 1: laterales y valor
+en el mismo punto); el <strong>ejercicio 3, ítem 1</strong> y el
+<strong>ejercicio 4, ítem 1</strong> (p. 2: factorización y asíntota
+vertical); y el <strong>Desafío grupal 1, ítem 3</strong> (p. 3:
+peaje).</p>
+      </section>
+      <section class="route-stage" data-stage="check">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Comprobá</h3>
+        <p>revisá las resoluciones de <a
+href="../evaluaciones/tp2.html#ej1">lectura gráfica</a>, <a
+href="../evaluaciones/tp2.html#ej3">factorización</a>, <a
+href="../evaluaciones/tp2.html#ej4">asíntota</a> y <a
+href="../evaluaciones/tp2.html#peaje">peaje</a>. Explicá por qué un
+límite puede diferir del valor puntual y qué restricción del dominio se
+conserva al factorizar.</p>
+      </section>
+      <nav class="route-step" aria-label="Navegación del encuentro 2">
+        <a href="#1-funciones-y-modelos">← Anterior<span class="route-sr">: Funciones y modelos</span></a>
+        <a href="#los-seis-encuentros"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-map"/></svg> Mapa del recorrido</a>
+        <a href="#3-derivadas-valor-tasa-y-tendencia">Siguiente<span class="route-sr">: Derivadas</span> →</a>
+      </nav>
+    </article>
+    <article class="route-lesson" id="3-derivadas-valor-tasa-y-tendencia" tabindex="-1" aria-labelledby="encuentro-3-titulo">
+      <span class="route-anchor" id="práctica-integradora-opcional--diciembre"></span>
+      <p class="notebook-label">Encuentro 3 de 6</p>
+      <h2 id="encuentro-3-titulo">Derivadas: valor, tasa y tendencia</h2>
+      <section class="route-stage" data-stage="study">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-book"/></svg> Estudiá</h3>
+        <p><a
+href="../derivadas/index.html#reglas">reglas de derivación</a> y <a
+href="../derivadas/index.html#cadena">regla de la cadena</a> en el
+cuaderno de Derivadas. Relacioná la pendiente de la tangente con la
+velocidad instantánea.</p>
+      </section>
+      <section class="route-stage" data-stage="practice">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pencil"/></svg> Practicá</h3>
+        <p><a
+href="../material/pdf/tp3%20derivadas.pdf">TP3</a>, <strong>ejercicio 1,
+ítem 1</strong> (p. 1) y <strong>ejercicio 2, ítem 6</strong> (p. 2).
+Después resolvé los enunciados de <a
+href="../material/texto/ejercicios-diciembre.html#dron">dron</a> y <a
+href="../material/texto/ejercicios-diciembre.html#reactor">reactor
+químico</a>.</p>
+      </section>
+      <section class="route-stage" data-stage="check">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Comprobá</h3>
+        <p>compará con las resoluciones de <a
+href="../evaluaciones/diciembre/ejercicios.html#dron">dron</a> y <a
+href="../evaluaciones/diciembre/ejercicios.html#temperatura-de-un-reactor-químico">reactor</a>.
+Explicá cuándo alcanza con evaluar, cuándo hace falta derivar y por qué
+la temperatura de estabilización se busca con un límite.</p>
+      </section>
+      <nav class="route-step" aria-label="Navegación del encuentro 3">
+        <a href="#2-límites-y-continuidad">← Anterior<span class="route-sr">: Límites y continuidad</span></a>
+        <a href="#los-seis-encuentros"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-map"/></svg> Mapa del recorrido</a>
+        <a href="#4-integrales-reconstruir-y-acumular">Siguiente<span class="route-sr">: Integrales</span> →</a>
+      </nav>
+    </article>
+    <article class="route-lesson" id="4-integrales-reconstruir-y-acumular" tabindex="-1" aria-labelledby="encuentro-4-titulo">
+      <p class="notebook-label">Encuentro 4 de 6</p>
+      <h2 id="encuentro-4-titulo">Integrales: reconstruir y acumular</h2>
+      <section class="route-stage" data-stage="study">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-book"/></svg> Estudiá</h3>
+        <p>en el <a
+href="../integrales/index.html">cuaderno de Integrales</a>, repasá <a
+href="../integrales/index.html#reconstruir">primitivas y condición
+inicial</a> y <a
+href="../integrales/index.html#tasa-a-cantidad">acumulación de una
+tasa</a>.</p>
+      </section>
+      <section class="route-stage" data-stage="practice">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pencil"/></svg> Practicá</h3>
+        <p><a
+href="../material/pdf/tp4%20integrales.pdf">TP4</a>, <strong>ejercicio
+1, ítem 1</strong> (p. 1) y <strong>ejercicio 4, ítem 3</strong> (pp.
+1–2). Después resolvé los enunciados de <a
+href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">colonia
+bacteriana</a> y <a
+href="../material/texto/ejercicios-diciembre.html#consumo-total-de-combustible">consumo
+de combustible</a>. El inciso 3 de combustible dice «consumo
+instantáneo», aunque la tasa ya está dada: distinguí esa tasa del
+consumo acumulado.</p>
+      </section>
+      <section class="route-stage" data-stage="check">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Comprobá</h3>
+        <p>cotejá tus planteos con las resoluciones
+de <a
+href="../evaluaciones/diciembre/ejercicios.html#crecimiento-de-una-colonia-bacterial">colonia</a>
+y <a
+href="../evaluaciones/diciembre/ejercicios.html#consumo-total-de-combustible">combustible</a>.
+Derivá para verificar la reconstrucción, probá la condición inicial y
+controlá qué unidades quedan al integrar.</p>
+      </section>
+      <nav class="route-step" aria-label="Navegación del encuentro 4">
+        <a href="#3-derivadas-valor-tasa-y-tendencia">← Anterior<span class="route-sr">: Derivadas</span></a>
+        <a href="#los-seis-encuentros"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-map"/></svg> Mapa del recorrido</a>
+        <a href="#5-integración-elegir-la-herramienta">Siguiente<span class="route-sr">: Integración de conocimientos</span> →</a>
+      </nav>
+    </article>
+    <article class="route-lesson" id="5-integración-elegir-la-herramienta" tabindex="-1" aria-labelledby="encuentro-5-titulo">
+      <p class="notebook-label">Encuentro 5 de 6</p>
+      <h2 id="encuentro-5-titulo">Integración: elegir la herramienta</h2>
+      <section class="route-stage" data-stage="study">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-book"/></svg> Estudiá</h3>
+        <p><a
+href="../integrales/index.html#elegir-herramienta">cómo elegir la
+herramienta</a> según te pidan un valor, un incremento, un límite, una
+tasa instantánea o una acumulación.</p>
+      </section>
+      <section class="route-stage" data-stage="practice">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pencil"/></svg> Practicá</h3>
+        <p><a
+href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">frenado
+de una moto</a> y <a href="../material/pdf/eva2.pdf">EVA2, incisos a, b
+y d</a> (p. 1): datos acumulados, incremento de la velocidad de descarga
+y tasa instantánea de cambio de esa velocidad.</p>
+      </section>
+      <section class="route-stage" data-stage="check">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Comprobá</h3>
+        <p>consultá la <a
+href="../evaluaciones/diciembre/ejercicios.html#frenado-de-una-moto">resolución
+de la moto</a> y la <a
+href="../material/texto/eva2-transcripcion.html">revisión de EVA2</a>.
+Justificá por qué integrás solo hasta que la moto se detiene y
+diferenciá Mbits, Mbps y Mbps por segundo.</p>
+      </section>
+      <nav class="route-step" aria-label="Navegación del encuentro 5">
+        <a href="#4-integrales-reconstruir-y-acumular">← Anterior<span class="route-sr">: Integrales</span></a>
+        <a href="#los-seis-encuentros"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-map"/></svg> Mapa del recorrido</a>
+        <a href="#6-simulacro-y-devolución">Siguiente<span class="route-sr">: Simulacro de examen</span> →</a>
+      </nav>
+    </article>
+    <article class="route-lesson" id="6-simulacro-y-devolución" tabindex="-1" aria-labelledby="encuentro-6-titulo">
+      <p class="notebook-label">Encuentro 6 de 6</p>
+      <h2 id="encuentro-6-titulo">Simulacro y devolución</h2>
+      <section class="route-stage" data-stage="study">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-book"/></svg> Estudiá</h3>
+        <p>retomá solo las dificultades que
+registraste en los encuentros anteriores.</p>
+      </section>
+      <section class="route-stage" data-stage="practice">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pencil"/></svg> Practicá</h3>
+        <p><strong>Resolvé un solo examen, sin ayudas:</strong> <a
+href="../material/texto/examen-simulacro.html#consignas">helicópteros</a>,
+si querés practicar comparación de modelos y máximos; o <a
+href="../material/texto/mesa-diciembre-cohete.html#consignas">cohete</a>,
+si necesitás practicar lectura de gráficos, umbrales y acumulación. El
+otro queda como práctica optativa.</p>
+      </section>
+      <section class="route-stage" data-stage="check">
+        <h3><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Comprobá</h3>
+        <p>abrí después la <a
+href="../evaluaciones/diciembre/simulacro.html">resolución de
+helicópteros</a> o la <a
+href="../evaluaciones/diciembre/cohete.html">resolución del cohete</a>.
+Marcá si el error estuvo en el planteo, en el cálculo o en la
+interpretación, y volvé a intentar ese inciso.</p>
+      </section>
+      <nav class="route-step" aria-label="Navegación del encuentro 6">
+        <a href="#5-integración-elegir-la-herramienta">← Anterior<span class="route-sr">: Integración de conocimientos</span></a>
+        <a href="#los-seis-encuentros"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-map"/></svg> Mapa del recorrido</a>
+      </nav>
+    </article>
+    <section class="route-supplement" id="para-el-docente-y-para-reforzar" aria-labelledby="complemento-titulo">
+      <span class="route-anchor" id="cómo-ajustar-sin-perder-dependencias"></span>
+      <span class="route-anchor" id="precauciones-transversales"></span>
+      <span class="route-anchor" id="preparación-pendiente"></span>
+      <h2 id="complemento-titulo">Para el docente y para reforzar</h2>
+      <details class="route-extra">
+        <summary class="notebook-disclosure-accent"><svg class="route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-extra"/></svg> Material complementario</summary>
+        <p>Seguí <strong>seis encuentros de estudio y práctica</strong> para
+preparar el examen. La selección cubre funciones, límites, derivadas e
+integrales sin tener que hacer todos los trabajos prácticos. Si
+necesitás más tiempo o querés reforzar un tema, consultá el <a
+href="secuencia-ampliada.html">recorrido ampliado de 12
+encuentros</a>.</p>
+        <ul>
+<li><strong>Punto de partida:</strong> elegí uno de los <a
+href="../evaluaciones/diagnosticos/index.html">diagnósticos
+completos</a> solo si necesitás precisar qué saber previo falta.</li>
+<li><strong>Decisión para avanzar:</strong> revisá la comprobación de
+cada encuentro y pedile al alumno que explique un planteo con sus
+unidades. Si todavía no puede justificarlo, retomá solo ese tema en el
+<a href="secuencia-ampliada.html">recorrido ampliado</a>. Conservá el
+orden funciones → límites → derivadas → integrales.</li>
+<li><strong>Más práctica, no más obligaciones:</strong> el <a
+href="../evaluaciones/analisis-matematico/index.html">índice de
+diciembre</a> reúne enunciados y resoluciones para ampliar el trabajo
+después de la devolución.</li>
+</ul>
+      </details>
+    </section>
+  </main>
+  <footer class="notebook-footer notebook-label"><span>Clases de Apoyo · Matemática</span><a href="#los-seis-encuentros">Volver al mapa</a></footer>
+</div>
+</body>
+</html>

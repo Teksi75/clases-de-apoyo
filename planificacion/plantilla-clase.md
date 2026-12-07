@@ -50,4 +50,4 @@ Marcar toda consigna nueva como **elaboración docente**. No atribuir ejemplos i
 
 ## Registro posterior y siguiente paso
 
-[Qué se observó, qué quedó pendiente y qué modificar]. Enlazar el tema siguiente de la [secuencia](secuencia.md). No marcar como desarrolladas las clases que solo tienen un esquema.
+[Qué se observó, qué quedó pendiente y qué modificar]. Enlazar el tema siguiente de la [secuencia](secuencia.html). No marcar como desarrolladas las clases que solo tienen un esquema.

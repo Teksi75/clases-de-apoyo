@@ -26,7 +26,7 @@ Los tiempos de las hojas son orientativos. La ponderación conversada todavía e
 
 ## Alcance
 
-Las consignas se limitan a Matemática de los PDF: funciones, límites/continuidad, derivadas e integrales. No se incluyen Programación ni aplicaciones informáticas o electrónicas. En I5 se conserva la función de TP4 sin el contexto de red. Las fuentes y las adaptaciones se detallan en la guía. La [planificación general](../../planificacion/secuencia.md) se conserva sin cambios.
+Las consignas se limitan a Matemática de los PDF: funciones, límites/continuidad, derivadas e integrales. No se incluyen Programación ni aplicaciones informáticas o electrónicas. En I5 se conserva la función de TP4 sin el contexto de red. Las fuentes y las adaptaciones se detallan en la guía. La [planificación general](../../planificacion/secuencia.html) se conserva sin cambios.
 
 ## Notación matemática
 
