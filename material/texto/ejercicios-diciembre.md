@@ -1,3 +1,6 @@
+---
+published: false
+---
 # Ejercicios adicionales · Diciembre
 
 **Matemática · 5.º año.** [PDF original (2 páginas)](../pdf/ejercicios-diciembre.pdf). Transcripción cotejada con las páginas, sin resoluciones.

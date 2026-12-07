@@ -8,7 +8,7 @@ Requiere [funciones](01-funciones.md), [límites](02-limites.md), [derivadas](03
 
 Fuente principal: [EVA2](../material/pdf/eva2.pdf), p. 1, incisos a–e; p. 2, resolución manuscrita de referencia. Consultar la [transcripción revisada y sus correcciones de unidades](../material/texto/eva2-transcripcion.md), no tratar el manuscrito como clave infalible. EVA1 p. 1, a–d permite recuperar lectura de modelos; TP3 p. 3, ej. 4 y TP4 p. 1, ej. 3 ofrecen un contraste de descarga.
 
-Para practicar sin soluciones, usar los [ejercicios adicionales de diciembre](../material/texto/ejercicios-diciembre.md) y después comparar el [simulacro de helicópteros](../material/texto/examen-simulacro.md) con la [mesa de examen sobre el cohete](../material/texto/mesa-diciembre-cohete.md): el primero parte de un modelo de altura y la segunda, de uno de velocidad.
+Para practicar sin soluciones, usar los [ejercicios adicionales de diciembre](../material/texto/ejercicios-diciembre.html) y después comparar el [simulacro de helicópteros](../material/texto/examen-simulacro.html) con la [mesa de examen sobre el cohete](../material/texto/mesa-diciembre-cohete.html): el primero parte de un modelo de altura y la segunda, de uno de velocidad.
 
 ## Mapa de decisiones para EVA2
 

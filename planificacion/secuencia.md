@@ -32,9 +32,9 @@ Los números de página se refieren al PDF enlazado, no al texto extraído.
 
 ## Práctica integradora opcional · Diciembre
 
-- Desde el encuentro 7: usar el problema del dron y el del reactor de los [ejercicios adicionales](../material/texto/ejercicios-diciembre.md), p. 1, para distinguir altura, tasa instantánea y comportamiento a largo plazo.
-- Después del encuentro 11: completar los ejercicios 3–5 del mismo PDF (pp. 1–2) y usar el [simulacro de helicópteros](../material/texto/examen-simulacro.md) para combinar funciones, derivadas e integrales.
-- Como alternativa de práctica al cierre: usar la [mesa de diciembre sobre el cohete](../material/texto/mesa-diciembre-cohete.md) con su [gráfico original](../material/vistas/mesa-diciembre-cohete.jpeg).
+- Desde el encuentro 7: usar el problema del dron y el del reactor de los [ejercicios adicionales](../material/texto/ejercicios-diciembre.html), p. 1, para distinguir altura, tasa instantánea y comportamiento a largo plazo.
+- Después del encuentro 11: completar los ejercicios 3–5 del mismo PDF (pp. 1–2) y usar el [simulacro de helicópteros](../material/texto/examen-simulacro.html) para combinar funciones, derivadas e integrales.
+- Como alternativa de práctica al cierre: usar la [mesa de diciembre sobre el cohete](../material/texto/mesa-diciembre-cohete.html) con su [gráfico original](../material/vistas/mesa-diciembre-cohete.jpeg).
 
 ## Precauciones transversales
 
