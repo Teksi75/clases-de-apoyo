@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Generado por evaluaciones/analisis-matematico/generar.py. -->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title$ · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../../assets/shared/accessibility.css">
+  <style>
+    .notebook-reading pre, .notebook-reading math[display="block"] {
+      max-inline-size: 100%;
+      overflow: auto;
+    }
+    .notebook-reading pre { white-space: pre; }
+    .notebook-index ul { list-style: none; margin: 0; padding-inline-start: 0; }
+    .notebook-index ul ul { padding-inline-start: 1rem; }
+  </style>
+  <script type="module" src="../../evaluaciones/analisis-matematico/tamano.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Matemática · $stage$</p>
+      <h1>$title$</h1>
+      <p class="notebook-subtitle">$subtitle$</p>
+      <p>$purpose$</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <path d="M40 24v152h250 m-7-4 7 4-7 4 M36 31l4-7 4 7" fill="none" stroke="var(--muted)"/>
+      <path d="M40 123.5h110v52.5" fill="none" stroke="var(--muted)" stroke-dasharray="3 6"/>
+      <path d="M40 151Q150 151 260 41" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M78 159.5 236 80.5" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <circle cx="150" cy="123.5" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición digital</span><span>Práctica y evaluaciones de Análisis Matemático</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <aside>
+    <nav aria-label="Material de práctica">
+      <ul>
+        <li><a href="../../evaluaciones/analisis-matematico/#$chapter$">Volver al índice de práctica</a></li>
+        <li><a href="$counterpart$">$next-stage$</a></li>
+      </ul>
+    </nav>
+    <nav class="notebook-index" aria-label="Índice de apartados">
+      <p class="notebook-label">En esta página</p>
+$table-of-contents$
+    </nav>
+  </aside>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+$body$
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Matemática</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>
