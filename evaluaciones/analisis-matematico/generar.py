@@ -47,7 +47,7 @@ def render(source, counterpart, chapter, subtitle, solution):
 
     html = subprocess.run(
         ["pandoc", "--from=markdown-smart", "--to=html5", "--standalone",
-         "--math-method=mathml", "--toc", "--toc-depth=3", "--wrap=none",
+         "--mathml", "--toc", "--toc-depth=3", "--wrap=none",
          "--template", str(HERE / "plantilla.html"),
          "--metadata", f"title={title}",
          "-V", f"chapter={chapter}", "-V", f"subtitle={subtitle}",
