@@ -1,3 +1,7 @@
+---
+published: false
+---
+
 <a id="secuencia-propuesta-de-análisis-matemático"></a>
 
 # Análisis Matemático — Preparación para el examen de diciembre

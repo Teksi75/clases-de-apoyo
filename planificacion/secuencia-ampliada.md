@@ -1,6 +1,6 @@
 # Análisis Matemático · Recorrido ampliado de 12 encuentros
 
-Si tenés poco tiempo antes del examen de diciembre, seguí la [guía de seis encuentros](secuencia.md). Podés volver a este recorrido completo o usar solo el bloque que necesites reforzar.
+Si tenés poco tiempo antes del examen de diciembre, seguí la [guía de seis encuentros](secuencia.html). Podés volver a este recorrido completo o usar solo el bloque que necesites reforzar.
 
 **Punto de partida: 12 encuentros ajustables, sin duración impuesta.** Solo la [clase 01](../clases/analisis/clase-01.md) tiene un primer borrador desarrollado; los encuentros 2–12 son esquemas para preparar con la [plantilla](plantilla-clase.md), no clases terminadas.
 

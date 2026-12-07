@@ -76,4 +76,4 @@ Justificar el máximo sin cálculo diferencial: `(x−45)²≥0`, por lo que `h(
 
 ## Continuidad de la preparación
 
-Guardar evidencias del diagnóstico para ajustar la [secuencia propuesta](../../planificacion/secuencia.md). El próximo tema será [valor puntual y límites laterales](../../conocimiento/02-limites.md), usando los gráficos originales de TP2. Los encuentros posteriores siguen en estado de esquema.
+Guardar evidencias del diagnóstico para ajustar la [secuencia propuesta](../../planificacion/secuencia.html). El próximo tema será [valor puntual y límites laterales](../../conocimiento/02-limites.md), usando los gráficos originales de TP2. Los encuentros posteriores siguen en estado de esquema.
