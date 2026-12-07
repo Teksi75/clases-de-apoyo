@@ -20,13 +20,13 @@ Los enlaces de las ayudas abren la teoría en esta misma pestaña. Usá **Atrás
 > El fabricante DJI informa que, si se lo despega a una velocidad superior a 5 m/s, el dron ingresa en el modo sport. Determinar si despegó con ese modo activado.
 
 <details>
-<summary>Pista conceptual · modo sport</summary>
+<summary class="notebook-disclosure-accent">Pista conceptual · modo sport</summary>
 
 ¿Qué se compara con el umbral: la altura al despegar, la rapidez con que cambia justo en ese instante o el cambio promedio durante un tramo?
 
 </details>
 <details>
-<summary>Orientación del planteo · modo sport</summary>
+<summary class="notebook-disclosure-accent">Orientación del planteo · modo sport</summary>
 
 Armá el **cociente de cambios**: dividí el cambio de altura entre el despegue y un instante posterior por el tiempo transcurrido. Eso da una velocidad media; usá su **límite por la derecha** para pasar de un intervalo a la velocidad justo al despegar. Solo podés acercar el segundo instante al despegue desde tiempos posteriores. Compará el límite, no las medias, con el umbral.
 
@@ -34,7 +34,7 @@ Para repasar: [Medir un cambio promedio](../../derivadas/index.html#cambio-medio
 
 </details>
 <details>
-<summary>Resolución completa y comprobación · modo sport</summary>
+<summary class="notebook-disclosure-accent">Resolución completa y comprobación · modo sport</summary>
 
 1. La altura inicial es $h(0) = 0\,\mathrm{m}$. Para un intervalo de $\Delta t > 0$ segundos a partir del despegue, la **velocidad media** (en metros por segundo) es:
 
@@ -69,13 +69,13 @@ Para repasar: [Medir un cambio promedio](../../derivadas/index.html#cambio-medio
 > Graficar $h(t)$ e indicar en el gráfico qué significado geométrico tiene lo calculado en el punto anterior.
 
 <details>
-<summary>Pista conceptual · interpretación gráfica</summary>
+<summary class="notebook-disclosure-accent">Pista conceptual · interpretación gráfica</summary>
 
 ¿Lo calculado en 1.1 describe una altura en el gráfico o una inclinación? ¿En qué punto del gráfico debería verse?
 
 </details>
 <details>
-<summary>Orientación del planteo · interpretación gráfica</summary>
+<summary class="notebook-disclosure-accent">Orientación del planteo · interpretación gráfica</summary>
 
 Usá un **gráfico de la función y su recta tangente**. Marcá los ejes con sus unidades y ubicá puntos de la curva evaluando $h(t)$ en tiempos permitidos, incluido el despegue. El cociente entre cambio de altura y cambio de tiempo es también la pendiente de la secante que une dos puntos de la curva. Su límite da la pendiente de la recta tangente, así que el punto de despegue y esa pendiente alcanzan para trazarla.
 
@@ -83,7 +83,7 @@ Usá un **gráfico de la función y su recta tangente**. Marcá los ejes con sus
 
 </details>
 <details>
-<summary>Resolución completa y comprobación · interpretación gráfica</summary>
+<summary class="notebook-disclosure-accent">Resolución completa y comprobación · interpretación gráfica</summary>
 
 1. En el eje horizontal va el tiempo $t$, en segundos; en el vertical, la altura $h(t)$, en metros. La función es cuadrática, así que la curva es una **parábola**. Para dibujar el tramo inicial del dominio $t \ge 0$, marcá, por ejemplo, $(0; 0)$, $(0{,}5; 3)$, $(1; 7)$ y $(2; 18)$.
 2. En el origen, la secante que llega al punto $(\Delta t; h(\Delta t))$ tiene pendiente $2\Delta t + 5$ en metros por segundo. Cuando $\Delta t$ se acerca a cero por la derecha, esa pendiente tiende exactamente a $5\,\mathrm{m/s}$. A diferencia del punto interior de la teoría, el origen es un extremo del dominio físico: ahí la tangente se obtiene con secantes de un solo lado.
@@ -105,13 +105,13 @@ Ambas coinciden exactamente en el origen. A $0{,}5\,\mathrm{s}$, la parábola es
 > El techo del lugar tiene una altura de 20 metros. Determinar cuánto tarda el dron en tocarlo.
 
 <details>
-<summary>Pista conceptual · llegada al techo</summary>
+<summary class="notebook-disclosure-accent">Pista conceptual · llegada al techo</summary>
 
 ¿Cuál es el dato conocido y cuál es la incógnita? ¿Qué tiempos podrían representar un contacto con el techo después del despegue?
 
 </details>
 <details>
-<summary>Orientación del planteo · llegada al techo</summary>
+<summary class="notebook-disclosure-accent">Orientación del planteo · llegada al techo</summary>
 
 Buscá una **preimagen**: conocés la salida (la altura) y necesitás encontrar la entrada (el tiempo). Igualá $h(t)$ a la altura del techo y pasá todos los términos a un lado. La ecuación que queda es de segundo grado, así que la **fórmula cuadrática** da los candidatos. Revisá cuáles están en el dominio físico.
 
@@ -119,7 +119,7 @@ Para distinguir este problema de una evaluación directa, consultá [Evaluar, bu
 
 </details>
 <details>
-<summary>Resolución completa y comprobación · llegada al techo</summary>
+<summary class="notebook-disclosure-accent">Resolución completa y comprobación · llegada al techo</summary>
 
 1. Buscamos la preimagen de 20: pedimos $h(t) = 20$, o sea, $2t^2 + 5t - 20 = 0$. Es una ecuación cuadrática porque la mayor potencia de la incógnita es $t^2$.
 2. Para $at^2 + bt + c = 0$, con $a \ne 0$, la fórmula cuadrática es $t = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Acá $a$, $b$ y $c$ son $2$, $5$ y $-20$. El símbolo $\sqrt{\ldots}$ indica raíz cuadrada y $\pm$ pide calcular dos opciones, una con suma y otra con resta.
@@ -134,13 +134,13 @@ Para distinguir este problema de una evaluación directa, consultá [Evaluar, bu
 > Si el dron no volara en un lugar cerrado, ¿a qué altura llegaría a los 5 segundos de vuelo?
 
 <details>
-<summary>Pista conceptual · altura en vuelo libre</summary>
+<summary class="notebook-disclosure-accent">Pista conceptual · altura en vuelo libre</summary>
 
 A diferencia de 1.3, ¿qué dato te dan ahora y qué cantidad te piden? ¿Sigue habiendo un techo que detenga el vuelo?
 
 </details>
 <details>
-<summary>Orientación del planteo · altura en vuelo libre</summary>
+<summary class="notebook-disclosure-accent">Orientación del planteo · altura en vuelo libre</summary>
 
 Usá **evaluación directa**: el dato es el tiempo, que es la entrada de la función, y la incógnita es la altura, que es su salida. Reemplazá $t$ por el tiempo dado en todos los términos de $h(t)$. Esto supone que, sin el techo, el mismo modelo sigue describiendo el vuelo hasta ese instante.
 
@@ -148,7 +148,7 @@ Para contrastar este caso con 1.3, repasá [Evaluar, buscar preimágenes y encon
 
 </details>
 <details>
-<summary>Resolución completa y comprobación · altura en vuelo libre</summary>
+<summary class="notebook-disclosure-accent">Resolución completa y comprobación · altura en vuelo libre</summary>
 
 1. Si el vuelo continúa sin techo y el modelo sigue siendo válido hasta los $5\,\mathrm{s}$, usamos ese tiempo como entrada. No buscamos cuándo se alcanza una altura dada.
 2. Sustituimos: $h(5) = 2\cdot 5^2 + 5\cdot 5$. Al sumar los aportes, queda $h(5) = 50 + 25 = 75$. **A los $5\,\mathrm{s}$ llegaría exactamente a $75\,\mathrm{m}$ en el modelo.**
@@ -162,13 +162,13 @@ Para contrastar este caso con 1.3, repasá [Evaluar, buscar preimágenes y encon
 La energía almacenada en una batería se modela por $E(t) = 30 + \frac{20t}{t+1}$, medida en vatios-hora (Wh), con el tiempo medido en minutos y $0 \le t \le 4$. ¿En qué instante se almacenan 42 Wh y a qué ritmo está cambiando la energía en ese mismo instante? Elegí y justificá tu estrategia para cada pregunta; incluí las unidades de tus resultados.
 
 <details>
-<summary>Pista · transferencia</summary>
+<summary class="notebook-disclosure-accent">Pista · transferencia</summary>
 
 Primero distinguí la salida conocida de la entrada que hay que buscar: planteá una igualdad para encontrar ese tiempo. Después preguntate si el ritmo pedido corresponde a un intervalo completo o a un solo instante.
 
 </details>
 <details>
-<summary>Resolución completa y comprobación · transferencia</summary>
+<summary class="notebook-disclosure-accent">Resolución completa y comprobación · transferencia</summary>
 
 1. Buscamos el instante a partir de una salida conocida. Al plantear $E(t) = 42$ y restar 30, queda $\frac{20t}{t+1} = 12$. Como $t+1 > 0$ en el dominio, podemos multiplicar ambos lados por $t+1$: $20t = 12(t+1)$, así que $8t = 12$. El único candidato es $t = \frac{3}{2} = 1{,}5$, dentro del intervalo permitido. **Se almacenan 42 Wh al minuto $1{,}5$.**
 2. Para hallar el ritmo en un instante, derivamos y luego evaluamos. La constante 30 no cambia. Por la [regla del cociente](../../derivadas/index.html#reglas), derivamos el numerador y lo multiplicamos por el denominador; restamos el numerador por la derivada del denominador y dividimos por el cuadrado del denominador:

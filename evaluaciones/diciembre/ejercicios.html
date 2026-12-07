@@ -114,20 +114,20 @@
 <p>El fabricante DJI informa que, si se lo despega a una velocidad superior a 5 m/s, el dron ingresa en el modo sport. Determinar si despegó con ese modo activado.</p>
 </blockquote>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Pista conceptual · modo sport
 </summary>
 <p>¿Qué se compara con el umbral: la altura al despegar, la rapidez con que cambia justo en ese instante o el cambio promedio durante un tramo?</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Orientación del planteo · modo sport
 </summary>
 <p>Armá el <strong>cociente de cambios</strong>: dividí el cambio de altura entre el despegue y un instante posterior por el tiempo transcurrido. Eso da una velocidad media; usá su <strong>límite por la derecha</strong> para pasar de un intervalo a la velocidad justo al despegar. Solo podés acercar el segundo instante al despegue desde tiempos posteriores. Compará el límite, no las medias, con el umbral.</p>
 <p>Para repasar: <a href="../../derivadas/index.html#cambio-medio">Medir un cambio promedio</a> llama <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math> a la misma altura que acá escribimos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math>, pero estudia un tramo acotado. En <a href="../../derivadas/index.html#cambio-instantaneo">Del promedio al instante</a>, la letra <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> designa el desplazamiento temporal; en este ejercicio escribimos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math> para ese incremento y reservamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math> para la altura.</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Resolución completa y comprobación · modo sport
 </summary>
 <ol type="1">
@@ -154,20 +154,20 @@ Resolución completa y comprobación · modo sport
 <p>Graficar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math> e indicar en el gráfico qué significado geométrico tiene lo calculado en el punto anterior.</p>
 </blockquote>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Pista conceptual · interpretación gráfica
 </summary>
 <p>¿Lo calculado en 1.1 describe una altura en el gráfico o una inclinación? ¿En qué punto del gráfico debería verse?</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Orientación del planteo · interpretación gráfica
 </summary>
 <p>Usá un <strong>gráfico de la función y su recta tangente</strong>. Marcá los ejes con sus unidades y ubicá puntos de la curva evaluando <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math> en tiempos permitidos, incluido el despegue. El cociente entre cambio de altura y cambio de tiempo es también la pendiente de la secante que une dos puntos de la curva. Su límite da la pendiente de la recta tangente, así que el punto de despegue y esa pendiente alcanzan para trazarla.</p>
 <p><a href="../../derivadas/index.html#cambio-instantaneo">Del promedio al instante</a> muestra secantes que se acercan a un punto interior desde ambos lados. En el despegue, en cambio, solo hay puntos de la curva física hacia la derecha. <a href="../../derivadas/index.html#interpretar">Interpretar tasas y signos</a> ayuda a leer la inclinación sin confundirla con el valor de la altura.</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Resolución completa y comprobación · interpretación gráfica
 </summary>
 <ol type="1">
@@ -189,20 +189,20 @@ Altura del dron y recta tangente en el despegue.
 <p>El techo del lugar tiene una altura de 20 metros. Determinar cuánto tarda el dron en tocarlo.</p>
 </blockquote>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Pista conceptual · llegada al techo
 </summary>
 <p>¿Cuál es el dato conocido y cuál es la incógnita? ¿Qué tiempos podrían representar un contacto con el techo después del despegue?</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Orientación del planteo · llegada al techo
 </summary>
 <p>Buscá una <strong>preimagen</strong>: conocés la salida (la altura) y necesitás encontrar la entrada (el tiempo). Igualá <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math> a la altura del techo y pasá todos los términos a un lado. La ecuación que queda es de segundo grado, así que la <strong>fórmula cuadrática</strong> da los candidatos. Revisá cuáles están en el dominio físico.</p>
 <p>Para distinguir este problema de una evaluación directa, consultá <a href="../../teoria/index.html#funciones-evaluar-buscar-preim%C3%A1genes-y-encontrar-ra%C3%ADces">Evaluar, buscar preimágenes y encontrar raíces</a>. Para filtrar los candidatos, repasá <a href="../../teoria/index.html#funciones-dominio-codominio-e-imagen">Dominio, codominio e imagen</a>.</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Resolución completa y comprobación · llegada al techo
 </summary>
 <ol type="1">
@@ -217,20 +217,20 @@ Resolución completa y comprobación · llegada al techo
 <p>Si el dron no volara en un lugar cerrado, ¿a qué altura llegaría a los 5 segundos de vuelo?</p>
 </blockquote>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Pista conceptual · altura en vuelo libre
 </summary>
 <p>A diferencia de 1.3, ¿qué dato te dan ahora y qué cantidad te piden? ¿Sigue habiendo un techo que detenga el vuelo?</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Orientación del planteo · altura en vuelo libre
 </summary>
 <p>Usá <strong>evaluación directa</strong>: el dato es el tiempo, que es la entrada de la función, y la incógnita es la altura, que es su salida. Reemplazá <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> por el tiempo dado en todos los términos de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math>. Esto supone que, sin el techo, el mismo modelo sigue describiendo el vuelo hasta ese instante.</p>
 <p>Para contrastar este caso con 1.3, repasá <a href="../../teoria/index.html#funciones-evaluar-buscar-preim%C3%A1genes-y-encontrar-ra%C3%ADces">Evaluar, buscar preimágenes y encontrar raíces</a>.</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Resolución completa y comprobación · altura en vuelo libre
 </summary>
 <ol type="1">
@@ -242,13 +242,13 @@ Resolución completa y comprobación · altura en vuelo libre
 <h3 id="transferencia-dron">Elaboración pedagógica adicional · Transferencia</h3>
 <p>La energía almacenada en una batería se modela por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mfrac><mrow><mn>20</mn><mi>t</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">E(t) = 30 + \frac{20t}{t+1}</annotation></semantics></math>, medida en vatios-hora (Wh), con el tiempo medido en minutos y <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0 \le t \le 4</annotation></semantics></math>. ¿En qué instante se almacenan 42 Wh y a qué ritmo está cambiando la energía en ese mismo instante? Elegí y justificá tu estrategia para cada pregunta; incluí las unidades de tus resultados.</p>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Pista · transferencia
 </summary>
 <p>Primero distinguí la salida conocida de la entrada que hay que buscar: planteá una igualdad para encontrar ese tiempo. Después preguntate si el ritmo pedido corresponde a un intervalo completo o a un solo instante.</p>
 </details>
 <details>
-<summary>
+<summary class="notebook-disclosure-accent">
 Resolución completa y comprobación · transferencia
 </summary>
 <ol type="1">

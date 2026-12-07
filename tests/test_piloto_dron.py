@@ -55,7 +55,7 @@ class PilotoDron(unittest.TestCase):
             children = [e for e in self.doc.elements if e[2] and e[2][-1] is disclosure]
             summary, = self.doc.select('summary', disclosure)
             self.assertIs(children[0], summary)
-            self.assertEqual(summary[1], {})
+            self.assertEqual(summary[1], {'class': 'notebook-disclosure-accent'})
             self.assertEqual(text(summary), label)
             self.assertGreater(len(children), 1)
 
