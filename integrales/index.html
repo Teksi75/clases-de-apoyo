@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../assets/shared/design-tokens.css">
   <link rel="stylesheet" href="../assets/shared/notebook.css">
   <link rel="stylesheet" href="../assets/shared/accessibility.css">
+  <link rel="stylesheet" href="cuaderno.css">
   <script type="module" src="../assets/shared/notebook.mjs"></script>
   <script type="module" src="interactivo.mjs"></script>
 </head>
@@ -697,44 +698,38 @@
         <div class="notebook-scroll" tabindex="0" role="region" aria-label="Correspondencias entre los problemas de diciembre y las herramientas del cuaderno">
           <table id="tabla-diciembre">
             <caption>Los siete problemas de diciembre: qué usar y dónde repasarlo</caption>
+            <colgroup><col class="columna-problema"><col></colgroup>
             <thead>
-              <tr><th scope="col">Enunciado</th><th scope="col">Herramientas que pide</th><th scope="col">Dónde prepararlas</th></tr>
+              <tr><th scope="col">Problema</th><th scope="col">Qué pide, con qué herramienta y dónde repasarlo</th></tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#dron">1. Dron</a></th>
-                <td>Derivada por derecha al despegar, gráfico de altura y tangente; ecuación cuadrática de altura para el techo de 20 m; evaluación en 5 s para el vuelo sin techo. No pide integrar.</td>
-                <td><a href="#mapa-decisiones">Valor, pendiente y ecuación</a>; <a href="#instante">instante y dominio</a>.</td>
+                <td><p>Derivada por derecha al despegar, gráfico de altura y tangente; ecuación cuadrática de altura para el techo de 20 m; evaluación en 5 s para el vuelo sin techo. <strong>No pide integrar.</strong></p><p><strong>Repaso:</strong> <a href="#mapa-decisiones">Valor, pendiente y ecuación</a>; <a href="#instante">instante y dominio</a>.</p></td>
               </tr>
               <tr>
-                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#temperatura-de-un-reactor-químico">2. Temperatura de un reactor químico</a></th>
-                <td>Derivada: leé el signo inicial y compará las tasas instantáneas. Límite a largo plazo: identificá la temperatura de estabilización. No pide integrar.</td>
-                <td><a href="#mapa-decisiones">Tasa instantánea y tendencia</a>; <a href="#actividad-aire">modelo exponencial de la caja</a>.</td>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#temperatura-de-un-reactor-químico">2. Reactor químico</a></th>
+                <td><p>Derivada: leé el signo inicial y compará las tasas instantáneas. Límite a largo plazo: identificá la temperatura de estabilización. <strong>No pide integrar.</strong></p><p><strong>Repaso:</strong> <a href="#mapa-decisiones">Tasa instantánea y tendencia</a>; <a href="#actividad-aire">modelo exponencial de la caja</a>.</p></td>
               </tr>
               <tr>
-                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#consumo-total-de-combustible">3. Consumo total de combustible</a></th>
-                <td>Convertí distancia y velocidad del viaje en duración (1,5 h). Integrá la tasa en L/h para los litros de los primeros 2 h y del viaje; planteá una ecuación sobre el acumulado para el tanque de 45 L. El inciso que dice «consumo instantáneo» pide una tasa, que ya está dada, no el total acumulado.</td>
-                <td><a href="#tasa-a-cantidad">De tasa a cantidad</a>; <a href="#regla-de-barrow">integrar en un intervalo</a>; <a href="#instante">alcanzar una meta</a>.</td>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#consumo-total-de-combustible">3. Combustible</a></th>
+                <td><p>Convertí distancia y velocidad del viaje en duración (1,5 h). Integrá la tasa en L/h para los litros de los primeros 2 h y del viaje; planteá una ecuación sobre el acumulado para el tanque de 45 L. El inciso que dice «consumo instantáneo» pide una tasa, que ya está dada, no el total acumulado.</p><p><strong>Repaso:</strong> <a href="#tasa-a-cantidad">De tasa a cantidad</a>; <a href="#regla-de-barrow">integrar en un intervalo</a>; <a href="#instante">alcanzar una meta</a>.</p></td>
               </tr>
               <tr>
-                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">4. Frenado de una moto</a></th>
-                <td>Integrá la aceleración y usá la velocidad inicial; resolvé cuándo la velocidad se hace cero. Integrá la velocidad hasta esa primera detención para la distancia: antes de detenerse sigue avanzando.</td>
-                <td><a href="#reconstruir">Reconstruir con un valor inicial</a>; <a href="#instante">buscar el instante</a>; <a href="#ejemplo-carro-riel">distancia y desplazamiento</a>.</td>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">4. Moto</a></th>
+                <td><p>Integrá la aceleración y usá la velocidad inicial; resolvé cuándo la velocidad se hace cero. Integrá la velocidad hasta esa primera detención para la distancia: antes de detenerse sigue avanzando.</p><p><strong>Repaso:</strong> <a href="#reconstruir">Reconstruir con un valor inicial</a>; <a href="#instante">buscar el instante</a>; <a href="#ejemplo-carro-riel">distancia y desplazamiento</a>.</p></td>
               </tr>
               <tr>
-                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">5. Crecimiento de una colonia bacterial</a></th>
-                <td>Integrá la tasa exponencial, fijá la constante con la población inicial y evaluá a las 5 h. La población final no es solo el incremento.</td>
-                <td><a href="#reglas">Primitiva de una exponencial</a>; <a href="#reconstruir">condición inicial</a>.</td>
+                <th scope="row"><a href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">5. Colonia bacterial</a></th>
+                <td><p>Integrá la tasa exponencial, fijá la constante con la población inicial y evaluá a las 5 h. La población final no es solo el incremento.</p><p><strong>Repaso:</strong> <a href="#reglas">Primitiva de una exponencial</a>; <a href="#reconstruir">condición inicial</a>.</p></td>
               </tr>
               <tr>
-                <th scope="row"><a href="../material/texto/examen-simulacro.html#helicoptero">6. Simulacro de helicópteros</a></th>
-                <td>Con la altura dada, evaluá y compará lecturas; usá ecuaciones para el contacto con el suelo y derivadas para comparar velocidades y ubicar el máximo. Con la velocidad del V2, integrá para buscar la función de altura: el original no da su altura inicial, así que dejá la constante o explicitá el supuesto que uses al comparar alturas absolutas. Para combustible y costo importa la distancia recorrida, no la diferencia de altura si hay ida y vuelta.</td>
-                <td><a href="#mapa-decisiones">Lecturas y pendientes</a>; <a href="#distinguir-tres-objetos">primitiva y acumulación</a>; <a href="#signos">distancia con cambios de sentido</a>.</td>
+                <th scope="row"><a href="../material/texto/examen-simulacro.html#helicoptero">6. Helicópteros</a></th>
+                <td><p>Con la altura dada, evaluá y compará lecturas; usá ecuaciones para el contacto con el suelo y derivadas para comparar velocidades y ubicar el máximo. Con la velocidad del V2, integrá para buscar la función de altura: el original no da su altura inicial, así que dejá la constante o explicitá el supuesto que uses al comparar alturas absolutas. Para combustible y costo importa la distancia recorrida, no la diferencia de altura si hay ida y vuelta.</p><p><strong>Repaso:</strong> <a href="#mapa-decisiones">Lecturas y pendientes</a>; <a href="#distinguir-tres-objetos">primitiva y acumulación</a>; <a href="#signos">distancia con cambios de sentido</a>.</p></td>
               </tr>
               <tr>
-                <th scope="row"><a href="../material/texto/mesa-diciembre-cohete.html#consignas">7. Mesa de diciembre: cohete</a></th>
-                <td>Armá el modelo lineal con los datos exactos. Acumulá la velocidad para obtener la altura y sus incrementos; usá ecuaciones para los umbrales de altura y una desigualdad para el aviso que exige superar una velocidad. Respetá el intervalo anotado en el enunciado. La pendiente de la velocidad permite identificar el modelo; para el combustible y su costo, usá la distancia obtenida al integrar la velocidad.</td>
-                <td><a href="#reconstruir">Altura desde una tasa y una condición inicial</a>; <a href="#regla-de-barrow">acumular por tramos</a>; <a href="#instante">umbrales dentro del dominio</a>.</td>
+                <th scope="row"><a href="../material/texto/mesa-diciembre-cohete.html#consignas">7. Cohete (mesa)</a></th>
+                <td><p>Armá el modelo lineal con los datos exactos. Acumulá la velocidad para obtener la altura y sus incrementos; usá ecuaciones para los umbrales de altura y una desigualdad para el aviso que exige superar una velocidad. Respetá el intervalo anotado en el enunciado. La pendiente de la velocidad permite identificar el modelo; para el combustible y su costo, usá la distancia obtenida al integrar la velocidad.</p><p><strong>Repaso:</strong> <a href="#reconstruir">Altura desde una tasa y una condición inicial</a>; <a href="#regla-de-barrow">acumular por tramos</a>; <a href="#instante">umbrales dentro del dominio</a>.</p></td>
               </tr>
             </tbody>
           </table>

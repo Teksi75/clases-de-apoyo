@@ -1,0 +1,26 @@
+/* Ajustes propios del cuaderno de Integrales.
+   La medida de lectura de la base compartida se conserva para la prosa.
+   La tabla de correspondencias necesita columnas de ancho previsible:
+   sin esto, la primera columna se colapsa a su ancho mínimo y las
+   etiquetas largas se parten palabra por palabra. El contenedor
+   .notebook-scroll ya desplaza la tabla cuando la pantalla es angosta. */
+#tabla-diciembre {
+  table-layout: fixed;
+  min-inline-size: 32rem;
+}
+
+#tabla-diciembre .columna-problema {
+  inline-size: 11rem;
+}
+
+#tabla-diciembre td p {
+  margin-block: 0 .5em;
+}
+
+#tabla-diciembre td p:last-child {
+  margin-block-end: 0;
+}
+
+#tabla-diciembre td strong {
+  color: var(--muted);
+}

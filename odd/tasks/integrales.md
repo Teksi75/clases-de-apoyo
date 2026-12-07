@@ -1343,3 +1343,12 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - R2-002 (sugerencia, `odd/tasks/integrales.md:24`): T1 figuraba como pendiente en la foto revisada. Ya estaba corregido en el corte siguiente; no requiere cambios.
 - La revisión nativa de los capítulos del cuaderno queda como candidatos propios si se autoriza revisarlos por separado: el cuaderno es material nuevo con pruebas propias, sin contrato previo de otros materiales.
 - Verificación del padre: 6 pruebas de Python y 4 de Node en verde después del arreglo.
+
+### L13 — ancho de la tabla de correspondencias
+
+- Reporte del humano: el cuerpo central queda angosto y la primera columna de la tabla de diciembre se parte palabra por palabra.
+- Diagnóstico: el ancho de lectura es la medida compartida (`--measure: 70ch` en `assets/shared/design-tokens.css`, aplicada por `.notebook-main` y `.notebook-reading` en `assets/shared/notebook.css:58,61`), y `AGENTS.md:6` pide conservarla. El problema no era la prosa sino la tabla: `.notebook-reading table` usa `inline-size: 100%` con distribución automática, así que la primera columna se colapsaba a su ancho mínimo y las etiquetas largas se partían.
+- Corrección sin tocar la medida compartida: la tabla de diciembre pasa a dos columnas (problema · qué pide y dónde repasarlo), con `colgroup` y una hoja local `integrales/cuaderno.css` que fija `table-layout: fixed`, `min-inline-size: 32rem` y 11 rem para la primera columna. En pantallas angostas el contenedor `.notebook-scroll` la desplaza, como indica la guía editorial.
+- Medición en navegador: a 1280 px la tabla mide 604 px con columnas de 176 y 428 px y sin desplazamiento; a 768 px, igual; a 320 px la tabla mide 512 px dentro de un contenedor de 273 px que desplaza, y la página no desborda (305/305). Sin atributos de voz.
+- La prosa conserva la medida editorial: no se modificó `--measure` ni ningún archivo compartido.
+- Verificación: 6 pruebas de Python y 4 de Node en verde; la prueba de contrato ahora admite `cuaderno.css` como hoja local después de las tres compartidas.

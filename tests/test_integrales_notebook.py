@@ -84,7 +84,8 @@ class IntegralesNotebook(unittest.TestCase):
         for chapter in chapters:
             self.assertIn(f"#{chapter['id']}", hrefs)
         styles = [attrs['href'] for attrs in page.attrs('link')]
-        self.assertEqual(styles, [f'../assets/shared/{name}.css' for name in SHARED_STYLES])
+        self.assertEqual(styles, [f'../assets/shared/{name}.css' for name in SHARED_STYLES]
+                         + ['cuaderno.css'])
         scripts = page.attrs('script')
         self.assertIn({'type': 'module', 'src': SHARED_MODULE}, scripts)
         self.assertTrue(all(script.get('type') == 'module' for script in scripts))
