@@ -1,45 +1,64 @@
-# Secuencia propuesta de Análisis Matemático
+<a id="secuencia-propuesta-de-análisis-matemático"></a>
 
-**Punto de partida: 12 encuentros ajustables, sin duración impuesta.** Solo la [clase 01](../clases/analisis/clase-01.md) tiene un primer borrador desarrollado; los encuentros 2–12 son esquemas para preparar con la [plantilla](plantilla-clase.md), no clases terminadas.
+# Análisis Matemático — Preparación para el examen de diciembre
 
-Antes de fijar calendario, relevar conocimientos previos, disponibilidad y orientación del grupo. Consultar el [mapa de fuentes](../conocimiento/README.md) y mantener el PDF original a mano para gráficos y fórmulas.
+Seguí **seis encuentros de estudio y práctica** para preparar el examen. La selección cubre funciones, límites, derivadas e integrales sin tener que hacer todos los trabajos prácticos. Si necesitás más tiempo o querés reforzar un tema, consultá el [recorrido ampliado de 12 encuentros](secuencia-ampliada.md).
 
-## Recorrido y evidencias
+## Cómo trabajar
 
-Los números de página se refieren al PDF enlazado, no al texto extraído.
+1. Leé la teoría indicada y seguí un ejemplo resuelto del apunte o cuaderno.
+2. Intentá la práctica prioritaria sin abrir las soluciones. Anotá qué te piden, qué herramienta elegís y en qué unidades esperás el resultado.
+3. Compará tu procedimiento con la resolución si está disponible. Si no, usá la comprobación indicada.
+4. Guardá el primer intento y anotá las dudas para revisar con tu docente.
 
-| Encuentro | Propósito y actividad central | Fuente exacta | Evidencia para decidir si avanzar |
-|---|---|---|---|
-| 1 · Diagnóstico y funciones | Interpretar variables, dominio y parábola; contrastar distancias. | [EVA1](../material/pdf/eva1.pdf), p. 1, a–d. | Gráfico con raíces, vértice y dominio contextual justificado. |
-| 2 · Lectura de límites | Separar valor puntual y aproximación; comparar laterales. | [TP2](../material/pdf/TP2%20LIMITES.pdf), p. 1, ej. 1 (1–24) y 2 (1–5). | Tabla de laterales/valor con explicación de existencia del límite. |
-| 3 · Factorización | Resolver `0/0` preservando restricciones. | TP2, p. 2, ej. 3 (1–6). | Simplificación justificada y dominio original escrito. |
-| 4 · Asíntotas | Distinguir huecos, límites infinitos y comportamiento lejano. | TP2, p. 2, ej. 4 y 5 (1–6 de cada uno). | Un hueco contrastado con una asíntota vertical y una horizontal. |
-| 5 · Continuidad y modelos por tramos | Usar las tres condiciones de continuidad; discutir tarifa y horarios. | TP2, p. 3, ej. 6 (1–6) y desafío grupal 1 (1–4). | Diagnóstico de continuidad y explicación contextual de un salto. |
-| 6 · Derivada y reglas | Pasar de secante a tangente; practicar suma, potencia, producto y cociente. | [TP3](../material/pdf/tp3%20derivadas.pdf), p. 1, ej. 1 (1–6); desafío grupal 1, pp. 1–2. | Regla elegida con justificación y lectura del signo de la derivada. |
-| 7 · Composición y movimiento | Aplicar cadena, discutir posición/velocidad y restricciones. | TP3, p. 2, ej. 2 y 3 (1–6 de cada uno). | Composición identificada y detección del problema en `sen(t)/t` en 0. |
-| 8 · Aplicaciones informáticas | Analizar descarga, brillo y temperatura; distinguir incremento exacto de aproximación. | TP3, p. 3, ej. 4–6. | Tasa con unidad correcta y criterio explícito de «casi estable». |
-| 9 · Transferencia a electrónica y revisión | Relacionar derivadas con tensión, potencia y corriente, bajo supuestos explícitos. | TP3, p. 3, ej. 7; p. 4, ej. 8–9. | Identificación de parámetros faltantes y planteo simbólico válido. |
-| 10 · Primitivas | Reconstruir familias y comprobar por derivación. | [TP4](../material/pdf/tp4%20integrales.pdf), p. 1, ej. 1 y 2 (1–6 de cada uno); [cuaderno de Integrales, capítulos 2 y 3](../integrales/index.html#reconstruir). | Primitiva con constante, dominio y comprobación. |
-| 11 · Acumulación | Usar rectángulos e integral definida; datos, energía y tiempo desconocido. | TP4, p. 1, ej. 3; pp. 1–2, ej. 4; p. 2, ej. 5–6; [cuaderno de Integrales, capítulos 1, 4 y 6](../integrales/index.html#tasa-a-cantidad). | Integral con extremos, unidades y planteo de inversión de una acumulación. |
-| 12 · Integración EVA2 | Elegir valor, incremento, derivada o integral; estimar sin integrar. | [EVA2](../material/pdf/eva2.pdf), p. 1, a–e; p. 2 para revisión crítica del manuscrito; [cuaderno de Integrales, capítulo 7](../integrales/index.html#elegir-herramienta). | Resolución argumentada con Mbits/Mbps/Mbps por segundo distinguidos. |
+<a id="recorrido-y-evidencias"></a>
 
-## Cómo ajustar sin perder dependencias
+## Los seis encuentros
 
-- Para acercarse a 10 encuentros, combinar 3–4 y 8–9 solo si el diagnóstico algebraico y las tasas están consolidados; reducir la selección de ejercicios, no las ideas centrales.
-- Si faltan bases, ampliar el trabajo de funciones/factorización antes de derivar. Los ejercicios listados forman un banco, no una obligación de resolverlos todos en un encuentro.
-- El bloque electrónico es una extensión opcional según orientación y conocimientos físicos. Si no corresponde, usar el encuentro 9 como refuerzo informático y presentar los modelos electrónicos de modo cualitativo: no exigir números sin `R`, `L` o un modelo de brillo.
-- Mantener el orden conceptual funciones → límites → derivadas → integrales. La estimación por áreas puede anticiparse, pero el cálculo formal requiere primitivas.
+### 1. Funciones y modelos
 
-## Práctica integradora opcional · Diciembre
+- **Estudiá:** dominio, raíces y vértice en el [apunte de Funciones](../teoria/index.html#funciones) y en la [Clase 1: Funciones y modelos](../clases/analisis/clase-01.html).
+- **Practicá:** [EVA1, incisos a–d](../material/pdf/eva1.pdf). Modelá el tiro libre con una parábola y explicá qué parte del gráfico describe la situación.
+- **Comprobá:** consultá la [resolución de EVA1](../evaluaciones/eva1.html). Antes de avanzar, explicá qué significan las raíces y el vértice y justificá el dominio en el contexto del tiro.
 
-- Desde el encuentro 7: usar el problema del dron y el del reactor de los [ejercicios adicionales](../material/texto/ejercicios-diciembre.html), p. 1, para distinguir altura, tasa instantánea y comportamiento a largo plazo.
-- Después del encuentro 11: completar los ejercicios 3–5 del mismo PDF (pp. 1–2) y usar el [simulacro de helicópteros](../material/texto/examen-simulacro.html) para combinar funciones, derivadas e integrales.
-- Como alternativa de práctica al cierre: usar la [mesa de diciembre sobre el cohete](../material/texto/mesa-diciembre-cohete.html) con su [gráfico original](../material/vistas/mesa-diciembre-cohete.jpeg).
+### 2. Límites y continuidad
 
-## Precauciones transversales
+- **Estudiá:** [límites, asíntotas y continuidad](../teoria/index.html#limites). Repasá valor puntual, límites laterales, factorización de `0/0` y saltos.
+- **Practicá:** en el [TP2](../material/pdf/TP2%20LIMITES.pdf), hacé el **ejercicio 1, ítems 2, 3 y 19** (p. 1: laterales y valor en el mismo punto); el **ejercicio 3, ítem 1** y el **ejercicio 4, ítem 1** (p. 2: factorización y asíntota vertical); y el **Desafío grupal 1, ítem 3** (p. 3: peaje).
+- **Comprobá:** revisá las resoluciones de [lectura gráfica](../evaluaciones/tp2.html#ej1), [factorización](../evaluaciones/tp2.html#ej3), [asíntota](../evaluaciones/tp2.html#ej4) y [peaje](../evaluaciones/tp2.html#peaje). Explicá por qué un límite puede diferir del valor puntual y qué restricción del dominio se conserva al factorizar.
 
-Ver los gráficos del TP2 y su cartel de peaje en el original. En TP3, `sen(t)/t` no define posición en 0 sin una extensión; una meseta exponencial no se alcanza exactamente. TP3/TP4 modelan descarga en MB/s con coeficientes 50 y 0,3; EVA2 usa Mbps con 100 y 0,5: su integral da Mbits. La [ficha integradora](../conocimiento/05-integracion.md) recoge esta revisión del manuscrito.
+<a id="práctica-integradora-opcional--diciembre"></a>
 
-## Preparación pendiente
+### 3. Derivadas: valor, tasa y tendencia
 
-Desarrollar encuentros 2–12, elegir ejercicios según el diagnóstico y preparar devoluciones antes de utilizarlos. Registrar al finalizar cada clase qué evidencias aparecieron y qué retomar. Esta propuesta organiza el material importado: no acredita que el curso completo esté desarrollado ni fija duración, evaluación institucional o calendario.
+- **Estudiá:** [reglas de derivación](../derivadas/index.html#reglas) y [regla de la cadena](../derivadas/index.html#cadena) en el cuaderno de Derivadas. Relacioná la pendiente de la tangente con la velocidad instantánea.
+- **Practicá:** [TP3](../material/pdf/tp3%20derivadas.pdf), **ejercicio 1, ítem 1** (p. 1) y **ejercicio 2, ítem 6** (p. 2). Después resolvé los enunciados de [dron](../material/texto/ejercicios-diciembre.html#dron) y [reactor químico](../material/texto/ejercicios-diciembre.html#reactor).
+- **Comprobá:** compará con las resoluciones de [dron](../evaluaciones/diciembre/ejercicios.html#dron) y [reactor](../evaluaciones/diciembre/ejercicios.html#temperatura-de-un-reactor-químico). Explicá cuándo alcanza con evaluar, cuándo hace falta derivar y por qué la temperatura de estabilización se busca con un límite.
+
+### 4. Integrales: reconstruir y acumular
+
+- **Estudiá:** en el [cuaderno de Integrales](../integrales/index.html), repasá [primitivas y condición inicial](../integrales/index.html#reconstruir) y [acumulación de una tasa](../integrales/index.html#tasa-a-cantidad).
+- **Practicá:** [TP4](../material/pdf/tp4%20integrales.pdf), **ejercicio 1, ítem 1** (p. 1) y **ejercicio 4, ítem 3** (pp. 1–2). Después resolvé los enunciados de [colonia bacteriana](../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial) y [consumo de combustible](../material/texto/ejercicios-diciembre.html#consumo-total-de-combustible). El inciso 3 de combustible dice «consumo instantáneo», aunque la tasa ya está dada: distinguí esa tasa del consumo acumulado.
+- **Comprobá:** cotejá tus planteos con las resoluciones de [colonia](../evaluaciones/diciembre/ejercicios.html#crecimiento-de-una-colonia-bacterial) y [combustible](../evaluaciones/diciembre/ejercicios.html#consumo-total-de-combustible). Derivá para verificar la reconstrucción, probá la condición inicial y controlá qué unidades quedan al integrar.
+
+### 5. Integración: elegir la herramienta
+
+- **Revisá:** [cómo elegir la herramienta](../integrales/index.html#elegir-herramienta) según te pidan un valor, un incremento, un límite, una tasa instantánea o una acumulación.
+- **Practicá:** [frenado de una moto](../material/texto/ejercicios-diciembre.html#frenado-de-una-moto) y [EVA2, incisos a, b y d](../material/pdf/eva2.pdf) (p. 1): datos acumulados, incremento de la velocidad de descarga y tasa instantánea de cambio de esa velocidad.
+- **Comprobá:** consultá la [resolución de la moto](../evaluaciones/diciembre/ejercicios.html#frenado-de-una-moto) y la [revisión de EVA2](../material/texto/eva2-transcripcion.html). Justificá por qué integrás solo hasta que la moto se detiene y diferenciá Mbits, Mbps y Mbps por segundo.
+
+### 6. Simulacro y devolución
+
+- **Repasá:** retomá solo las dificultades que registraste en los encuentros anteriores.
+- **Resolvé un solo examen, sin ayudas:** [helicópteros](../material/texto/examen-simulacro.html#consignas), si querés practicar comparación de modelos y máximos; o [cohete](../material/texto/mesa-diciembre-cohete.html#consignas), si necesitás practicar lectura de gráficos, umbrales y acumulación. El otro queda como práctica optativa.
+- **Comprobá:** abrí después la [resolución de helicópteros](../evaluaciones/diciembre/simulacro.html) o la [resolución del cohete](../evaluaciones/diciembre/cohete.html). Marcá si el error estuvo en el planteo, en el cálculo o en la interpretación, y volvé a intentar ese inciso.
+
+<a id="cómo-ajustar-sin-perder-dependencias"></a>
+<a id="precauciones-transversales"></a>
+<a id="preparación-pendiente"></a>
+
+## Para el docente y para reforzar
+
+- **Punto de partida:** elegí uno de los [diagnósticos completos](../evaluaciones/diagnosticos/index.html) solo si necesitás precisar qué saber previo falta.
+- **Decisión para avanzar:** revisá la comprobación de cada encuentro y pedile al alumno que explique un planteo con sus unidades. Si todavía no puede justificarlo, retomá solo ese tema en el [recorrido ampliado](secuencia-ampliada.md). Conservá el orden funciones → límites → derivadas → integrales.
+- **Más práctica, no más obligaciones:** el [índice de diciembre](../evaluaciones/analisis-matematico/index.html) reúne enunciados y resoluciones para ampliar el trabajo después de la devolución.
