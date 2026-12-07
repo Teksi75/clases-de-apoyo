@@ -7,9 +7,6 @@
   <link rel="stylesheet" href="../assets/shared/design-tokens.css">
   <link rel="stylesheet" href="../assets/shared/notebook.css">
   <link rel="stylesheet" href="../assets/shared/accessibility.css">
-  <style>
-    .notebook-tools label { grid-template-columns: minmax(0, 1fr); }
-  </style>
   <script type="module" src="../assets/shared/notebook.mjs"></script>
 </head>
 <body>
@@ -47,7 +44,7 @@
       <li><a href="#interpretar">Interpretar tasas y signos</a></li>
       <li><a href="#practica">Practicar y pasar a diciembre</a></li>
     </ol>
-    <p data-reader-ignore>Primera vuelta: apartados 1–2. Segunda vuelta: 3–4. Tercera vuelta: 5–6.</p>
+    <p>Primera vuelta: apartados 1–2. Segunda vuelta: 3–4. Tercera vuelta: 5–6.</p>
   </nav>
   <main class="notebook-main" id="contenido" tabindex="-1">
     <div class="notebook-tools">
@@ -60,27 +57,9 @@
           <button type="button" data-size-reset>Restablecer tamaño</button>
         </div>
       </fieldset>
-      <fieldset data-reader-controls hidden>
-        <legend class="notebook-label">Lectura en voz alta</legend>
-        <div class="notebook-actions">
-          <label>Leer desde <select data-reader-start><option value="">Todo el cuaderno</option></select></label>
-          <label>Voz <select data-reader-voice></select></label>
-          <label>Velocidad <select data-reader-rate>
-            <option value="0.75">0,75×</option><option value="1" selected>1×</option>
-            <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
-          </select></label>
-        </div>
-        <div class="notebook-actions">
-          <button type="button" data-reader-play>Reproducir</button>
-          <button type="button" data-reader-pause>Pausar</button>
-          <button type="button" data-reader-resume>Reanudar</button>
-          <button type="button" data-reader-stop>Detener</button>
-        </div>
-        <p class="notebook-status" data-reader-status role="status"></p>
-      </fieldset>
     </div>
-    <div class="notebook-reading" data-reading-content data-reader-title="Derivadas: medir el cambio">
-      <article id="cambio-medio" data-reader-start="Medir un cambio promedio">
+    <div class="notebook-reading" data-reading-content>
+      <article id="cambio-medio">
         <h2>1. Medir un cambio promedio</h2>
         <p>Una cámara da la altura de un dron en dos instantes. Entre las dos mediciones, el dron subió 11 metros en un segundo. ¿Eso significa que en todo momento subía a 11 metros por segundo? No: pudo empezar más despacio y terminar más rápido. Lo que sí conocemos es su <strong>velocidad media</strong> en ese tramo.</p>
         <p>Si necesitás volver atrás: en <a href="../teoria/index.html#funciones">Funciones</a> están el significado de una entrada, la lectura de ejes y la pendiente de una recta; en <a href="../teoria/index.html#limites">Límites</a>, la idea de acercarse a un valor sin tener que alcanzarlo.</p>
@@ -113,7 +92,7 @@
           <figcaption>Vista ampliada del tramo de 0,5 a 2,5 s, sin el origen. La fórmula dibuja la curva. Las mediciones A y B ubican sus puntos; la recta <strong>secante</strong> los une. Por cada segundo que avanzás en esa recta, su altura sube 11 metros: esa es su pendiente. La recta de trazos largos es la tangente en A; vamos a encontrar su pendiente a continuación.</figcaption>
         </figure>
       </article>
-      <article id="cambio-instantaneo" data-reader-start="Del promedio al instante">
+      <article id="cambio-instantaneo">
         <h2>2. Del promedio al instante</h2>
         <p>Dejá fijo el punto A, en el segundo 1. Mové mentalmente el segundo punto: a medio segundo de distancia, a una décima, a una centésima. A ese desplazamiento de tiempo lo llamamos <var>h</var>. Si <var>h</var> es negativo, el segundo punto queda a la izquierda de A.</p>
         <div class="notebook-scroll" tabindex="0" role="region" aria-labelledby="tabla-secantes">
@@ -152,12 +131,12 @@
         </section>
         <h3>Probá antes de seguir</h3>
         <p>Si el segundo punto cae en 1,2 s, ¿qué tasa media predice 9 + 2h? Luego pensá en una altura cuyo gráfico tenga un pico con punta: si las pendientes laterales tienden a 2 y −2, ¿existe una derivada en el pico?</p>
-        <details data-reader-ignore>
+        <details>
           <summary>Comprobar las dos respuestas</summary>
           <p>El desplazamiento es 0,2 s, no 1,2 s: la tasa es 9,4 m/s. En el pico no hay derivada: para que exista el límite, los valores de ambos lados deberían coincidir. Que la altura sea continua no alcanza.</p>
         </details>
       </article>
-      <article id="reglas" data-reader-start="Elegir una regla">
+      <article id="reglas">
         <h2>3. Elegir una regla</h2>
         <p>En el apartado anterior obtuvimos un número: la tasa en el segundo 1. Si hacemos el cálculo para cada entrada donde la derivada existe, obtenemos <strong>una nueva función</strong>, la función derivada. Las reglas ahorran repetir el límite, pero no cambian lo que mide.</p>
         <h3>Primero: constantes, potencias y sumas</h3>
@@ -186,12 +165,12 @@
           <p>Con ángulos en <strong>radianes</strong>, la derivada del seno es el coseno y la del coseno es el seno con signo menos. La derivada del logaritmo natural es el recíproco de su entrada; el argumento del logaritmo tiene que ser positivo. Son reglas básicas: no dicen todavía qué hacer si adentro hay una expresión.</p>
         </section>
         <p><strong>Probá (TP3, p. 1, ej. 1.4 y 1.5).</strong> Derivá el producto de seno por coseno de la misma entrada y, por separado, la potencia de exponente −3. ¿Qué entrada tenés que excluir en la segunda?</p>
-        <details data-reader-ignore>
+        <details>
           <summary>Comprobar las reglas elegidas</summary>
           <p>En el producto queda coseno al cuadrado menos seno al cuadrado: un término viene de derivar el seno y el otro de derivar el coseno. No es el producto de sus derivadas. Para la potencia queda <math data-speech="Menos tres por equis a la menos cuatro"><mrow><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></math>, con <var>x</var> distinto de cero. Un exponente negativo indica un recíproco, no que la potencia sea necesariamente negativa.</p>
         </details>
       </article>
-      <article id="cadena" data-reader-start="Derivar una composición">
+      <article id="cadena">
         <h2>4. Derivar una composición</h2>
         <p>Una composición no combina dos salidas como un producto. Primero aplicás una función y su resultado se vuelve la <strong>entrada</strong> de la siguiente. Si cambiás la entrada inicial, la función interna transmite ese cambio a la externa. Por eso multiplicamos tasas: cambio externo por unidad intermedia, por cambio intermedio por unidad inicial. La unidad intermedia se cancela. La regla expresa ese encadenamiento cerca del punto, para funciones derivables en los puntos correspondientes.</p>
         <div class="notebook-scroll" tabindex="0" role="region" aria-label="Regla de la cadena">
@@ -209,12 +188,12 @@
         <p>En el TP3 (p. 2, ej. 3.3), la posición es <math data-speech="Pe de te es el logaritmo natural de dos te más uno"><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mo>(</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>. Para que exista, el argumento debe ser positivo: al restar 1 y dividir por 2, queda que el tiempo algebraico es mayor que −½ s. Si se mide a partir de un inicio físico, usamos tiempos no negativos.</p>
         <p>La externa aporta el recíproco del argumento y la interna aporta 2. Su producto es <math data-speech="Dos dividido por dos te más uno"><mfrac><mn>2</mn><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>. Ahora sí evaluá: al inicio da 2, a los 5 s da 2/11 y a los 10 s da 2/21, en unidades de posición por segundo. Los tres valores son positivos y cada vez menores: en esos instantes avanza en la dirección positiva, pero cada vez más despacio. No presupongas metros si el enunciado no los fija.</p>
         <p><strong>Probá (TP3, p. 2, ej. 3.2).</strong> La posición es el seno de 0,3 por el tiempo. Nombrá las dos capas y calculá la velocidad inicial usando radianes.</p>
-        <details data-reader-ignore>
+        <details>
           <summary>Comprobar la composición</summary>
           <p>La interna multiplica por 0,3 y la externa toma el seno. La velocidad es 0,3 por el coseno de 0,3 por el tiempo. El coseno de cero vale 1: la velocidad inicial es 0,3 unidades de posición por segundo. El factor 0,3 no desaparece.</p>
         </details>
       </article>
-      <article id="interpretar" data-reader-start="Interpretar tasas y signos">
+      <article id="interpretar">
         <h2>5. Interpretar tasas y signos</h2>
         <h3>El signo te dice hacia dónde cambia, no cuánto vale</h3>
         <p>Una temperatura de 60 °C que está bajando tiene valor positivo y derivada negativa. En un intervalo donde todas las pendientes de las tangentes son positivas, la función es creciente; si todas son negativas, es decreciente. Para justificar un máximo interior, buscá un cambio de positiva a negativa: antes sube y después baja. Si buscás el mayor valor de todo un tramo cerrado, compará también los extremos. <strong>Una pendiente cero sola no decide:</strong> en la función cúbica la tangente en cero es horizontal, pero la curva sigue creciendo a ambos lados.</p>
@@ -232,12 +211,12 @@
         </div>
         <p>La derivada de la exponencial conserva la exponencial y multiplica por −0,1 (cadena). La resta cambia ese signo, y 50 por 0,1 da 5. La tasa es <math data-speech="Cinco por e elevado a menos cero coma uno por te"><mrow><mn>5</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,1</mn><mi>t</mi></mrow></msup></mrow></math> en grados por segundo. Sigue siendo positiva en todo tiempo finito, aunque tiende a cero. <strong>La temperatura tiende a 80 °C; la tasa, a 0 °C/s.</strong> Son afirmaciones distintas. «Casi estable» requiere un criterio: por ejemplo, una tasa de a lo sumo 1 °C/s. Como la tasa decrece, basta hallar cuándo llega a 1: dividí por 5, aplicá logaritmo natural y dividí por −0,1. Da 10 veces el logaritmo de 5, unos 16,09 s, solo para ese umbral.</p>
         <p><strong>Probá una transferencia.</strong> Un sensor mide la velocidad de descarga en MB/s. Si la velocidad tiene derivada positiva, ¿qué está aumentando? ¿En qué unidad medirías esa derivada?</p>
-        <details data-reader-ignore>
+        <details>
           <summary>Comprobar la interpretación</summary>
           <p>Aumenta la velocidad de descarga. Dividís MB/s por segundos: la tasa se mide en MB/s². No es la cantidad de datos descargados. Para acumular datos durante un intervalo, la herramienta que sigue en el curso es la integral.</p>
         </details>
       </article>
-      <article id="practica" data-reader-start="Practicar y pasar a diciembre">
+      <article id="practica">
         <h2>6. Practicar y pasar a diciembre</h2>
         <p>Antes de hacer una cuenta, escribí qué representa la función, en qué dominio trabajás y qué unidad debe tener la respuesta. Después elegí:</p>
         <ul>
@@ -252,11 +231,11 @@
           <li>¿En qué instante alcanza su posición más a la derecha? Indicá su posición en ese instante y justificá por qué no es un mínimo.</li>
           <li>Calculá la velocidad media entre el segundo 2 y el segundo 4. ¿Significa que estuvo quieto durante todo ese tramo?</li>
         </ol>
-        <details data-reader-ignore>
+        <details>
           <summary>Ver una pista sin abrir la solución</summary>
           <p>Valor y pendiente pueden tener signos distintos. Derivá término a término y compará signos a ambos lados del instante en que la velocidad se anula.</p>
         </details>
-        <details data-reader-ignore>
+        <details>
           <summary>Comprobar el problema del carro</summary>
           <ol>
             <li>La posición al evaluar es 20 + 24 − 16 = 28 m: está a la derecha del origen. La velocidad es 6 − 2t; a los 4 s da −2 m/s: se mueve a la izquierda.</li>

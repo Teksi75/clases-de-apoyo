@@ -98,7 +98,6 @@ class DerivadasNotebook(unittest.TestCase):
         self.assertTrue(chapters)
         for chapter in chapters:
             self.assertIn(f"#{chapter['id']}", hrefs)
-            self.assertTrue(chapter['data-reader-start'])
         styles = [attrs['href'] for attrs in page.attrs('link')]
         self.assertEqual(styles, [f'../assets/shared/{name}.css' for name in
                                   ('design-tokens', 'notebook', 'accessibility')])
@@ -119,19 +118,22 @@ class DerivadasNotebook(unittest.TestCase):
                 if route.fragment and target.suffix == '.html' and target.is_file():
                     self.assertIn(f'id="{route.fragment}"', target.read_text(encoding='utf-8'))
 
+    def test_notebook_does_not_mount_read_aloud(self):
+        page = Notebook()
+        reader_attrs = {name for _, attrs in page.tags for name in attrs
+                        if name.startswith('data-reader-')}
+        self.assertEqual(reader_attrs, set())
+
     def test_shared_controls_and_accessible_learning_material(self):
         page = Notebook()
         for name in ('size-controls', 'size-less', 'size-more', 'size-reset', 'size-value',
-                     'reader-controls', 'reader-start', 'reader-play', 'reader-pause',
-                     'reader-resume', 'reader-stop', 'reader-voice', 'reader-rate',
-                     'reader-status', 'reading-content'):
+                     'reading-content'):
             self.assertTrue(any(f'data-{name}' in a for _, a in page.tags), name)
         self.assertTrue(page.attrs('math'))
         self.assertTrue(all(a.get('data-speech') and 'aria-hidden' not in a
                             for a in page.attrs('math')))
         self.assertTrue(page.attrs('details'))
-        self.assertTrue(all('data-reader-ignore' in a and 'open' not in a
-                            for a in page.attrs('details')))
+        self.assertTrue(all('open' not in a for a in page.attrs('details')))
         graphs = [a for a in page.attrs('svg') if a.get('role') == 'img']
         self.assertTrue(graphs)
         for graph in graphs:
