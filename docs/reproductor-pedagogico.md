@@ -11,6 +11,8 @@ Fluidos es el piloto. La barra compartida está en [`assets/shared/player.mjs`](
 
 ## Incorporar un material
 
+Estos pasos corresponden a materiales con lectura en voz alta autorizada. Sin esa autorización, el cuaderno no incorpora reproductor, no monta lector ni panel, y mantiene el resto de los mecanismos de accesibilidad.
+
 1. **Prepará el contenido en el adaptador.** Un fragmento es una unidad pedagógica asociada a un elemento visible: por ejemplo, un párrafo, paso, encabezado o fórmula de bloque. Dale texto narrable y un contexto de lectura. No conviertas los cortes internos de síntesis en fragmentos visibles. Conservá el MathML y las frases de autoría en `data-speech`.
 2. **Conectá el motor que ya funciona.** La vista `mountPlayer()` recibe `materialTitle` y `onAction`. Convertí sus acciones en operaciones del motor, y pasale a `render()` el estado, la posición por fragmento dentro del contexto, los mensajes y las opciones. El [contrato en el módulo](../assets/shared/player.mjs) describe los valores admitidos. No lleves un segundo contador en la vista. Abrir, ampliar o minimizar no debe arrancar la voz; cerrar debe detenerla.
 3. **Reemplazá la barra anterior.** Montá una sola vista y apuntá al espacio de reserva medido por `--lector-space`. El adaptador vincula el fragmento activo con su elemento y aplica el seguimiento por encima del panel sin darle foco. Separá las preferencias y la posición de cada material; no persistas la reproducción activa. Cargá módulos y estilos por rutas relativas al cuaderno.
@@ -30,7 +32,9 @@ Cada material decide si acepta las voces que el navegador informa como disponibl
 | --- | --- | --- |
 | Fluidos | Todas las voces en español que informe el navegador | Adaptador en `lectura/ui.js` |
 | Resoluciones lógicas | Todas las voces en español que informe el navegador; en Android, prueba la voz automática si la lista viene vacía | `data-reader-voices="any"` en la raíz de lectura |
-| Plantilla y cuadernos nuevos | Solo voces locales | Sin el atributo |
+| Plantilla y cuadernos nuevos con voz autorizada | Solo voces locales | Sin el atributo |
+
+Un cuaderno sin autorización de voz no declara ninguna de estas políticas: no carga `reader-player.mjs`, `player.css` ni `reader-dock`, y el fieldset de voz no existe en la página.
 
 El selector no distingue unas de otras. «Voz automática (español)» no es un modelo detectado: al pulsar reproducir, el lector le pide al navegador que elija una voz para ese idioma. Si la API del navegador informa un fallo con esa opción, el lector muestra el error. Los cuadernos con política de solo voces locales no usan esta alternativa.
 
