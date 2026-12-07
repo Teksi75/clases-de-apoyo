@@ -27,7 +27,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 - T4 · S5, S12 · worker acotado · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · verificado · commit de este corte.
 - T5 · S5, S6, S12 · worker acotado · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · verificado · commit de este corte.
 - T6 · S5, S7, S12 · worker acotado · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · verificado · commit de este corte.
-- T7 · S8 · inline · Recursos gráficos e interactivos localizados, con explicación textual equivalente · pendiente · commit pendiente.
+- T7 · S8 · worker interrumpido por cuota, completado en línea · Recursos gráficos e interactivos localizados, con explicación textual equivalente · verificado · commit de este corte.
 - T8 · S9, S11 · inline · Validación integral: pruebas, teclado, reflujo, rutas, ausencia de voz, diciembre intacto · pendiente · commit pendiente.
 - T9 · S10, S11 · inline · Vista previa, matriz de cobertura, informe de validación y propuesta de integración documentada sin ejecutar · pendiente · commit pendiente.
 
@@ -1304,3 +1304,14 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - EVA2 incorporada como referencia obligatoria con su modelo `v(t) = 100(1 − e^(−0,5t))` en Mbps: `D(t) = 100t + 200e^(−0,5t) − 200` Mbits, `D(2) = 200/e ≈ 73,58` Mbits, incremento ≈ 8,55 Mbps, `v′(0) = 50` Mbps/s y estimación sin integrales de 500 Mbits entre 10 y 15 s. Se mantiene la distinción con el TP4 (`50` y `0,3` en MB/s) y la equivalencia `1 MB/s = 8 Mbps`.
 - Verificación del padre: 5 pruebas de contrato OK; ninguna resolución de diciembre filtrada en el cuaderno (barrido de los resultados de los solucionarios); 86 fórmulas MathML todas con `data-speech`; 20 bloques `<details>` cerrados; ids únicos; un solo `<script>` y ningún atributo de voz.
 - Los enlaces a diciembre apuntan a los enunciados publicados con anclas verificadas (`#dron`, `#temperatura-de-un-reactor-químico`, `#consumo-total-de-combustible`, `#frenado-de-una-moto`, `#crecimiento-de-una-colonia-bacterial`, `#helicoptero`, `#consignas`).
+
+### L9 — recursos interactivos (T7)
+
+- El worker delegado para T7 falló por cuota después de escribir `integrales/interactivo.mjs` y `tests/integrales-interactivo.test.mjs`, sin alcanzar a cablear el HTML. Se confirmó que no quedaba ningún hijo activo y el padre completó la unidad en línea, sin relanzar ni cambiar de ejecutor.
+- `integrales/interactivo.mjs` exporta los cálculos puros (`counterAt`, `counterSlope`, `exactTotal`, `rectangleSums`) y solo toca el DOM cuando existe `document`; se carga como segundo módulo después de `../assets/shared/notebook.mjs`.
+- Recurso A `#aproximaciones-con-rectangulos` (capítulo 4): control de cantidad de tramos (1 a 30) sobre `v(t) = 4 + 2t` entre 0 y 3 s, con las escaleras por defecto y por exceso, el valor exacto de 21 MB y la brecha `18/n` MB. Recurso B `#familia-y-condicion-inicial` (capítulo 2): control de `C` (−8 a 8 MB) y de la lectura inicial pedida (0 u 8 MB), con la curva `D(t) = 4t + t² + C`, la tangente en el segundo 2 y el verdict de cumplimiento.
+- Ambos son mejoras progresivas: los controles arrancan con `hidden` y el módulo los revela; sin JavaScript quedan la figura estática (con `d` para 3 tramos y para `C = 0`), el pie y el párrafo explicativo. Controles nativos con `<label>`, región viva `role="status"`, sin animaciones ni transiciones, sin CSS nuevo y sin dependencias.
+- Escalas declaradas en comentarios dentro de cada SVG: `x = 48 + 84t`, `y = 160 − 11·v` para los rectángulos; `x = 48 + 56t`, `y = 165 − 3·D` para la familia.
+- Verificación: `node --test tests/integrales-interactivo.test.mjs` → 4 pruebas, 0 fallas; `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK. La revisión del padre corrigió una igualdad estricta de punto flotante en la prueba (`gap` frente a `18/n`) y pasó a tolerancia.
+- Comprobación estructural: 2 scripts de módulo con `src` relativo, ningún atributo de voz, 89 fórmulas MathML con `data-speech`, 20 bloques `<details>` cerrados, 6 SVG (5 informativos con `role="img"` y `aria-labelledby`), ids únicos y etiquetas `for` en los tres controles.
+- Pendiente para T8: comprobar en navegador el montaje real de los dos recursos, el teclado, el reflujo a 320 px y el comportamiento sin JavaScript.
