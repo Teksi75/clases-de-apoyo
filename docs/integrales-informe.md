@@ -81,7 +81,8 @@ Documento de trabajo de la rama `feat/integrales`. No forma parte de la navegaci
 - **Ausencia de voz:** 0 elementos `[data-reader-controls]` y 0 atributos `data-reader-*` en el DOM; los dos scripts son módulos con `src` relativo.
 - **Alcance:** `git diff --name-only origin/main...HEAD` toca solo los ocho archivos esperados. Diciembre, Teoría, Derivadas, `assets/shared` y `README.md` quedan intactos.
 - **Suite del repositorio:** `node --test tests/shared-*.test.mjs` → 6 pruebas, 6 aprobadas. La suite de Python corrida por archivo deja 20 archivos en verde (incluidas las 6 pruebas de Integrales) y 7 con fallas: `test_diagnostic_html`, `test_math_rendering`, `test_stewart_estetica`, `test_stewart_integracion`, `test_theory_html`, `test_theory_ux` y `test_tp2_html`. Esas mismas siete fallas, con idénticos conteos, se reproducen sobre una copia de `origin/main`, así que son preexistentes y ajenas a esta rama. `test_fluidos_html` se excluyó porque cuelga también en la base.
-- **No verificado:** lector de pantalla real y dispositivos móviles reales.
+- **Revisión nativa del corte de instrucciones:** aprobada y acreditada (`review-3ed36d80215ce6c7`, lente `readability`), con dos hallazgos no bloqueantes. El primero se corrigió: la guía ahora nombra también `reader-player.mjs` y `player.mjs` entre lo que no se carga en un cuaderno sin voz. El candidato de la rama completa excedió el presupuesto de contexto del proveedor; los capítulos del cuaderno pueden revisarse como candidatos propios si se autoriza.
+- **No verificado:** lector de pantalla real y dispositivos móviles reales; verificador independiente por subagente no disponible por cuota.
 
 ## 5. Propuesta de integración posterior
 
