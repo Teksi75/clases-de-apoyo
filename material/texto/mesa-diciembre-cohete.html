@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/shared/notebook.css">
   <link rel="stylesheet" href="../../assets/shared/accessibility.css">
   <style>
-    .notebook-reading pre, .notebook-reading math[display="block"] {
+    .notebook-reading pre, .notebook-reading math {
       max-inline-size: 100%;
       overflow: auto;
     }
@@ -72,12 +72,12 @@
     </div>
     <div class="notebook-reading" data-reading-content>
 <p><strong>Matemática · 5.º año · 15/12/2025</strong> (fecha impresa en la hoja). <a href="../vistas/mesa-diciembre-cohete.jpeg">Foto original con el gráfico</a>. Transcripción visual sin resoluciones.</p>
-<p>El gráfico muestra la velocidad vertical de un cohete durante el lanzamiento. El modelo solo es válido para <code>0 ≤ t ≤ 9</code>. El tiempo <code>t</code> se mide en segundos y la velocidad <code>v</code>, en metros por segundo.</p>
+<p>El gráfico muestra la velocidad vertical de un cohete durante el lanzamiento. El modelo solo es válido para <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">0 \le t \le 9</annotation></semantics></math>. El tiempo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> se mide en segundos y la velocidad <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, en metros por segundo.</p>
 <p><strong>Descripción del gráfico:</strong> el eje horizontal muestra el tiempo en segundos, con marcas de 0 a 9 de a 1; el vertical, la velocidad en m/s, con marcas de 0 a 120 de a 20. La línea dibujada es una recta ascendente que pasa por el origen. Para los cálculos exactos, usá los datos de las especificaciones, no una estimación visual.</p>
 <h2 id="consignas">Consignas</h2>
 <p>Hacer los cálculos y desarrollos necesarios con la información suministrada. Usar límite, derivada o integral cuando corresponda.</p>
 <ol type="1">
-<li><strong>[1 punto]</strong> Determinar la expresión de la velocidad en función del tiempo <code>v(t)</code>. Explicar paso a paso cómo se obtiene.</li>
+<li><strong>[1 punto]</strong> Determinar la expresión de la velocidad en función del tiempo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(t)</annotation></semantics></math>. Explicar paso a paso cómo se obtiene.</li>
 <li><strong>[2 puntos]</strong> Encontrar la función que representa la altura del cohete en función del tiempo, sabiendo que inicialmente está a 0 metros. Un inspector mide la altura a los 5 segundos y, luego, 3 segundos después. ¿Cuánto aumentó la altura entre las mediciones? Explicar cómo se calcula en forma exacta.</li>
 <li><strong>[1,5 puntos]</strong> ¿Cuándo se recibirá el mensaje de estado desde el cohete? Explicar cómo se plantea el problema.</li>
 <li><strong>[1 punto]</strong> El controlador A dice que las ventanas herméticas se cerraron a los 4 segundos y el controlador B dice que se cerraron a los 3 segundos. El controlador equivocado será despedido. Determinar quién se equivoca y quién tiene razón. ¿Cuál será despedido?</li>
@@ -87,7 +87,7 @@
 </ol>
 <h2 id="especificaciones-del-lanzamiento">Especificaciones del lanzamiento</h2>
 <ul>
-<li>La velocidad está dada por una función lineal del tipo <code>v(t) = kt + v₀</code>. Alcanza 24 m/s a los 2 segundos y la velocidad inicial es nula.</li>
+<li>La velocidad está dada por una función lineal del tipo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>k</mi><mi>t</mi><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v(t) = kt + v_0</annotation></semantics></math>. Alcanza 24 m/s a los 2 segundos y la velocidad inicial es nula.</li>
 <li>Al alcanzar una altura de 54 metros, se cierran las ventanas herméticas.</li>
 <li>A los 100 metros de altura, se envía un mensaje de estado a tierra.</li>
 <li>Al superar los 80 m/s de velocidad, se emite la alerta V1 (aviso de no retorno).</li>
