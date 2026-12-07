@@ -69,6 +69,11 @@ a:hover { color: var(--ink); }
 .notebook-reading :is(img, svg) { max-inline-size: 100%; block-size: auto; }
 .notebook-reading figure { margin-inline: 0; }
 .notebook-reading pre { overflow: auto; }
+.notebook-reading summary.notebook-disclosure-accent {
+  color: #86DBC6;
+  cursor: pointer;
+}
+.notebook-reading summary.notebook-disclosure-accent::marker { color: currentColor; }
 .notebook-scroll { display: block; max-inline-size: 100%; overflow: auto; margin-block: 1em; }
 .notebook-reading table { inline-size: 100%; font-size: .93em; border-collapse: collapse; }
 .notebook-reading :is(th, td) { border-block-end: 1px solid var(--rule); padding: .45em; text-align: start; vertical-align: top; }
