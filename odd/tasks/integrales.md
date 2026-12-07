@@ -29,7 +29,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 - T6 · S5, S7, S12 · worker acotado · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · verificado · commit de este corte.
 - T7 · S8 · worker interrumpido por cuota, completado en línea · Recursos gráficos e interactivos localizados, con explicación textual equivalente · verificado · commit de este corte.
 - T8 · S9, S11 · en línea · Validación integral: pruebas, teclado, reflujo, rutas, ausencia de voz, diciembre intacto · verificado · commit de este corte.
-- T9 · S10, S11 · inline · Vista previa, matriz de cobertura, informe de validación y propuesta de integración documentada sin ejecutar · pendiente · commit pendiente.
+- T9 · S10, S11 · en línea · Vista previa, matriz de cobertura, informe de validación y propuesta de integración documentada sin ejecutar · verificado · commit de este corte.
 
 ## Log
 
@@ -1326,3 +1326,11 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Ausencia de voz: 0 elementos `[data-reader-controls]` y 0 atributos `data-reader-*` en el DOM; los dos scripts son módulos con `src` relativo.
 - Alcance: `git diff --name-only origin/main...HEAD` solo toca `AGENTS.md`, `docs/infraestructura-editorial.md`, `docs/reproductor-pedagogico.md`, `odd/tasks/integrales.md`, `integrales/index.html`, `integrales/interactivo.mjs`, `tests/test_integrales_notebook.py` y `tests/integrales-interactivo.test.mjs`. Diciembre, Teoría, Derivadas, `assets/shared` y `README.md` quedan intactos.
 - La suite completa de Python del repositorio se lanzó en segundo plano; su resultado se registra al cerrar la feature.
+
+### L11 — entregables y cierre de la feature (T9)
+
+- `docs/integrales-informe.md` reúne la vista previa, la matriz de cobertura académica (TP4, siete problemas de diciembre y EVA2, con pendientes y exclusiones), el informe de implementación, el informe de validación y la propuesta de integración posterior verificada punto por punto.
+- Vista previa: `python -m http.server 8000` desde la raíz y abrir `/integrales/index.html`; durante la sesión hubo un servidor auxiliar en `http://127.0.0.1:8765/integrales/index.html`.
+- Suite del repositorio: `node --test tests/shared-*.test.mjs` → 6 de 6. Python por archivo: 20 archivos en verde y 7 con fallas (`test_diagnostic_html`, `test_math_rendering`, `test_stewart_estetica`, `test_stewart_integracion`, `test_theory_html`, `test_theory_ux`, `test_tp2_html`); las siete se reproducen con idénticos conteos sobre una copia de `origin/main`, por lo que son preexistentes. `test_fluidos_html` cuelga también en la base y se excluyó.
+- La propuesta de integración queda documentada y sin ejecutar: fila en la tabla Materias y sección en `README.md`, atajo propio en `derivadas/index.html` (que hoy no tiene `chapter-shortcuts`, y tocarlo requiere autorización expresa), enlaces desde `evaluaciones/diciembre/README.md` (coordinar con el trabajo paralelo), desde las fichas 04 y 05 y desde `planificacion/secuencia.md`. `material/catalogo.json` ya registra TP4 y EVA2 con huella y páginas, así que no hay fuente nueva que registrar. La prueba `test_integration_into_existing_pages_is_deferred` deberá retirarse o invertirse cuando la integración se autorice.
+- No se fusionó nada a `main` ni se publicó. La rama `feat/integrales` queda lista para el punto de control.
