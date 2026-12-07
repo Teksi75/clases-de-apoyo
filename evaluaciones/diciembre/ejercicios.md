@@ -11,7 +11,7 @@ Leé el enunciado e intentá avanzar con la pista antes de mirar la resolución.
 
 > Un dron despega verticalmente. Su posición está modelada por $h(t) = 2t^2 + 5t$, con $t \ge 0$. El tiempo $t$ se mide en segundos y la altura $h$, en metros.
 
-**Intento autónomo.** Leé cada consigna e intentá resolverla antes de abrir las ayudas. Si te trabás, abrí primero la pista conceptual y después la orientación del planteo. Si estás usando la página como solucionario, podés abrir directamente la resolución completa con su comprobación.
+**Intento autónomo.** Leé cada consigna e intentá resolverla antes de abrir las ayudas. Si te trabás, abrí primero la pista conceptual y después la orientación del planteo. Si estás usando la página como solucionario, podés abrir directamente la resolución completa y, dentro de ella, la interpretación y comprobación.
 
 Los enlaces de las ayudas abren la teoría en esta misma pestaña. Usá **Atrás del navegador** para volver al inciso y retomar la misma ayuda; si se cerró, volvé a abrirla.
 
@@ -34,7 +34,7 @@ Para repasar: [Medir un cambio promedio](../../derivadas/index.html#cambio-medio
 
 </details>
 <details>
-<summary class="notebook-disclosure-accent">Resolución completa y comprobación · modo sport</summary>
+<summary class="notebook-disclosure-accent">Resolución completa · modo sport</summary>
 
 1. La altura inicial es $h(0) = 0\,\mathrm{m}$. Para un intervalo de $\Delta t > 0$ segundos a partir del despegue, la **velocidad media** (en metros por segundo) es:
 
@@ -60,7 +60,12 @@ Para repasar: [Medir un cambio promedio](../../derivadas/index.html#cambio-medio
 
 3. **No se activó el modo sport.** La velocidad inicial es exactamente $5\,\mathrm{m/s}$. «Superior a 5» significa estrictamente mayor que 5, y la igualdad no cumple la condición.
 
+<details>
+<summary class="notebook-disclosure-accent">Interpretación y comprobación · modo sport</summary>
+
 **Comprobación.** En los primeros $0{,}1\,\mathrm{s}$, la velocidad media es $5{,}2\,\mathrm{m/s}$; en los primeros $0{,}01\,\mathrm{s}$, es $5{,}02\,\mathrm{m/s}$. Esas medias se acercan a 5 desde arriba, pero ninguna es la velocidad justo al despegar.
+
+</details>
 
 </details>
 
@@ -83,7 +88,7 @@ Usá un **gráfico de la función y su recta tangente**. Marcá los ejes con sus
 
 </details>
 <details>
-<summary class="notebook-disclosure-accent">Resolución completa y comprobación · interpretación gráfica</summary>
+<summary class="notebook-disclosure-accent">Resolución completa · interpretación gráfica</summary>
 
 1. En el eje horizontal va el tiempo $t$, en segundos; en el vertical, la altura $h(t)$, en metros. La función es cuadrática, así que la curva es una **parábola**. Para dibujar el tramo inicial del dominio $t \ge 0$, marcá, por ejemplo, $(0; 0)$, $(0{,}5; 3)$, $(1; 7)$ y $(2; 18)$.
 2. En el origen, la secante que llega al punto $(\Delta t; h(\Delta t))$ tiene pendiente $2\Delta t + 5$ en metros por segundo. Cuando $\Delta t$ se acerca a cero por la derecha, esa pendiente tiende exactamente a $5\,\mathrm{m/s}$. A diferencia del punto interior de la teoría, el origen es un extremo del dominio físico: ahí la tangente se obtiene con secantes de un solo lado.
@@ -96,7 +101,12 @@ Usá un **gráfico de la función y su recta tangente**. Marcá los ejes con sus
 
 Ambas coinciden exactamente en el origen. A $0{,}5\,\mathrm{s}$, la parábola está a $3\,\mathrm{m}$ y la recta discontinua a $2{,}5\,\mathrm{m}$.
 
+<details>
+<summary class="notebook-disclosure-accent">Interpretación y comprobación · interpretación gráfica</summary>
+
 **Comprobación.** Tomá dos puntos de la **recta**, $(0; 0)$ y $(2; 10)$: la altura de la recta aumenta $10\,\mathrm{m}$ en $2\,\mathrm{s}$, así que la pendiente es $5\,\mathrm{m/s}$. En la **parábola**, a los $2\,\mathrm{s}$ la altura es $18\,\mathrm{m}$, no $10\,\mathrm{m}$. La diferencia es $8\,\mathrm{m}$, como predice $h(t) - 5t = 2t^2$ al usar $t = 2$.
+
+</details>
 
 </details>
 
@@ -119,13 +129,18 @@ Para distinguir este problema de una evaluación directa, consultá [Evaluar, bu
 
 </details>
 <details>
-<summary class="notebook-disclosure-accent">Resolución completa y comprobación · llegada al techo</summary>
+<summary class="notebook-disclosure-accent">Resolución completa · llegada al techo</summary>
 
 1. Buscamos la preimagen de 20: pedimos $h(t) = 20$, o sea, $2t^2 + 5t - 20 = 0$. Es una ecuación cuadrática porque la mayor potencia de la incógnita es $t^2$.
 2. Para $at^2 + bt + c = 0$, con $a \ne 0$, la fórmula cuadrática es $t = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Acá $a$, $b$ y $c$ son $2$, $5$ y $-20$. El símbolo $\sqrt{\ldots}$ indica raíz cuadrada y $\pm$ pide calcular dos opciones, una con suma y otra con resta.
 3. Al sustituir, el discriminante (lo que está bajo la raíz) es $25 + 160 = 185$. Los candidatos son $t = \frac{-5 \pm \sqrt{185}}{4}$. Con la resta el tiempo es negativo; con la suma es positivo, porque $\sqrt{185} > 5$. Solo hay una raíz en el dominio físico, así que es el primer contacto. **El dron toca el techo a los $\frac{-5 + \sqrt{185}}{4}\,\mathrm{s}$**, el tiempo exacto, que redondeado da $2{,}15\,\mathrm{s}$.
 
+<details>
+<summary class="notebook-disclosure-accent">Interpretación y comprobación · llegada al techo</summary>
+
 **Comprobación.** $h(2) = 18\,\mathrm{m}$, $h(2{,}2) = 20{,}68\,\mathrm{m}$ y $h(2{,}15) = 19{,}995\,\mathrm{m}$. El tiempo exacto está entre 2 y $2{,}2\,\mathrm{s}$; el tiempo redondeado da una altura cercana a $20\,\mathrm{m}$, no exactamente igual. Para $t \ge 0$, la altura aumenta estrictamente porque ambos términos del polinomio aumentan allí: no pudo tocar el techo antes del tiempo hallado.
+
+</details>
 
 </details>
 
@@ -148,12 +163,17 @@ Para contrastar este caso con 1.3, repasá [Evaluar, buscar preimágenes y encon
 
 </details>
 <details>
-<summary class="notebook-disclosure-accent">Resolución completa y comprobación · altura en vuelo libre</summary>
+<summary class="notebook-disclosure-accent">Resolución completa · altura en vuelo libre</summary>
 
 1. Si el vuelo continúa sin techo y el modelo sigue siendo válido hasta los $5\,\mathrm{s}$, usamos ese tiempo como entrada. No buscamos cuándo se alcanza una altura dada.
 2. Sustituimos: $h(5) = 2\cdot 5^2 + 5\cdot 5$. Al sumar los aportes, queda $h(5) = 50 + 25 = 75$. **A los $5\,\mathrm{s}$ llegaría exactamente a $75\,\mathrm{m}$ en el modelo.**
 
+<details>
+<summary class="notebook-disclosure-accent">Interpretación y comprobación · altura en vuelo libre</summary>
+
 **Comprobación.** Los términos aportan $50\,\mathrm{m}$ y $25\,\mathrm{m}$. El resultado supera los $20\,\mathrm{m}$ del techo: no describe el vuelo en el recinto de 1.3, donde el dron ya habría tocado el techo antes.
+
+</details>
 
 </details>
 
