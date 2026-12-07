@@ -364,6 +364,91 @@
           <h3>Pregunta orientadora</h3>
           <p>¿Qué significa realmente el resultado de una integral?</p>
         </section>
+
+        <h3 id="areas-con-signo">Cuando un aporte suma y otro resta</h3>
+        <p>Si a un tanque le entra agua, el nivel sube; si sale más de la que entra, baja. Si la tasa mide el cambio de la cantidad de agua, el signo te dice qué pasa: una tasa positiva agrega agua y una negativa la quita. La <strong>acumulación neta</strong> es el saldo entre lo que se agregó y lo que se quitó. Un saldo negativo dice que al final hay menos que al principio, no que haya una cantidad negativa de agua.</p>
+        <p>Volvé a <a href="#aproximar-con-rectangulos">los rectángulos</a>: cada ancho es una duración positiva, pero la altura se toma con el signo de la tasa. Por eso los rectángulos de arriba del eje del tiempo suman y los de abajo restan. Al afinar los tramos, la integral conserva esa diferencia. En el <a href="#ejemplo-trapecio">trapecio del servidor</a> no había aportes negativos, por eso la integral coincidía con el área geométrica.</p>
+
+        <h3 id="ejemplo-carro-riel">El carro vuelve al mismo lugar: ¿estuvo quieto?</h3>
+        <p>Retomá el <a href="../derivadas/index.html#practica">problema del carro sobre un riel de Derivadas</a>. En los primeros 5 s, su posición es <math data-speech="La posición a los te segundos es veinte más seis te menos te al cuadrado"><mrow><mi>p</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>20</mn><mo>+</mo><mn>6</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>, en metros, con la derecha como sentido positivo. Al derivar obtenés <math data-speech="La velocidad con signo es seis menos dos te"><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></math>, en m/s. A los 3 s la velocidad se hace cero; antes es positiva y después es negativa. El carro va hacia la derecha y luego cambia de sentido. Que la velocidad sea negativa no quiere decir que la posición esté a la izquierda del origen.</p>
+        <figure id="figura-areas-con-signo">
+          <svg viewBox="0 0 360 222" width="100%" role="img" aria-labelledby="areas-carro-titulo areas-carro-desc" focusable="false">
+            <title id="areas-carro-titulo">Velocidad del carro entre los segundos dos y cuatro</title>
+            <desc id="areas-carro-desc">La recta baja desde dos metros por segundo en el segundo dos hasta menos dos metros por segundo en el segundo cuatro, y pasa por cero en el segundo tres. Arriba del eje, el triángulo liso con un más representa un metro hacia la derecha. Abajo, el triángulo rayado con un menos representa un metro hacia la izquierda.</desc>
+            <!-- x = 60 + 120(t − 2); y = 100 − 26·v; t en s y v en m/s. -->
+            <defs>
+              <pattern id="trama-velocidad-negativa" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0V7" stroke="currentColor" stroke-width="2" opacity=".55"/>
+              </pattern>
+            </defs>
+            <path d="M60 100V48L180 100Z" fill="var(--accent)" fill-opacity=".20"/>
+            <path d="M180 100H300V152Z" fill="url(#trama-velocidad-negativa)"/>
+            <path d="M60 48V100 M300 100V152" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+            <path d="M60 48L300 152" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M54 100H327 M60 171V29 M54 48H60 M54 152H60 M180 100V107 M300 100V107" fill="none" stroke="currentColor"/>
+            <g fill="currentColor" font-size="14">
+              <text x="9" y="21">Velocidad (m/s)</text>
+              <text x="48" y="53" text-anchor="end">2</text>
+              <text x="48" y="105" text-anchor="end">0</text>
+              <text x="48" y="157" text-anchor="end">−2</text>
+              <text x="60" y="191" text-anchor="middle">2</text>
+              <text x="180" y="191" text-anchor="middle">3</text>
+              <text x="300" y="191" text-anchor="middle">4</text>
+              <text x="327" y="211" text-anchor="end">Tiempo (s)</text>
+            </g>
+            <g fill="currentColor" font-size="19" font-weight="bold" text-anchor="middle">
+              <text x="105" y="92">+</text>
+              <text x="272" y="124">−</text>
+            </g>
+          </svg>
+          <figcaption>Entre los segundos 2 y 3, la velocidad es positiva y el triángulo liso aporta 1 m hacia la derecha. Entre los segundos 3 y 4, la velocidad es negativa y el triángulo rayado aporta −1 m de desplazamiento. Cada triángulo tiene 1 s de base y una altura de magnitud 2 m/s: la mitad del producto es 1 m.</figcaption>
+        </figure>
+        <p>La integral de la velocidad en todo el tramo da <strong>0 m de desplazamiento</strong>: los dos aportes se cancelan. Podés comprobarlo por otra vía: la posición es 28 m en ambos extremos y 29 m en el instante del giro. El carro <strong>recorrió 2 m</strong>, uno de ida y uno de vuelta. Sumar las áreas de los triángulos sin signo da la distancia; restarlas da el desplazamiento. Tomar el valor absoluto al final no recupera lo que ya se canceló.</p>
+        <p>En un riel, la <strong>rapidez</strong> es el valor absoluto de la velocidad: le quitás el signo en cada instante <em>antes</em> de integrar. En el gráfico eso refleja sobre el eje la parte que estaba abajo. Con <var>p</var> como posición y <var>a</var> anterior a <var>b</var>:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Desplazamiento entre dos instantes">
+          <math display="block" data-speech="El desplazamiento es la posición final menos la inicial, igual a la integral de la velocidad con signo desde a hasta be"><mrow><mi>p</mi><mrow><mo>(</mo><mrow><mi>b</mi></mrow><mo>)</mo></mrow><mo>−</mo><mi>p</mi><mrow><mo>(</mo><mrow><mi>a</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Distancia recorrida entre dos instantes">
+          <math display="block" data-speech="La distancia recorrida es la integral desde a hasta be del valor absoluto de la velocidad"><mrow><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mrow><mo>|</mo><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>|</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <p>En general, para un gráfico de tasa <var>f</var>, el área geométrica total entre la curva y el eje se calcula integrando su valor absoluto en ese intervalo. Si el carro no cambia de sentido, la distancia coincide con la <em>magnitud</em> del desplazamiento; si cambia de sentido, no podés deducir la distancia con solo mirar la posición inicial y la final.</p>
+
+        <h3 id="partir-e-invertir-limites">Cortá el intervalo sin cambiar el saldo</h3>
+        <p>Podés sumar el cambio del primer tramo y el del segundo. En el riel convino cortar donde cambia el signo, pero podés usar cualquier corte <var>c</var> entre <var>a</var> y <var>b</var>. Con la <a href="#regla-de-barrow">regla de Barrow</a> se ve por qué: la primitiva en el corte se suma al cerrar el primer tramo y se resta al empezar el segundo.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Suma de integrales por tramos">
+          <math display="block" data-speech="La acumulación desde a hasta be es la suma de la acumulación desde a hasta ce y la acumulación desde ce hasta be"><mrow><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>c</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>+</mo><mrow><msubsup><mo>∫</mo><mrow><mi>c</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+        <p>Si intercambiás inicio y final, comparás las mismas lecturas al revés. En lugar de restar inicial a final, restás final a inicial; por eso el saldo cambia de signo. No estás describiendo otro movimiento ni haciendo negativa una distancia.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Inversión de los límites de una integral">
+          <math display="block" data-speech="La integral desde be hasta a es el opuesto de la integral desde a hasta be"><mrow><mrow><msubsup><mo>∫</mo><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow><mo>=</mo><mo>−</mo><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mrow></math>
+        </div>
+
+        <h3 id="actividad-otro-tramo-carro">Probá con un tramo en el que no se cancela todo</h3>
+        <p><strong>Actividad del cuaderno.</strong> Con el mismo modelo, mirá ahora todo el movimiento desde el inicio hasta el segundo 4. Antes de calcular, anticipá si el desplazamiento será positivo o negativo. Calculá el desplazamiento y la distancia recorrida e indicá qué le pasa a la integral de la velocidad si invertís los límites.</p>
+        <details id="pista-otro-tramo-carro">
+          <summary>Ver una pista sobre el corte</summary>
+          <p>Buscá la posición al inicio, en el giro y al final. Para la distancia, calculá cuánto se movió en cada tramo sin importar el sentido. Para el desplazamiento, conservá el sentido.</p>
+        </details>
+        <details id="solucion-otro-tramo-carro">
+          <summary>Comprobar el saldo y la distancia</summary>
+          <p>Parte de 20 m, llega a 29 m en el giro y termina a 28 m del origen. Los aportes son 9 m y −1 m: el desplazamiento es 8 m hacia la derecha. La distancia es 10 m porque suma 9 m de ida y 1 m de vuelta. Al invertir los límites, la integral de la velocidad da −8 m: invertiste la comparación entre posiciones, no el recorrido.</p>
+        </details>
+
+        <h3 id="unidades-de-la-acumulacion">Usá las unidades para leer el resultado</h3>
+        <p>Cada aporte combina una tasa con una duración. Escribí ambas unidades antes de calcular y mirá qué queda:</p>
+        <ul>
+          <li>MB/s por segundos da MB: cantidad de información transferida, no tasa de transferencia.</li>
+          <li>W por segundos da J: energía transferida, no potencia.</li>
+          <li>m/s por segundos da m: desplazamiento si partís de la velocidad con signo, distancia si partís de la rapidez.</li>
+          <li>m/s² por segundos da m/s: cambio de velocidad, no velocidad final a menos que haya partido de cero.</li>
+          <li>Bacterias por hora por horas da bacterias: cambio de población. Para hallar la población final, sumale la inicial.</li>
+        </ul>
+        <p><strong>Ejemplo de interpretación sobre el TP4, ej. 5.</strong> La potencia instantánea se modela por <math data-speech="La potencia es cincuenta más diez veces el coseno de pi por te dividido por cuatro"><mrow><mi>P</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mo>+</mo><mn>10</mn><mi mathvariant="normal">cos</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></math>, en W, durante los primeros 8 s. La energía que se transfiere en ese tramo se obtiene integrando la potencia. Una primitiva es:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Primitiva de la potencia">
+          <math display="block" data-speech="Efe de te es cincuenta te más cuarenta sobre pi por el seno de pi por te dividido por cuatro"><mrow><mi>F</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mi>t</mi><mo>+</mo><mfrac><mrow><mn>40</mn></mrow><mrow><mi>π</mi></mrow></mfrac><mi mathvariant="normal">sen</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Al derivar el seno, el factor pi sobre cuatro convierte cuarenta sobre pi en diez. Al evaluar por Barrow, el seno se anula en ambos extremos: sus argumentos son cero y dos pi. Queda el aporte de 50 W durante 8 s: 400 J. Lo que se cancela es la oscilación respecto de 50 W, no la energía de una parte del tramo: la potencia completa es positiva.</p>
+        <p><strong>Que las unidades cierren es necesario, pero no alcanza.</strong> La distancia del carro y su desplazamiento se miden ambos en metros, aunque responden preguntas distintas. Además de la unidad, comprobá el signo, el intervalo y qué representa el valor obtenido.</p>
       </article>
       <article id="instante">
         <h2>6. Encontrar un instante desconocido</h2>
@@ -372,6 +457,90 @@
           <h3>Pregunta orientadora</h3>
           <p>¿Cuándo se alcanza una cantidad acumulada determinada?</p>
         </section>
+
+        <h3 id="plantear-cantidad-objetivo">De «cuánto» a «cuándo»</h3>
+        <p>Si sabés cuánto tiempo pasó, podés evaluar cuánto se acumuló. Si sabés cuánto querés acumular, todavía te falta el tiempo: lo buscás como incógnita. Imaginá un contador de datos que empieza en cero. Cada vez que elegís un posible instante final, el contador te devuelve una cantidad. Buscá la lectura que coincide con la meta.</p>
+        <p>Como al armar la <a href="#teorema-fundamental">función de acumulación del servidor</a>, fijá el inicio en cero y llamá <var>t</var> al final que vas a mover. La letra <var>u</var> recorre los instantes entre esos límites. Si <var>F</var> es una primitiva de la tasa <var>f</var>, por Barrow:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Acumulación desde el inicio y cálculo con una primitiva">
+          <math display="block" data-speech="La cantidad nueva acumulada hasta te es la integral de la tasa desde cero hasta te, igual a la primitiva en te menos su valor al inicio"><mrow><mi>A</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mrow><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></msubsup><mrow><mi>f</mi><mrow><mo>(</mo><mrow><mi>u</mi></mrow><mo>)</mo></mrow></mrow><mo>⁢</mo><mi mathvariant="normal">d</mi><mi>u</mi></mrow><mo>=</mo><mi>F</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo>(</mo><mrow><mn>0</mn></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Restar el valor inicial hace que el contador de <em>lo nuevo</em> arranque en cero. Si en cambio te dan un contador con datos previos, sumale esa lectura inicial a la acumulación. Revisá la <a href="#distinguir-tres-objetos">diferencia entre integral definida, función de acumulación y familia de primitivas</a> antes de escribir la ecuación.</p>
+        <ol>
+          <li>Escribí qué cantidad mide la función, en qué unidad y para qué tiempos vale el modelo.</li>
+          <li>Igualá la función de cantidad a la meta, en las mismas unidades. Si la tasa es positiva, el acumulado crece: con un final conocido, compará la meta con lo que se puede alcanzar hasta ahí. Si la tasa cambia de signo, una misma cantidad puede aparecer más de una vez.</li>
+          <li>Despejá si podés. Si no, buscá una aproximación evaluando distintos tiempos. Volvé a la ecuación original, descartá los tiempos fuera del dominio y explicá qué significa el resultado.</li>
+        </ol>
+
+        <h3 id="descarga-tp4">Descarga: cuando hace falta aproximar (TP4, ej. 3)</h3>
+        <p>Una conexión de internet por cable de red tiene una velocidad de descarga modelada por <math data-speech="La velocidad de descarga es cincuenta por uno menos la exponencial de menos cero coma tres te"><mrow><mi>V</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,3</mn><mi>t</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>. La unidad es [MB/s] donde <var>t</var> es el tiempo en segundos desde que inicia la descarga. El ejercicio pide el tamaño descargado después de exactamente 7 s, después de exactamente un minuto, y el tiempo necesario para descargar un archivo de 550 MB.</p>
+        <p>Integrá los dos términos por separado. El término constante 50 aporta cincuenta por el tiempo. Para el término exponencial, dividí su coeficiente por el factor del exponente: al derivar, la cadena devuelve ese factor.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Coeficiente de la primitiva del término exponencial de descarga">
+          <math display="block" data-speech="Dividir menos cincuenta por menos cero coma tres da quinientos tercios"><mrow><mfrac><mrow><mo>−</mo><mn>50</mn></mrow><mrow><mo>−</mo><mn>0,3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>500</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
+        </div>
+        <p>En el inicio la exponencial vale uno: al restar la primitiva evaluada en cero queda este contador de datos nuevos, en MB:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Cantidad descargada desde el inicio">
+          <math display="block" data-speech="Los megabytes descargados hasta te son cincuenta te más quinientos tercios por la diferencia entre la exponencial de menos cero coma tres te y uno"><mrow><mi>D</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>50</mn><mi>t</mi><mo>+</mo><mfrac><mrow><mn>500</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mrow><mo>(</mo><mrow><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,3</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Comprobá que da cero al inicio y que al derivarlo recuperás la tasa. En los primeros dos incisos el tiempo está dado: reemplazá <var>t</var> por 7 o por 60, porque un minuto son 60 s. Obtenés aproximadamente 203,74 MB y 2833,33 MB, respectivamente.</p>
+        <p>Para el tercer inciso, en cambio, buscás el tiempo que cumple <math data-speech="El total descargado en megabytes debe ser quinientos cincuenta"><mrow><mi>D</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>550</mn></mrow></math>. No dividas 550 MB por una velocidad instantánea: esa división da segundos, pero sería válida si la velocidad elegida se mantuviera constante durante toda la descarga. Acá cambia. Tampoco alcanza con tomar logaritmos: <var>t</var> está tanto en el término lineal como en el exponente y no hay un despeje con las funciones elementales que usamos.</p>
+        <p>En el modelo, desde el inicio la tasa es positiva para todo tiempo posterior a cero, así que el total descargado crece. Para aproximar, probá dos instantes: uno cuyo total quede por debajo de 550 MB y otro cuyo total quede por encima. Probá luego valores intermedios para achicar el intervalo:</p>
+        <table>
+          <caption>Cantidad descargada al probar distintos tiempos</caption>
+          <thead>
+            <tr><th scope="col">Tiempo (s)</th><th scope="col">Descarga aprox. (MB)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">14</th><td>535,83</td></tr>
+            <tr><th scope="row">15</th><td>585,18</td></tr>
+            <tr><th scope="row">14,287</th><td>549,98</td></tr>
+            <tr><th scope="row">14,288</th><td>550,03</td></tr>
+          </tbody>
+        </table>
+        <p>Como el acumulado es continuo y crece, cruza la meta una sola vez, entre 14,287 y 14,288 s. Los dos extremos redondean a 14,29 s: podés decir que el archivo tarda <strong>aproximadamente 14,29 s</strong>. No es un instante exacto: si volvés a evaluar con el valor redondeado, da 550,12 MB aproximadamente, un poco más que la meta. Si dibujaras la curva del acumulado y una recta horizontal a 550 MB, buscarías el mismo cruce.</p>
+        <p><strong>No confundas unidades ni fuentes.</strong> Acá el tiempo está en segundos, la cantidad en MB (megabytes) y la tasa en MB/s (megabytes por segundo). La <a href="../conocimiento/05-integracion.md">ficha de EVA2</a> trabaja con otro modelo y usa Mbps (megabits por segundo). Un byte contiene ocho bits: con prefijos equivalentes, <strong>1 MB/s equivale a 8 Mbps</strong>. Acumular Mbps durante segundos da megabits, no megabytes.</p>
+
+        <h3 id="contador-cuadratico">Contador del servidor: una meta que da una cuadrática</h3>
+        <p><strong>Elaboración del cuaderno sobre el TP4, ej. 4; no es un inciso del práctico.</strong> Volvé a <a href="#ejemplo-reconstruir-servidor">reconstruir el contador</a>. La tasa es <math data-speech="La tasa del servidor es cuatro más dos te"><mrow><mi>v</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math> en MB/s, para <math data-speech="El modelo vale entre cero y cinco segundos, incluidos"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>. De la <a href="#familia-de-primitivas">familia de primitivas</a> <math data-speech="El contador es cuatro te más te al cuadrado más una constante inicial"><mrow><mi>D</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math>, elegí la que empieza en cero. Entonces <var>C</var> vale cero. ¿Cuándo marca 32 MB?</p>
+        <p>Igualá el contador a 32:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Ecuación de la meta del servidor y factorización">
+          <math display="block" data-speech="Cuatro te más te al cuadrado tiene que dar treinta y dos"><mrow><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>32</mn></mrow></math>
+        </div>
+        <p>Restá 32 de ambos lados. Para escribir el polinomio que queda a la izquierda como producto, buscá dos números que sumen cuatro y den menos treinta y dos al multiplicarlos: ocho y menos cuatro.</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Producto igual a cero">
+          <math display="block" data-speech="Te menos cuatro multiplicado por te más ocho debe dar cero"><mrow><mrow><mo>(</mo><mrow><mi>t</mi><mo>−</mo><mn>4</mn></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>t</mi><mo>+</mo><mn>8</mn></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
+        </div>
+        <p>Para que el producto sea cero, por lo menos uno de los factores tiene que anularse. Así aparecen dos raíces: <math data-speech="Te igual a cuatro"><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow></math> y <math data-speech="Te igual a menos ocho"><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mn>8</mn></mrow></math>. Descartá −8 s: aunque satisface la ecuación, queda fuera del intervalo del modelo y es anterior al inicio. A los 4 s, el contador da 16 MB del término lineal más 16 MB del cuadrático, justo 32 MB. Como la tasa es positiva en el intervalo, esa lectura ocurre una sola vez.</p>
+
+        <h3 id="ram-tp4">Memoria RAM: cuándo sí sirve un logaritmo (TP4, ej. 6)</h3>
+        <p>La velocidad de escritura de datos en una memoria RAM (en kB por segundo) se aproxima por <math data-speech="La tasa de escritura es doscientos por la exponencial de menos cero coma dos te"><mrow><mi>r</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>200</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow></math> para <math data-speech="El modelo vale desde cero hasta diez segundos, incluidos"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>10</mn></mrow></math>. El ejercicio pregunta cuántos Bytes maneja la RAM en los primeros 4 segundos y cuánto tiempo necesita para un proceso que requiere 130 kB.</p>
+        <p>Una primitiva de esa tasa es <math data-speech="Menos mil por la exponencial de menos cero coma dos te"><mrow><mo>−</mo><mn>1000</mn><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow></math>, porque al derivar, la cadena aporta el factor menos cero coma dos y el coeficiente pasa a ser doscientos. Al inicio la primitiva vale −1000 kB. Restá ese valor para obtener la cantidad escrita desde el inicio, en kB:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Cantidad escrita desde el inicio">
+          <math display="block" data-speech="La memoria escribe hasta el instante te mil por uno menos la exponencial de menos cero coma dos te, en kilobytes"><mrow><mi>R</mi><mrow><mo>(</mo><mrow><mi>t</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>1000</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></math>
+        </div>
+        <p>Al evaluar a los 4 s, da aproximadamente 550,67 kB. <strong>Aclaración del cuaderno:</strong> usamos la convención decimal, 1 kB equivale a 1000 B. KiB significa kibibyte: es una unidad binaria distinta y equivale a 1024 B. Convertí antes de redondear: se escriben aproximadamente <strong>550 671 B</strong>.</p>
+        <p>Para la meta de 130 kB, primero comprobá que se pueda alcanzar: a los 10 s el modelo da aproximadamente 864,66 kB y la tasa es positiva durante todo el intervalo. La cantidad, que empieza en cero, alcanza 130 kB una sola vez. Dividí la ecuación por mil, que deja cero coma trece a la derecha; después aislá la exponencial restando ese valor de uno:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Meta de escritura en memoria">
+          <math display="block" data-speech="La cantidad escrita hasta te, en kilobytes, debe ser ciento treinta"><mrow><mn>1000</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup></mrow><mo>)</mo></mrow><mo>=</mo><mn>130</mn></mrow></math>
+        </div>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Exponencial aislada en la ecuación de RAM">
+          <math display="block" data-speech="La exponencial de menos cero coma dos te debe valer cero coma ochenta y siete"><mrow><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi></mrow></msup><mo>=</mo><mn>0,87</mn></mrow></math>
+        </div>
+        <p>Ahora sí: el tiempo quedó solo en un exponente. Aplicá el logaritmo natural de ambos lados. Lo podés hacer porque 0,87 es positivo. El logaritmo natural deshace la exponencial de base <var>e</var>: a la izquierda queda su exponente. Dividí por el coeficiente del tiempo:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Despeje del tiempo de escritura">
+          <math display="block" data-speech="Menos cero coma dos te es el logaritmo natural de cero coma ochenta y siete; entonces el tiempo es el opuesto de ese logaritmo dividido por cero coma dos, aproximadamente cero coma seiscientos noventa y seis segundos"><mrow><mo>−</mo><mn>0,2</mn><mi>t</mi><mo>=</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mn>0,87</mn></mrow><mo>)</mo></mrow><mo>⇒</mo><mi>t</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><mrow><mn>0,87</mn></mrow><mo>)</mo></mrow></mrow><mrow><mn>0,2</mn></mrow></mfrac><mo>≈</mo><mn>0,696</mn></mrow></math>
+        </div>
+        <p>El tiempo está dentro del intervalo del modelo. Para comprobar la ecuación sin errores de redondeo, volvé con el valor exacto: la exponencial queda en 0,87, y mil veces uno menos 0,87 da exactamente 130 kB. En el contexto, el proceso tarda aproximadamente <strong>0,696 s</strong>.</p>
+
+        <h3 id="actividad-umbral-ram">Elegí cómo responder sin salir del modelo</h3>
+        <p><strong>Actividad del cuaderno.</strong> Otra tarea requiere 900 kB. Con el mismo modelo de la RAM, ¿podés garantizar que la tarea termine en los primeros diez segundos? Indicá qué cantidad y qué unidad necesitás comparar, justificá tu procedimiento y explicá qué no te permite afirmar el modelo.</p>
+        <details id="pista-umbral-ram">
+          <summary>Ver una pista sobre la mayor lectura posible</summary>
+          <p>Fijate en el signo de la tasa y en qué instante termina el intervalo de validez del modelo.</p>
+        </details>
+        <details id="solucion-umbral-ram">
+          <summary>Comprobar el alcance de la respuesta</summary>
+          <p>No: según el modelo, la cantidad escrita siempre crece y a los 10 s alcanza aproximadamente 864,66 kB, menos que los 900 kB pedidos. No hay un instante válido que cumpla la meta. Esto no dice que la RAM nunca pueda terminar: el modelo no te dice qué pasa después del segundo diez.</p>
+        </details>
       </article>
       <article id="elegir-herramienta">
         <h2>7. Elegir la herramienta y pasar a diciembre</h2>

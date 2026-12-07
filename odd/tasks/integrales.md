@@ -25,7 +25,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 - T2 · S3, S4, S9 · inline · Estructura editorial desde la plantilla: portada con motivo SVG original, índice, control de tamaño, raíz de lectura, esqueleto de capítulos y prueba de contrato · verificado · commit de este corte.
 - T3 · S5, S6, S12 · worker acotado · Verificación del TP4 contra el PDF y capítulos 1–2 (de una tasa a una cantidad; reconstruir una función) · verificado · commit de este corte.
 - T4 · S5, S12 · worker acotado · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · verificado · commit de este corte.
-- T5 · S5, S6, S12 · inline · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · pendiente · commit pendiente.
+- T5 · S5, S6, S12 · worker acotado · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · verificado · commit de este corte.
 - T6 · S5, S7, S12 · inline · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · pendiente · commit pendiente.
 - T7 · S8 · inline · Recursos gráficos e interactivos localizados, con explicación textual equivalente · pendiente · commit pendiente.
 - T8 · S9, S11 · inline · Validación integral: pruebas, teclado, reflujo, rutas, ausencia de voz, diciembre intacto · pendiente · commit pendiente.
@@ -1287,3 +1287,12 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - Primitivas comprobadas derivando: `x³ − x²`, `eˣ + x³/3`, `−1/(2x²)`, `−cos x − sen x`, `2√x`, `x³ − (1/5)cos(5x)`, `−(3/4)cos(4x)`, `e^(6x)/6`, `−e^(−x)`, `x³/3 − cos x`. Acumulación entre 1 y 3 s: 21 − 5 = 16 MB.
 - Sin técnicas fuera de alcance (integración por partes, sustitución general, fracciones parciales, integrales impropias).
 - Verificación: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK.
+
+### L7 — capítulos 5–6 (T5)
+
+- Capítulo 5 desarrolla acumulaciones con signo, integral como acumulación neta, área geométrica total, inversión de límites, división en tramos, desplazamiento frente a distancia y análisis dimensional. Retoma el carro sobre el riel de Derivadas (`../derivadas/index.html#practica`): `p(t) = 20 + 6t − t²`, `v(t) = 6 − 2t`; entre 2 y 4 s los aportes son +1 y −1 m (desplazamiento 0 m, distancia 2 m) y entre 0 y 4 s son +9 y −1 m (desplazamiento 8 m, distancia 10 m; con límites invertidos, −8 m).
+- Figura `#figura-areas-con-signo`: escala declarada `x = 60 + 120(t − 2)`, `y = 100 − 26·v`; el triángulo positivo es liso y el negativo rayado, con signos, para no depender solo del color.
+- Capítulo 6 trabaja el instante desconocido con el TP4: ejercicio 3 (`D(t) = 50t + (500/3)(e^(−0,3t) − 1)`; 203,74 MB a los 7 s, 2833,33 MB a los 60 s, 550 MB a los ≈14,29 s resueltos numéricamente) y ejercicio 6 (`R(t) = 1000(1 − e^(−0,2t))`; ≈550,67 kB en los primeros 4 s, ≈550 671 B con `1 kB = 1000 B`; 130 kB a los ≈0,696 s; a los 10 s el modelo alcanza 864,66 kB y 900 kB queda fuera de alcance).
+- Elaboración cuadrática sobre el hilo del ejercicio 4: `4t + t² = 32` da raíces 4 y −8 s; solo 4 s pertenece a `0 ≤ t ≤ 5` y reproduce 16 + 16 MB.
+- Ejercicio 5 confirmado en 400 J. Unidades: `1 kB = 1000 B`, `1 KiB = 1024 B`, `1 MB/s = 8 Mbps`.
+- Verificación del padre: 5 pruebas de contrato OK; sin atributos de voz, un solo `<script>` (el módulo compartido), ninguna fórmula sin `data-speech`, ningún `<details>` abierto, ids únicos.
