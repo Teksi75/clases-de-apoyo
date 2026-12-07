@@ -14,8 +14,8 @@ Continuación de Análisis Matemático en la rama `Teksi75/derivadas`. Fuentes: 
 
 ## Tasks
 
-- T1 · S1–S3, S5–S7 · inline · Cuaderno base y puente de tasa media a derivada · commit pendiente.
-- T2 · S2–S4, S7 · inline · Reglas, composición, interpretación y salida a práctica · commit pendiente.
+- T1 · S1–S3, S5–S7 · inline · Cuaderno base y puente de tasa media a derivada · verificado · `d2a8c4a`.
+- T2 · S2–S4, S7 · inline · Reglas, composición, interpretación y salida a práctica · en curso.
 - T3 · S4–S6 · inline · Navegación de entrada y comprobación integral · commit pendiente.
 
 ## Log

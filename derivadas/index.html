@@ -38,7 +38,12 @@
     <ol>
       <li><a href="#cambio-medio">Medir un cambio promedio</a></li>
       <li><a href="#cambio-instantaneo">Del promedio al instante</a></li>
+      <li><a href="#reglas">Elegir una regla</a></li>
+      <li><a href="#cadena">Derivar una composición</a></li>
+      <li><a href="#interpretar">Interpretar tasas y signos</a></li>
+      <li><a href="#practica">Practicar y pasar a diciembre</a></li>
     </ol>
+    <p data-reader-ignore>Primera vuelta: apartados 1–2. Segunda vuelta: 3–4. Tercera vuelta: 5–6.</p>
   </nav>
   <main class="notebook-main" id="contenido" tabindex="-1">
     <div class="notebook-tools">
@@ -140,6 +145,117 @@
           <summary>Comprobar las dos respuestas</summary>
           <p>El desplazamiento es 0,2 s, no 1,2 s: la tasa es 9,4 m/s. En el pico no hay derivada: para que exista el límite, los valores de ambos lados deberían coincidir. Que la altura sea continua no alcanza.</p>
         </details>
+      </article>
+      <article id="reglas" data-reader-start="Elegir una regla">
+        <h2>3. Elegir una regla</h2>
+        <p>En el apartado anterior obtuvimos un número: la tasa en el segundo 1. Si hacemos el cálculo para cada entrada donde la derivada existe, obtenemos <strong>una nueva función</strong>, la función derivada. Las reglas ahorran repetir el límite, pero no cambian lo que mide.</p>
+        <h3>Primero: constantes, potencias y sumas</h3>
+        <ul>
+          <li>Una constante tiene cambio cero. En una recta, la derivada es su pendiente: la tasa media siempre da el mismo número.</li>
+          <li>Para derivar una potencia entera, bajá el exponente como factor y reducilo en uno: <math data-speech="La derivada de equis elevado a ene es ene por equis elevado a ene menos uno"><mrow><msup><mrow><mo>(</mo><msup><mi>x</mi><mi>n</mi></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. Si el exponente es negativo, cero queda fuera del dominio; para una constante aplicá directamente la regla anterior. Para ver de dónde sale el 2 de la potencia cuadrada, en el cociente incremental la resta deja dos veces el producto de la entrada por el desplazamiento, más el desplazamiento al cuadrado. Después de dividir, este último aporta un término que tiende a cero.</li>
+          <li>En una suma o resta, derivá término a término. El cambio de una suma es la suma de los cambios; al dividir por el mismo desplazamiento, las tasas también se suman. Si un término está multiplicado por un número fijo, ese número multiplica su tasa.</li>
+        </ul>
+        <p><strong>Ejemplo (TP3, p. 1, ej. 1.1).</strong> En <math data-speech="Efe de equis es tres equis al cuadrado menos dos equis"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi></mrow></math>, el primer término aporta 3 por 2x, y el segundo resta 2 por 1. Queda <math data-speech="Efe prima de equis es seis equis menos dos"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></math>. Para hallar la tasa <em>en</em> una entrada, recién ahora sustituí: en 1, la pendiente es 4.</p>
+        <h3>Después: ¿se multiplican o se dividen dos funciones?</h3>
+        <p>Si ambos factores dependen de la entrada, al cambiarla se modifica cada uno. Para separar sus aportes, imaginá que primero cambia el segundo mientras el primero queda fijo, y después cambia el primero mientras el segundo queda en su nuevo valor. Al tomar el límite, ese nuevo valor se acerca al anterior. Por eso quedan <em>dos</em> términos:</p>
+        <math display="block" data-speech="La derivada de un producto es derivada del primer factor por el segundo, más primer factor por derivada del segundo"><mrow><msup><mrow><mo>(</mo><mi>u</mi><mi>v</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi><mo>+</mo><mi>u</mi><msup><mi>v</mi><mo>′</mo></msup></mrow></math>
+        <p><strong>Ejemplo (TP3, p. 1, ej. 1.2).</strong> En el producto de la exponencial por el cuadrado, dejá el cuadrado intacto para el primer aporte y la exponencial intacta para el segundo. La exponencial de base <var>e</var> se deriva en sí misma y el cuadrado da 2x:</p>
+        <math display="block" data-speech="La derivada de e a la equis por equis al cuadrado es e a la equis por equis al cuadrado, más e a la equis por dos equis"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>e</mi><mi>x</mi></msup><mo>⋅</mo><mn>2</mn><mi>x</mi></mrow></math>
+        <p>Para un cociente, multiplicar el cociente por su denominador devuelve el numerador. Aplicar la regla del producto a esa igualdad y despejar da:</p>
+        <math display="block" data-speech="La derivada de u sobre ve es derivada del numerador por el denominador, menos numerador por derivada del denominador, todo sobre el denominador al cuadrado"><mrow><msup><mrow><mo>(</mo><mfrac><mi>u</mi><mi>v</mi></mfrac><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi><mo>−</mo><mi>u</mi><msup><mi>v</mi><mo>′</mo></msup></mrow><msup><mi>v</mi><mn>2</mn></msup></mfrac></mrow></math>
+        <p><strong>Atajo (TP3, p. 1, ej. 1.3).</strong> En <math data-speech="Equis al cuadrado más equis, todo sobre equis al cubo"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow><msup><mi>x</mi><mn>3</mn></msup></mfrac></math>, primero anotá que <var>x</var> no puede valer cero. Separá en dos fracciones con el mismo denominador y restá exponentes en cada una: quedan las potencias −1 y −2. Al derivarlas, queda <math data-speech="Menos equis a la menos dos, menos dos por equis a la menos tres"><mrow><mo>−</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>. Simplificar no habilita entradas excluidas. Podés usar la fórmula del cociente como comprobación.</p>
+        <section class="notebook-note">
+          <h3>Para las reglas que siguen</h3>
+          <p>Con ángulos en <strong>radianes</strong>, la derivada del seno es el coseno y la del coseno es el seno con signo menos. La derivada del logaritmo natural es el recíproco de su entrada; el argumento del logaritmo tiene que ser positivo. Son reglas básicas: no dicen todavía qué hacer si adentro hay una expresión.</p>
+        </section>
+        <p><strong>Probá (TP3, p. 1, ej. 1.4 y 1.5).</strong> Derivá el producto de seno por coseno de la misma entrada y, por separado, la potencia de exponente −3. ¿Qué entrada tenés que excluir en la segunda?</p>
+        <details data-reader-ignore>
+          <summary>Comprobar las reglas elegidas</summary>
+          <p>En el producto queda coseno al cuadrado menos seno al cuadrado: un término viene de derivar el seno y el otro de derivar el coseno. No es el producto de sus derivadas. Para la potencia queda <math data-speech="Menos tres por equis a la menos cuatro"><mrow><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></math>, con <var>x</var> distinto de cero. Un exponente negativo indica un recíproco, no que la potencia sea necesariamente negativa.</p>
+        </details>
+      </article>
+      <article id="cadena" data-reader-start="Derivar una composición">
+        <h2>4. Derivar una composición</h2>
+        <p>Una composición no combina dos salidas como un producto. Primero aplicás una función y su resultado se vuelve la <strong>entrada</strong> de la siguiente. Si cambiás la entrada inicial, la función interna transmite ese cambio a la externa. Por eso multiplicamos tasas: cambio externo por unidad intermedia, por cambio intermedio por unidad inicial. La unidad intermedia se cancela. La regla expresa ese encadenamiento cerca del punto, para funciones derivables en los puntos correspondientes.</p>
+        <math display="block" data-speech="La derivada de efe compuesta con ge es efe prima evaluada en ge de equis, multiplicada por ge prima de equis"><mrow><msup><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>⋅</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+        <h3>Ejemplo: cambiar la entrada de una cuadrática</h3>
+        <p>En el TP3 (p. 2, ej. 2.1), a la función del ejercicio 1.1 no le damos <var>x</var> sino <math data-speech="Equis al cuadrado"><msup><mi>x</mi><mn>2</mn></msup></math>.</p>
+        <ol>
+          <li><strong>Identificá las capas.</strong> Primero el cuadrado (interna). Después la función que toma ese resultado, lo eleva al cuadrado, triplica y resta el doble de la entrada (externa).</li>
+          <li><strong>Derivá la externa sin quitar la interna.</strong> Si la entrada intermedia es <var>u</var>, la tasa externa es 6u − 2. Volvé a poner el cuadrado en lugar de <var>u</var>.</li>
+          <li><strong>Multiplicá por la derivada interna.</strong> El cuadrado tiene tasa 2x. Distribuí ese factor: <math data-speech="Seis equis al cuadrado menos dos, todo por dos equis, da doce equis al cubo menos cuatro equis"><mrow><mo>(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>)</mo><mo>⋅</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>.</li>
+        </ol>
+        <p><strong>Comprobación independiente.</strong> Si antes expandís la función original, queda tres veces la cuarta potencia menos dos veces el cuadrado. Al derivar cada término obtenés el mismo resultado. Si solo te queda la tasa de la externa, revisá el paso 3.</p>
+        <h3>Ejemplo: de posición a velocidad</h3>
+        <p>En el TP3 (p. 2, ej. 3.3), la posición es <math data-speech="Pe de te es el logaritmo natural de dos te más uno"><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mo>(</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>. Para que exista, el argumento debe ser positivo: al restar 1 y dividir por 2, queda que el tiempo algebraico es mayor que −½ s. Si se mide a partir de un inicio físico, usamos tiempos no negativos.</p>
+        <p>La externa aporta el recíproco del argumento y la interna aporta 2. Su producto es <math data-speech="Dos dividido por dos te más uno"><mfrac><mn>2</mn><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>. Ahora sí evaluá: al inicio da 2, a los 5 s da 2/11 y a los 10 s da 2/21, en unidades de posición por segundo. Los tres valores son positivos y cada vez menores: en esos instantes avanza en la dirección positiva, pero cada vez más despacio. No presupongas metros si el enunciado no los fija.</p>
+        <p><strong>Probá (TP3, p. 2, ej. 3.2).</strong> La posición es el seno de 0,3 por el tiempo. Nombrá las dos capas y calculá la velocidad inicial usando radianes.</p>
+        <details data-reader-ignore>
+          <summary>Comprobar la composición</summary>
+          <p>La interna multiplica por 0,3 y la externa toma el seno. La velocidad es 0,3 por el coseno de 0,3 por el tiempo. El coseno de cero vale 1: la velocidad inicial es 0,3 unidades de posición por segundo. El factor 0,3 no desaparece.</p>
+        </details>
+      </article>
+      <article id="interpretar" data-reader-start="Interpretar tasas y signos">
+        <h2>5. Interpretar tasas y signos</h2>
+        <h3>El signo te dice hacia dónde cambia, no cuánto vale</h3>
+        <p>Una temperatura de 60 °C que está bajando tiene valor positivo y derivada negativa. En un intervalo donde todas las pendientes de las tangentes son positivas, la función es creciente; si todas son negativas, es decreciente. Para justificar un máximo interior, buscá un cambio de positiva a negativa: antes sube y después baja. Si buscás el mayor valor de todo un tramo cerrado, compará también los extremos. <strong>Una pendiente cero sola no decide:</strong> en la función cúbica la tangente en cero es horizontal, pero la curva sigue creciendo a ambos lados.</p>
+        <h3>De una tasa a una estimación (TP3, p. 3, ej. 5)</h3>
+        <p>El consumo en vatios se modela con <math data-speech="Ce de be es veinte más cero coma cero cinco por be al cuadrado"><mrow><mi>C</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>0,05</mn><msup><mi>b</mi><mn>2</mn></msup></mrow></math>. El brillo <var>b</var> se escribe en una escala de 0 a 100.</p>
+        <ol>
+          <li><strong>Derivá.</strong> La constante no cambia. Multiplicá el coeficiente 0,05 por 2 y bajá el exponente a 1. La tasa es <math data-speech="Ce prima de be es cero coma uno por be"><mrow><msup><mi>C</mi><mo>′</mo></msup><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>0,1</mn><mi>b</mi></mrow></math>, en vatios por punto porcentual.</li>
+          <li><strong>Estimá con la tangente.</strong> Al 50 % la tasa vale 5 W por punto porcentual. De 50 % a 51 % hay un punto de diferencia, <em>no</em> 0,01 en esta escala. Si la tasa se mantuviera fija, el consumo aumentaría 5 W.</li>
+          <li><strong>Calculá el cambio exacto si tenés el modelo.</strong> Al 51 % el consumo es 150,05 W; al 50 %, 145 W. La diferencia es 5,05 W. La estimación quedó corta porque la tasa crece al aumentar el brillo. Una tasa instantánea no es un cambio finito.</li>
+        </ol>
+        <h3>¿Se estabiliza o solo cambia más lento? (TP3, p. 3, ej. 6)</h3>
+        <p>La CPU empieza en 30 °C. Su modelo suma el producto de 50 por uno menos una exponencial decreciente:</p>
+        <math display="block" data-speech="Te mayúscula de te es treinta más cincuenta por uno menos e elevado a menos cero coma uno por te"><mrow><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mn>50</mn><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,1</mn><mi>t</mi></mrow></msup><mo>)</mo></mrow></math>
+        <p>La derivada de la exponencial conserva la exponencial y multiplica por −0,1 (cadena). La resta cambia ese signo, y 50 por 0,1 da 5. La tasa es <math data-speech="Cinco por e elevado a menos cero coma uno por te"><mrow><mn>5</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,1</mn><mi>t</mi></mrow></msup></mrow></math> en grados por segundo. Sigue siendo positiva en todo tiempo finito, aunque tiende a cero. <strong>La temperatura tiende a 80 °C; la tasa, a 0 °C/s.</strong> Son afirmaciones distintas. «Casi estable» requiere un criterio: por ejemplo, una tasa de a lo sumo 1 °C/s. Como la tasa decrece, basta hallar cuándo llega a 1: dividí por 5, aplicá logaritmo natural y dividí por −0,1. Da 10 veces el logaritmo de 5, unos 16,09 s, solo para ese umbral.</p>
+        <p><strong>Probá una transferencia.</strong> Un sensor mide la velocidad de descarga en MB/s. Si la velocidad tiene derivada positiva, ¿qué está aumentando? ¿En qué unidad medirías esa derivada?</p>
+        <details data-reader-ignore>
+          <summary>Comprobar la interpretación</summary>
+          <p>Aumenta la velocidad de descarga. Dividís MB/s por segundos: la tasa se mide en MB/s². No es la cantidad de datos descargados. Para acumular datos durante un intervalo, la herramienta que sigue en el curso es la integral.</p>
+        </details>
+      </article>
+      <article id="practica" data-reader-start="Practicar y pasar a diciembre">
+        <h2>6. Practicar y pasar a diciembre</h2>
+        <p>Antes de hacer una cuenta, escribí qué representa la función, en qué dominio trabajás y qué unidad debe tener la respuesta. Después elegí:</p>
+        <ul>
+          <li>Si te preguntan <strong>cuánto hay en un instante</strong>, evaluá la función que mide esa cantidad.</li>
+          <li>Si te preguntan <strong>cómo cambia en ese instante</strong>, derivá y después evaluá. Si comparás un tramo, distinguí la tasa media del cambio total.</li>
+          <li>Si te preguntan <strong>qué ocurre a largo plazo</strong>, buscá un límite de la magnitud indicada. Si te preguntan <strong>cuánto se acumuló a partir de una tasa</strong>, no vuelvas a derivar.</li>
+        </ul>
+        <h3>Problema nuevo: un carro sobre un riel</h3>
+        <p>En los primeros 5 segundos, la posición del carro en metros es <math data-speech="Pe de te es veinte más seis te menos te al cuadrado"><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>6</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>. El sentido positivo del eje apunta hacia la derecha.</p>
+        <ol>
+          <li>A los 4 s, ¿está a la derecha del origen? ¿Se mueve hacia la derecha o hacia la izquierda? Justificá las dos respuestas por separado.</li>
+          <li>¿En qué instante alcanza su posición más a la derecha? Indicá su posición en ese instante y justificá por qué no es un mínimo.</li>
+          <li>Calculá la velocidad media entre el segundo 2 y el segundo 4. ¿Significa que estuvo quieto durante todo ese tramo?</li>
+        </ol>
+        <details data-reader-ignore>
+          <summary>Ver una pista sin abrir la solución</summary>
+          <p>Valor y pendiente pueden tener signos distintos. Derivá término a término y compará signos a ambos lados del instante en que la velocidad se anula.</p>
+        </details>
+        <details data-reader-ignore>
+          <summary>Comprobar el problema del carro</summary>
+          <ol>
+            <li>La posición al evaluar es 20 + 24 − 16 = 28 m: está a la derecha del origen. La velocidad es 6 − 2t; a los 4 s da −2 m/s: se mueve a la izquierda.</li>
+            <li>La velocidad se anula al despejar 6 − 2t = 0, es decir a los 3 s. Antes es positiva y después negativa: la posición sube y luego baja, de modo que su máximo en el tramo es 20 + 18 − 9 = 29 m.</li>
+            <li>Al segundo 2 también está en 28 m. El cambio neto es cero y la velocidad media es 0 m/s, aunque entre esos instantes fue y volvió. La distancia recorrida en el tramo es 1 m de ida más 1 m de vuelta.</li>
+          </ol>
+        </details>
+        <h3>Volvé al TP3 con un plan</h3>
+        <ol>
+          <li><a href="../material/pdf/tp3%20derivadas.pdf#page=1">P. 1, ej. 1 y desafío</a>: practicá potencias, productos y cocientes. Dibujá una función y su derivada; donde la primera baja, buscá si la segunda está debajo del eje. En el desafío, acordá primero el dominio; para usar un logaritmo natural necesitás entradas positivas.</li>
+          <li><a href="../material/pdf/tp3%20derivadas.pdf#page=2">P. 2, ej. 2 y 3</a>: separá las capas, derivá y recién entonces evaluá. En 3.5, el seno dividido por su argumento no está definido en cero: conocer el límite no define el valor ni la derivada del original. Si extendés la función, anunciá que cambiaste el modelo.</li>
+          <li><a href="../material/pdf/tp3%20derivadas.pdf#page=3">Pp. 3–4, ej. 4 a 9</a>: escribí unidades y distinguí tasa, cambio finito y umbral. En electrónica, el brillo necesita un modelo físico; para la potencia o la tensión del inductor, identificá qué parámetro se mantiene fijo o falta. No inventes un resultado numérico.</li>
+        </ol>
+        <h3>Probá los enunciados de diciembre sin mirar las resoluciones</h3>
+        <ul>
+          <li><a href="../material/texto/ejercicios-diciembre.html">Práctica contextualizada: dron y reactor</a>. En el dron, separá posición, velocidad y aceleración; en el reactor, explicá la diferencia entre la temperatura límite y la rapidez de calentamiento.</li>
+          <li><a href="../material/texto/examen-simulacro.html">Simulacro: helicópteros</a>. Usá el signo de la velocidad para justificar el máximo del primero. Para el segundo, no supongas una altura inicial sin decirlo: una misma velocidad admite distintas alturas iniciales.</li>
+          <li><a href="../material/texto/mesa-diciembre-cohete.html">Mesa: lanzamiento del cohete</a>. Leé primero los ejes. La pendiente de un gráfico velocidad-tiempo da aceleración; el área, en este caso de velocidad no negativa, da desplazamiento. Para un umbral, distinguí alcanzarlo de superarlo.</li>
+        </ul>
+        <p>Si te trabás, probá explicar: «Busco…, por eso uso…, y lo compruebo con…». Después compará tu razonamiento con la <a href="../evaluaciones/diciembre/README.md">guía de diciembre</a> y sus resoluciones. Para retomar un concepto, usá la <a href="../conocimiento/03-derivadas.md">ficha 03 · Derivadas</a>. El cuaderno desarrolla ejemplos docentes; los enunciados originales se conservan en el <a href="../material/pdf/tp3%20derivadas.pdf">TP3 · Derivada</a>.</p>
       </article>
     </div>
   </main>
