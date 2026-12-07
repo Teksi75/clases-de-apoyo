@@ -57,6 +57,8 @@ La altura del primer helicóptero, que llamaremos `h₁`, es `h₁(t) = 25t · (
 
 **Respuesta y comprobación.** Llega a la altura máxima a los **2 min**. Antes de ese instante `100 − 50t > 0` y sube; después `100 − 50t < 0` y baja. El cambio ocurre dentro del vuelo, entre los minutos 0 y 4.
 
+También podés hallar ese instante sin derivar: corresponde al vértice de la parábola. Repasá [cómo leer una parábola sin derivadas](../../teoria/index.html#funciones-leer-una-par%C3%A1bola-sin-derivadas).
+
 ## 5. Altura máxima
 
 > Determinar cuántos metros como máximo ascendió el helicóptero.
