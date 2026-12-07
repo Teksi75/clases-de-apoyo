@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Generado por evaluaciones/analisis-matematico/generar.py. -->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa de examen · Diciembre: lanzamiento de un cohete · Clases de Apoyo</title>
+  <link rel="stylesheet" href="../../assets/shared/design-tokens.css">
+  <link rel="stylesheet" href="../../assets/shared/notebook.css">
+  <link rel="stylesheet" href="../../assets/shared/accessibility.css">
+  <style>
+    .notebook-reading pre, .notebook-reading math {
+      max-inline-size: 100%;
+      overflow: auto;
+    }
+    .notebook-reading pre { white-space: pre; }
+    .notebook-index ul { list-style: none; margin: 0; padding-inline-start: 0; }
+    .notebook-index ul ul { padding-inline-start: 1rem; }
+  </style>
+  <script type="module" src="../../evaluaciones/analisis-matematico/tamano.mjs"></script>
+</head>
+<body>
+<a class="notebook-skip" href="#contenido">Saltar al contenido principal</a>
+<header id="portada" class="notebook-frame notebook-hero">
+  <div class="notebook-masthead notebook-label"><strong>Clases de Apoyo</strong><span>Cuadernos digitales</span></div>
+  <div class="notebook-cover">
+    <div>
+      <p class="notebook-label">Matemática · Enunciado</p>
+      <h1>Mesa de examen · Diciembre: lanzamiento de un cohete</h1>
+      <p class="notebook-subtitle">Velocidad y altura durante el lanzamiento</p>
+      <p>Intentá resolver las consignas antes de consultar el desarrollo.</p>
+      <a class="notebook-start" href="#contenido">Comenzar la lectura</a>
+    </div>
+    <svg class="notebook-motif" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <path d="M40 24v152h250 m-7-4 7 4-7 4 M36 31l4-7 4 7" fill="none" stroke="var(--muted)"/>
+      <path d="M40 123.5h110v52.5" fill="none" stroke="var(--muted)" stroke-dasharray="3 6"/>
+      <path d="M40 151Q150 151 260 41" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M78 159.5 236 80.5" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <circle cx="150" cy="123.5" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="notebook-edition notebook-label"><span>Edición digital</span><span>Práctica y evaluaciones de Análisis Matemático</span></div>
+</header>
+<div class="notebook-frame notebook-layout">
+  <aside>
+    <nav aria-label="Material de práctica">
+      <ul>
+        <li><a href="../../evaluaciones/analisis-matematico/#cohete">Volver al índice de práctica</a></li>
+        <li><a href="../../evaluaciones/diciembre/cohete.html">Consultar el desarrollo</a></li>
+      </ul>
+    </nav>
+    <nav class="notebook-index" aria-label="Índice de apartados">
+      <p class="notebook-label">En esta página</p>
+<ul>
+<li><a href="#consignas" id="toc-consignas">Consignas</a></li>
+<li><a href="#especificaciones-del-lanzamiento" id="toc-especificaciones-del-lanzamiento">Especificaciones del lanzamiento</a></li>
+<li><a href="#criterios-de-corrección-de-la-hoja" id="toc-criterios-de-corrección-de-la-hoja">Criterios de corrección de la hoja</a></li>
+</ul>
+    </nav>
+  </aside>
+  <main class="notebook-main" id="contenido" tabindex="-1">
+    <div class="notebook-tools">
+      <fieldset data-size-controls hidden>
+        <legend class="notebook-label">Tamaño del texto</legend>
+        <div class="notebook-actions">
+          <button type="button" data-size-less aria-label="Reducir tamaño del texto">A−</button>
+          <output data-size-value aria-label="Tamaño actual del texto">100 %</output>
+          <button type="button" data-size-more aria-label="Aumentar tamaño del texto">A+</button>
+          <button type="button" data-size-reset>Restablecer tamaño</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="notebook-reading" data-reading-content>
+<p><strong>Matemática · 5.º año · 15/12/2025</strong> (fecha impresa en la hoja). <a href="../vistas/mesa-diciembre-cohete.jpeg">Foto original con el gráfico</a>. Transcripción visual sin resoluciones.</p>
+<p>El gráfico muestra la velocidad vertical de un cohete durante el lanzamiento. El modelo solo es válido para <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">0 \le t \le 9</annotation></semantics></math>. El tiempo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> se mide en segundos y la velocidad <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, en metros por segundo.</p>
+<p><strong>Descripción del gráfico:</strong> el eje horizontal muestra el tiempo en segundos, con marcas de 0 a 9 de a 1; el vertical, la velocidad en m/s, con marcas de 0 a 120 de a 20. La línea dibujada es una recta ascendente que pasa por el origen. Para los cálculos exactos, usá los datos de las especificaciones, no una estimación visual.</p>
+<h2 id="consignas">Consignas</h2>
+<p>Hacer los cálculos y desarrollos necesarios con la información suministrada. Usar límite, derivada o integral cuando corresponda.</p>
+<ol type="1">
+<li><strong>[1 punto]</strong> Determinar la expresión de la velocidad en función del tiempo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(t)</annotation></semantics></math>. Explicar paso a paso cómo se obtiene.</li>
+<li><strong>[2 puntos]</strong> Encontrar la función que representa la altura del cohete en función del tiempo, sabiendo que inicialmente está a 0 metros. Un inspector mide la altura a los 5 segundos y, luego, 3 segundos después. ¿Cuánto aumentó la altura entre las mediciones? Explicar cómo se calcula en forma exacta.</li>
+<li><strong>[1,5 puntos]</strong> ¿Cuándo se recibirá el mensaje de estado desde el cohete? Explicar cómo se plantea el problema.</li>
+<li><strong>[1 punto]</strong> El controlador A dice que las ventanas herméticas se cerraron a los 4 segundos y el controlador B dice que se cerraron a los 3 segundos. El controlador equivocado será despedido. Determinar quién se equivoca y quién tiene razón. ¿Cuál será despedido?</li>
+<li><strong>[1 punto]</strong> La grabadora registra los primeros 7 segundos en la cinta primaria y el resto en la secundaria. ¿En qué cinta se grabó el aviso de no retorno V1? Explicar paso a paso cómo se obtiene esa información.</li>
+<li><strong>[1,5 puntos]</strong> ¿En qué intervalo gasta más combustible el cohete: entre 2 y 4 segundos o entre 6 y 8 segundos? Justificar matemáticamente.</li>
+<li><strong>[2 puntos]</strong> ¿Cuál fue el costo del lanzamiento? Explicar el análisis. Incluir el costo del combustible durante los primeros 9 segundos del lanzamiento.</li>
+</ol>
+<h2 id="especificaciones-del-lanzamiento">Especificaciones del lanzamiento</h2>
+<ul>
+<li>La velocidad está dada por una función lineal del tipo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>k</mi><mi>t</mi><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v(t) = kt + v_0</annotation></semantics></math>. Alcanza 24 m/s a los 2 segundos y la velocidad inicial es nula.</li>
+<li>Al alcanzar una altura de 54 metros, se cierran las ventanas herméticas.</li>
+<li>A los 100 metros de altura, se envía un mensaje de estado a tierra.</li>
+<li>Al superar los 80 m/s de velocidad, se emite la alerta V1 (aviso de no retorno).</li>
+<li>Hay tres modelos de cohete. Sin incluir combustible, el <strong>básico</strong> cuesta 50 millones de pesos por lanzamiento y acelera a 10 m/s²; el <strong>intermedio</strong> cuesta 70 millones y acelera a 12 m/s²; el <strong>avanzado</strong> cuesta 95 millones y acelera a 14 m/s².</li>
+<li>El cohete consume 75 litros de combustible por cada metro de altura recorrido. El litro cuesta 1780 pesos.</li>
+</ul>
+<h2 id="criterios-de-corrección-de-la-hoja">Criterios de corrección de la hoja</h2>
+<p>Para obtener el puntaje total de cada ejercicio, la hoja distingue tres criterios:</p>
+<ul>
+<li>Hacer un planteo matemático adecuado a la situación.</li>
+<li>Resolver correctamente el planteo propuesto, sea válido o no.</li>
+<li>Dar la respuesta correcta y respaldarla con el desarrollo.</li>
+</ul>
+    </div>
+  </main>
+</div>
+<footer class="notebook-frame notebook-footer notebook-label">
+  <span>Clases de Apoyo · Matemática</span><a href="#portada">Volver a la portada</a>
+</footer>
+</body>
+</html>

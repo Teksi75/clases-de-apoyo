@@ -13,9 +13,9 @@ Ruta conceptual: **funciones y modelos → límites y continuidad → derivadas 
 | EVA2 | [eva2.pdf](../material/pdf/eva2.pdf) | 2 | Evaluación integradora y resolución manuscrita; [transcripción de consulta](../material/texto/eva2-transcripcion.md). |
 | STEWART6 | [Libro completo](../material/pdf/JAMES_STEWART_Sexta_edicion_Sexta_edicio.pdf) · [exámenes de diagnóstico en PDF](../material/pdf/stewart-examenes-diagnostico.pdf) · [exámenes con desarrollos en HTML](../evaluaciones/stewart/index.html) | 923; diagnósticos en PDF 22–26 (xx–xxiv impresas) | Álgebra (22–23), geometría analítica (24), funciones (25) y trigonometría (26), con respuestas. El [texto extraído](../material/texto/stewart-examenes-diagnostico.txt) es solo para búsqueda: contiene símbolos matemáticos incorrectos. |
 
-| PRACTICA-DICIEMBRE | [PDF](../material/pdf/ejercicios-diciembre.pdf) · [transcripción](../material/texto/ejercicios-diciembre.md) | 2 | Cinco problemas contextualizados de límites, derivadas e integrales. |
-| SIMULACRO-HELICOPTEROS | [Transcripción del simulacro](../material/texto/examen-simulacro.md) | 1 (según el DOCX) | Dos modelos de vuelo, diez consignas. |
-| MESA-DICIEMBRE-COHETE | [Foto del examen](../material/vistas/mesa-diciembre-cohete.jpeg) · [transcripción](../material/texto/mesa-diciembre-cohete.md) | 1 | Lanzamiento de un cohete, siete consignas y un gráfico de velocidad. |
+| PRACTICA-DICIEMBRE | [PDF](../material/pdf/ejercicios-diciembre.pdf) · [transcripción](../material/texto/ejercicios-diciembre.html) | 2 | Cinco problemas contextualizados de límites, derivadas e integrales. |
+| SIMULACRO-HELICOPTEROS | [Transcripción del simulacro](../material/texto/examen-simulacro.html) | 1 (según el DOCX) | Dos modelos de vuelo, diez consignas. |
+| MESA-DICIEMBRE-COHETE | [Foto del examen](../material/vistas/mesa-diciembre-cohete.jpeg) · [transcripción](../material/texto/mesa-diciembre-cohete.html) | 1 | Lanzamiento de un cohete, siete consignas y un gráfico de velocidad. |
 
 Las huellas y rutas de extracción están en el [catálogo](../material/catalogo.json). Cuando la fuente es un PDF, los números de página de las fichas corresponden al original, no al texto extraído.
 
