@@ -69,19 +69,127 @@
           <h3>Pregunta orientadora</h3>
           <p>¿Cómo podemos calcular cuánto se acumuló cuando conocemos una tasa que cambia?</p>
         </section>
-        <details>
+        <details id="repaso-tasa">
           <summary>Qué necesitás recordar de Derivadas</summary>
-          <p>Una <strong>tasa de cambio</strong> compara dos variaciones: la de la magnitud y la del tiempo. La <strong>tasa media</strong> usa un intervalo; la <strong>derivada</strong> es la tasa instantánea, es decir, el límite de esas tasas medias cuando el intervalo se achica.</p>
-          <p>También conviene tener a mano la lectura de unidades: si la tasa está en metros por segundo, la magnitud acumulada estará en metros. Si necesitás repasar, volvé a <a href="../teoria/index.html#funciones">Funciones</a> y <a href="../teoria/index.html#limites">Límites</a>.</p>
+          <p>Una <strong>tasa media</strong> compara cuánto cambió una magnitud con el tiempo transcurrido. La <strong>derivada</strong> es la tasa instantánea: el límite de las tasas medias cuando el intervalo se achica alrededor del instante que te interesa.</p>
         </details>
+
+        <h3 id="ejemplo-tasa-constante">Si la tasa se mantiene</h3>
+        <p>Cuando descargás un archivo, podés medir el tiempo en segundos y la cantidad descargada en megabytes (MB). Son dos magnitudes: cada una tiene un valor y una unidad. La velocidad de descarga, en megabytes por segundo (MB/s), indica a qué ritmo crece la segunda a medida que pasa el tiempo.</p>
+        <p>Imaginá que durante tres segundos la tasa se mantiene en 4 MB/s. En cada segundo se descargan 4 MB, así que podés sumar tres aportes iguales. Multiplicar abrevia esa suma:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Cantidad transmitida a tasa constante">
+          <math display="block" data-speech="Cuatro megabytes por segundo por tres segundos da doce megabytes"><mrow><mn>4</mn><mtext> MB/s</mtext><mo>×</mo><mn>3</mn><mtext> s</mtext><mo>=</mo><mn>12</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p>Los segundos se cancelan: una tasa por un tiempo da una <strong>cantidad</strong>. Esa multiplicación directa sirve si la tasa elegida se mantiene durante todo el tramo.</p>
+
+        <h3 id="ejemplo-tp4-tasa-variable">Si la tasa cambia: el servidor del TP4</h3>
+        <p>En el <a href="../material/pdf/tp4%20integrales.pdf">TP4, ejercicio 4</a>, la velocidad de transmisión de un servidor se modela en MB/s por
+          <math data-speech="La tasa de transmisión en el instante te es cuatro más dos por el tiempo"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow></math>,
+          con <var>t</var> en segundos y <math data-speech="Desde cero hasta cinco segundos, incluidos los dos extremos"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>.
+          Al reemplazar el tiempo por cero, el segundo término se anula: la tasa inicial es <strong>4 MB/s</strong>, no 4 MB transmitidos. Y durante los primeros cinco segundos la tasa aumenta: cuando pasa un segundo más, el término que depende del tiempo crece en 2, así que la tasa sube 2 MB/s.</p>
+        <p id="prediccion-servidor"><strong>Antes de calcular:</strong> ¿entre el inicio y los 3 s se transmiten más o menos que los 12 MB del ejemplo a tasa constante? Justificá tu pronóstico sin hacer la cuenta del total.</p>
+        <p>Desde que arranca el reloj, la tasa supera los 4 MB/s; por eso usar la tasa inicial para los tres segundos daría una cantidad demasiado baja. En el otro extremo, a los 3 s la tasa es de 10 MB/s: al sustituir el tiempo, al 4 inicial le sumás dos veces 3. Usar solo esa tasa para los tres segundos daría demasiado, porque antes la transmisión era más lenta.</p>
+
+        <h3 id="aproximar-con-rectangulos">Sumá aportes de tramos cortos</h3>
+        <p>Dividí los primeros 3 s en tres tramos de 1 s. En cada tramo, usá la tasa del comienzo como si se mantuviera hasta el final. En el gráfico, cada aporte estimado es un rectángulo: su altura es una tasa en MB/s y su base es una duración en segundos. No estamos suponiendo que el servidor cambia a saltos: los escalones son nuestra aproximación.</p>
+        <figure id="figura-servidor">
+          <svg viewBox="0 0 360 224" width="100%" role="img" aria-labelledby="servidor-titulo servidor-descripcion" focusable="false">
+            <title id="servidor-titulo">Tasa de transmisión durante los primeros tres segundos</title>
+            <desc id="servidor-descripcion">El tiempo va de cero a tres segundos en el eje horizontal. La recta sube de cuatro a diez megabytes por segundo. Debajo hay tres rectángulos de un segundo de ancho y alturas cuatro, seis y ocho. La zona bajo la recta hasta el eje horizontal forma un trapecio.</desc>
+            <!-- x = 52 + 84t; y = 176 − 13·v. -->
+            <path d="M52 176V124L304 46V176Z" fill="var(--accent)" fill-opacity=".13"/>
+            <path d="M52 176V124H136V176Z M136 176V98H220V176Z M220 176V72H304V176Z" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M52 124L304 46" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M46 176H324 M52 183V32 M47 124H52 M47 98H52 M47 72H52 M47 46H52 M136 176V182 M220 176V182 M304 176V182" fill="none" stroke="currentColor"/>
+            <g fill="currentColor" font-size="14">
+              <text x="9" y="22">Tasa (MB/s)</text>
+              <text x="41" y="129" text-anchor="end">4</text>
+              <text x="41" y="103" text-anchor="end">6</text>
+              <text x="41" y="77" text-anchor="end">8</text>
+              <text x="41" y="51" text-anchor="end">10</text>
+              <text x="52" y="198" text-anchor="middle">0</text>
+              <text x="136" y="198" text-anchor="middle">1</text>
+              <text x="220" y="198" text-anchor="middle">2</text>
+              <text x="304" y="198" text-anchor="middle">3</text>
+              <text x="324" y="217" text-anchor="end">Tiempo (s)</text>
+            </g>
+          </svg>
+          <figcaption>La recta muestra la tasa real: pasa de 4 a 10 MB/s. Cada rectángulo mide 1 s de ancho y toma la tasa de su extremo izquierdo (4, 6 y 8 MB/s). Los tres quedan debajo de la recta: al sumarlos falta la parte que va de los escalones a la recta.</figcaption>
+        </figure>
+        <p>Los aportes estimados son 4, 6 y 8 MB porque cada tramo dura 1 s: suman 18 MB. Si usás las tasas de los extremos derechos (6, 8 y 10 MB/s), en cambio, los rectángulos quedan por encima y suman 24 MB. Como la tasa crece, en cada tramo la tasa real está entre esas dos alturas. Así, el total verdadero queda entre 18 y 24 MB.</p>
+
+        <h3 id="actividad-medio-segundo">Probá con tramos de medio segundo</h3>
+        <p>Partí en dos cada uno de los tramos anteriores. En el primer par, las alturas de los extremos izquierdos son 4 y 5 MB/s. Multiplicá cada una por medio segundo y repetí con los otros dos pares. ¿La suma por la izquierda queda más cerca del total? Pensá también qué pasa con la estimación por la derecha antes de recalcularla.</p>
+        <details id="pista-medio-segundo">
+          <summary>Ver una pista para completar las alturas</summary>
+          <p>De un extremo al siguiente pasan 0,5 s. La tasa sube 1 MB/s en ese tiempo: duplicá medio para verlo en el modelo. Para la estimación por la derecha, empezá con 5 MB/s y terminá con 10 MB/s.</p>
+        </details>
+        <details id="solucion-medio-segundo">
+          <summary>Comprobar las dos estimaciones</summary>
+          <p>Por la izquierda, sumá las tasas de 4 a 9 MB/s: dan 39 MB/s. Por la derecha, las de 5 a 10 MB/s suman 45 MB/s. Como cada rectángulo dura 0,5 s, los totales son 19,5 MB y 22,5 MB, respectivamente. El total real sigue encerrado, pero ahora las dos estimaciones difieren en 3 MB, no en 6 MB.</p>
+        </details>
+        <p>Al achicar los tramos, la tasa de este modelo cambia menos dentro de cada uno. Así los rectángulos inferiores dejan menos espacio vacío y los superiores agregan menos de más. Si volvés a partir por la mitad, la diferencia de alturas se reduce a la mitad en cada pedacito, mientras que el ancho total sigue siendo el mismo. Por eso la diferencia entre las dos estimaciones vuelve a reducirse a la mitad.</p>
+
+        <h3 id="ejemplo-trapecio">El valor exacto, sin sumar más rectángulos</h3>
+        <p>Como el borde superior es una recta, la región bajo ella es un <strong>trapecio</strong>. Los lados paralelos son verticales: miden 4 y 10 MB/s y están separados por 3 s. Para entender la fórmula, imaginá dos trapecios iguales: girá uno media vuelta y encajalo con el otro por el lado inclinado. Juntos forman un rectángulo de 3 s de ancho con los dos lados verticales apilados. Entonces el trapecio solo tiene la mitad de ese producto:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Acumulación exacta como área de un trapecio">
+          <math display="block" data-speech="Cuatro más diez megabytes por segundo, dividido por dos, por tres segundos, da veintiún megabytes"><mrow><mfrac><mrow><mn>4</mn><mtext> MB/s</mtext><mo>+</mo><mn>10</mn><mtext> MB/s</mtext></mrow><mn>2</mn></mfrac><mo>×</mo><mn>3</mn><mtext> s</mtext><mo>=</mo><mn>21</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p><strong>Entre el inicio y los 3 s se transmiten 21 MB.</strong> Es un total para todo el intervalo, no una velocidad que se mida al final. La cuenta equivale a usar 7 MB/s como tasa media de esos tres segundos; tomar el promedio de las dos tasas de los extremos da el valor exacto acá porque el gráfico es recto, no para cualquier tasa variable.</p>
+        <p>Lo que acabás de calcular se llama <strong>integral definida</strong>: un valor de acumulación neta entre dos instantes. En este caso, como la tasa es positiva, todos los aportes suman y la acumulación coincide con el área geométrica. Se escribe así:</p>
+        <div class="notebook-scroll" tabindex="0" role="region" aria-label="Notación de la integral definida de la tasa">
+          <math display="block" data-speech="La integral desde el segundo cero hasta el segundo tres de la tasa de transmisión, respecto del tiempo, da veintiún megabytes"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>21</mn><mtext> MB</mtext></mrow></math>
+        </div>
+        <p>El 0 y el 3 indican dónde empieza y termina la acumulación; el diferencial de tiempo indica que los anchos se miden en segundos. Más adelante, en <a href="#rectangulo-a-integral">Del rectángulo a la integral</a>, vas a volver sobre esta notación y qué hacer si el borde no es recto.</p>
+        <section class="notebook-note">
+          <h3>Chequeá la unidad antes de responder</h3>
+          <p>En este ejercicio del TP4, MB/s son <strong>megabytes por segundo</strong>. En EVA2 se usan Mbps, <strong>megabits por segundo</strong>. Un byte contiene ocho bits: con prefijos decimales equivalentes, 1 MB/s equivale a 8 Mbps. Si multiplicás una tasa en Mbps por segundos, obtenés megabits, no megabytes. La unidad también te ayuda a descubrir si respondiste por una tasa, por un tiempo o por una cantidad.</p>
+        </section>
       </article>
       <article id="reconstruir">
         <h2>2. Reconstruir una función</h2>
-        <p>Conocer la derivada no alcanza para conocer la función: hay toda una familia de funciones con la misma derivada. En este apartado vas a ver cómo se reconstruye una función y qué información hace falta para elegir una en particular.</p>
+        <p>Ya sabés cuánto transmitió el servidor en un intervalo. Ahora cambiá la pregunta: ¿qué función mostraría, en cualquier instante, la cantidad de datos que registra un contador?</p>
         <section class="notebook-note">
           <h3>Pregunta orientadora</h3>
           <p>¿Qué función pudo haber producido esta derivada?</p>
         </section>
+
+        <h3 id="familia-de-primitivas">Mismas pendientes, distintos valores</h3>
+        <p>Imaginá dos contadores que registran la misma transmisión. Uno parte de cero; el otro ya tenía un valor guardado. Ambos aumentan lo mismo en cualquier intervalo, pero el segundo siempre queda por encima del primero por esa cantidad inicial. Si dibujás los dos gráficos, uno es el otro desplazado verticalmente: a cada instante las tangentes tienen la misma pendiente, aunque los valores del contador sean distintos.</p>
+        <p>Si una función es continua en el intervalo y su derivada coincide con la tasa que te dieron en cada punto interior, esa función es una <strong>primitiva</strong> o <strong>antiderivada</strong> de la tasa en ese tramo. Buscar primitivas es integrar en el sentido inverso a derivar: ya no partís del contador para leer su ritmo de cambio; partís del ritmo para reconstruir el contador.</p>
+        <p>A una primitiva le podés sumar cualquier constante: esa suma cambia todos sus valores por igual pero, al derivar, la constante aporta cero. Y en un mismo intervalo no hay otra forma de que dos funciones tengan la misma derivada: al restarlas, la diferencia tiene derivada cero en todas partes del interior y por eso es constante en el intervalo. La derivada conserva las pendientes, pero no te dice a qué altura estaba el gráfico.</p>
+
+        <h3 id="ejemplo-reconstruir-servidor">Reconstruí el contador del servidor</h3>
+        <p><strong>Elaboración sobre el modelo del TP4.</strong> Llamemos <var>D</var> a la cantidad que muestra el contador, en MB. Queremos que su derivada sea la tasa del ejercicio y que el contador mida lo transmitido <em>desde el inicio</em>.</p>
+        <ol>
+          <li><strong>Buscá términos que den la tasa al derivar.</strong> La tasa tiene un 4 fijo y un término que es el doble del tiempo. Para conseguir el 4, usá cuatro veces el tiempo: su pendiente es 4. Para conseguir el doble del tiempo, usá el tiempo al cuadrado: al derivar, el exponente 2 pasa a multiplicar y queda una sola potencia del tiempo. Juntá ambos aportes porque la derivada de una suma es la suma de las derivadas.</li>
+          <li><strong>Escribí la familia completa.</strong> En la siguiente <strong>integral indefinida</strong> no hay extremos: no estamos calculando un número para un tramo. La letra <var>C</var> es la <strong>constante de integración</strong> y acá se mide en MB.
+            <div class="notebook-scroll" tabindex="0" role="region" aria-label="Familia de primitivas para la tasa del servidor">
+              <math display="block" data-speech="La familia de primitivas de la tasa, cuatro más dos te, es cuatro te más te al cuadrado más una constante ce"><mrow><mo>∫</mo><mo>(</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math>
+            </div>
+          </li>
+          <li><strong>Elegí una función con el dato inicial.</strong> Como queremos contar solo lo que se transmite desde el arranque, <math data-speech="El contador marca cero megabytes al inicio"><mrow><mi>D</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mtext> MB</mtext></mrow></math>. Al reemplazar el tiempo por cero, los dos términos que dependen del tiempo se anulan y solo queda <var>C</var>. Para que el contador arranque en cero, elegí <var>C</var> igual a cero. Así queda <math data-speech="La cantidad transmitida desde el inicio es cuatro te más te al cuadrado, en megabytes"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math>, dentro de los primeros 5 s del modelo.</li>
+          <li><strong>Comprobá las dos cosas.</strong> Al derivar, el primer término da 4 y el cuadrado da el doble del tiempo: recuperás la tasa dada. Y al evaluar al inicio obtenés cero, tal como pedía el significado del contador. A los 3 s, el primer término aporta 12 MB y el segundo 9 MB: vuelven a dar los 21 MB que encontraste con el trapecio.</li>
+        </ol>
+
+        <h3 id="actividad-contador-inicial">Probá con un contador que ya marcaba 8 MB</h3>
+        <p>Esta es una variante para practicar, no un inciso del TP4. Usá la misma familia y cambiá solo la condición inicial. ¿Cuánto marca el contador en el segundo 3? ¿Cuántos megabytes <em>nuevos</em> fueron transmitidos? Anotá por separado el valor final y el cambio; verificá que la nueva función todavía tenga la misma derivada.</p>
+        <details id="pista-contador-inicial">
+          <summary>Ver cómo usar el dato inicial</summary>
+          <p>En el instante cero solo sobrevive el término constante. Elegilo para que la lectura inicial sea 8 MB. Para obtener el cambio, preguntate qué parte del valor final ya estaba antes de la transmisión.</p>
+        </details>
+        <details id="solucion-contador-inicial">
+          <summary>Comprobar la función y las dos cantidades</summary>
+          <p><math data-speech="La lectura del contador es cuatro te más te al cuadrado más ocho, en megabytes"><mrow><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn></mrow></math>. Al derivar, el 8 desaparece y queda la tasa original. El contador marca 29 MB a los 3 s porque a los 21 MB nuevos se suman los 8 MB iniciales. Si restás esos 8 MB de la lectura final, recuperás la misma acumulación: 21 MB.</p>
+        </details>
+
+        <h3 id="puente-diciembre">Antes de llevar esta idea a diciembre</h3>
+        <p>Si seguís la planificación, este capítulo desarrolla el encuentro 10 (Primitivas) y el anterior adelanta el 11 (Acumulación). Los encuentros 2 al 12 son esquemas de planificación, no clases ya desarrolladas.</p>
+        <ul>
+          <li><a href="../material/texto/ejercicios-diciembre.html#frenado-de-una-moto">Frenado de una moto</a>: si te dan aceleración, primero identificá qué magnitud tiene esa derivada. ¿Qué dato te permite fijar su valor al inicio?</li>
+          <li><a href="../material/texto/ejercicios-diciembre.html#crecimiento-de-una-colonia-bacterial">Crecimiento de una colonia bacterial</a>: separá la tasa en bacterias por hora, el aumento durante un intervalo y la población al final. ¿Cuál de esos resultados depende de cuántas bacterias había al comienzo?</li>
+          <li><a href="../material/texto/examen-simulacro.html#helicoptero">Comparación de helicópteros</a>: un modelo da la altura y el otro da la velocidad de ascenso. Antes de comparar alturas, preguntate qué te falta para pasar de la velocidad a una altura concreta.</li>
+        </ul>
       </article>
       <article id="reglas">
         <h2>3. Elegir una regla de integración</h2>

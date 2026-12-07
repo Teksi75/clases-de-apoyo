@@ -100,6 +100,9 @@ class IntegralesNotebook(unittest.TestCase):
                 self.assertTrue(target.is_file() or (
                     target.suffix == '.html' and target.with_suffix('.md').is_file()
                 ), target)
+                if route.fragment and route.path:
+                    # Un ancla solo se puede verificar contra el HTML publicado.
+                    self.assertTrue(target.is_file(), f'ancla sin destino verificable: {href}')
                 if route.fragment and target.suffix == '.html' and target.is_file():
                     self.assertIn(f'id="{route.fragment}"', target.read_text(encoding='utf-8'))
 

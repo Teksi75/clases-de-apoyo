@@ -23,7 +23,7 @@ Dependencias: no tocar `evaluaciones/diciembre` (trabajo paralelo del piloto del
 
 - T1 · S1, S2 · inline · Política condicional del lector de voz en `AGENTS.md`, `docs/infraestructura-editorial.md` y `docs/reproductor-pedagogico.md`, con la decisión documentada · verificado · `a059f01`.
 - T2 · S3, S4, S9 · inline · Estructura editorial desde la plantilla: portada con motivo SVG original, índice, control de tamaño, raíz de lectura, esqueleto de capítulos y prueba de contrato · verificado · commit de este corte.
-- T3 · S5, S6, S12 · inline · Verificación del TP4 contra el PDF y capítulos 1–2 (de una tasa a una cantidad; reconstruir una función) · pendiente · commit pendiente.
+- T3 · S5, S6, S12 · worker acotado · Verificación del TP4 contra el PDF y capítulos 1–2 (de una tasa a una cantidad; reconstruir una función) · verificado · commit de este corte.
 - T4 · S5, S12 · inline · Capítulos 3–4 (elegir una regla de integración; del rectángulo a la integral) · pendiente · commit pendiente.
 - T5 · S5, S6, S12 · inline · Capítulos 5–6 (interpretar acumulaciones y signos; encontrar un instante desconocido) · pendiente · commit pendiente.
 - T6 · S5, S7, S12 · inline · Capítulo 7 (elegir la herramienta, articulación con los siete problemas de diciembre y con EVA2) y actividad integradora · pendiente · commit pendiente.
@@ -1266,3 +1266,14 @@ Evita detener innecesariamente el desarrollo por cuestiones que ya hayan quedado
 - `tests/test_integrales_notebook.py` verifica la geometría del motivo, los recursos locales y la navegación, la ausencia de cualquier atributo `data-reader-*`, los controles compartidos y la accesibilidad, y que la integración en `README.md`, `evaluaciones/diciembre/README.md` y Teoría siga diferida.
 - Verificación: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK.
 - Límite de corte: el primer commit (`a059f01`) incluye este documento con L1 y L2 textuales, por eso supera las ~400 líneas; los cortes siguientes quedan acotados a unidades de trabajo.
+
+### L5 — verificación del TP4 y capítulos 1–2 (T3)
+
+- El PDF original se leyó con PyMuPDF a 160 dpi (dos páginas) y se cotejó con `material/texto/tp4 integrals.txt`: 6 ejercicios y 22 incisos (6+6+3+3+2+2). El texto extraído corrompe exponentes, fracciones y el radical, por eso la fuente de verdad es el PDF.
+- Ejercicio 4 confirmado: «La velocidad de transmisión de datos (en MB por segundo) de un servidor está modelada por la función v(t) = 4 + 2t para 0 ≤ t ≤ 5, donde t se mide en segundos»; incisos 1 (velocidad en t = 0), 2 (aumenta o disminuye en los primeros 5 s) y 3 (MB entre 0 y 3 s). Sin clave de respuestas.
+- Coherencia del hilo conductor: v(0) = 4 MB/s; la tasa crece 2 MB/s por segundo; entre 0 y 3 s se transmiten 21 MB (trapecio de bases 4 y 10 MB/s por 3 s, o integral de 4 + 2t entre 0 y 3). El ejemplo del prompt inicial se conserva porque coincide con la fuente y sus unidades.
+- Ejercicio 3: V(t) = 50(1 − e^(−0,3t)) en MB/s. Ejercicio 5: P(t) = 50 + 10 cos((π/4)t) en W durante 8 s, energía en J. Ejercicio 6: r(t) = 200 e^(−0,2t) en kB/s para 0 ≤ t ≤ 10.
+- Capítulos 1 y 2 redactados por un worker con superficie acotada a `integrales/index.html`; revisión del diff hecha por el padre: 10 fórmulas MathML, todas con `data-speech`; 5 bloques `<details>` cerrados; una figura informativa con `role="img"`, `aria-labelledby`, `<title>`, `<desc>` y pie visible; ningún atributo de voz ni script nuevo.
+- Resultados recalculados por el worker y verificados: 4 MB/s × 3 s = 12 MB; tramos de 1 s dan 18 y 24 MB; tramos de 0,5 s dan 19,5 y 22,5 MB (brecha de 6 a 3 MB); trapecio 21 MB; familia 4t + t² + C con C = 0 da 21 MB a los 3 s y con C = 8 MB marca 29 MB con los mismos 21 MB nuevos.
+- Los tres enlaces a diciembre apuntan a los enunciados publicados (`material/texto/ejercicios-diciembre.html` y `material/texto/examen-simulacro.html`), verificados en el sitio con 200 y con las anclas presentes. La prueba de contrato ahora exige que toda ancla tenga un HTML destino verificable.
+- Verificación: `python -m unittest discover -s tests -p "test_integrales*.py" -v` → 5 pruebas, OK.
